@@ -25,6 +25,8 @@ const timelineData = [
 
 // 原独立页面 /about-me 的内容,现合并进关于页(十八般武艺之前)
 export function AboutMeContent() {
+  const mainTasks = timelineData.filter((item) => item.type === "主线任务")
+  const sideTasks = timelineData.filter((item) => item.type !== "主线任务")
   return (
     <section className="container mx-auto px-4 pb-16 md:pb-24">
       <div className="max-w-4xl mx-auto space-y-16">
@@ -108,29 +110,54 @@ export function AboutMeContent() {
             <div className="relative h-[500px] overflow-y-auto">
               <div className="relative">
                 <div className="absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-1 bg-[#0B0B0B] rounded-full"></div>
-                <div className="space-y-12 py-4">
-                  {timelineData.map((item, index) => (
-                    <div 
-                      key={item.id} 
-                      className={`relative flex items-center ${item.side === 'left' ? 'flex-row' : 'flex-row-reverse'} animate-fade-in`}
-                      style={{ animationDelay: `${index * 150}ms` }}
-                    >
-                      <div className={`w-1/2 ${item.side === 'left' ? 'pr-8 md:pr-12 text-right' : 'pl-8 md:pl-12'}`}>
-                        <div className={`inline-block ${item.side === 'left' ? 'ml-auto' : 'mr-auto'} transform transition-all duration-300 hover:scale-105`}>
-                          <span className={`inline-block ${item.typeColor} text-white text-xs font-semibold px-3 py-1 rounded-full mb-2`}>
-                            {item.type}
-                          </span>
-                          <div className={`bg-[#FAF5F0] border-3 border-black rounded-xl p-4 ${item.side === 'left' ? 'ml-auto' : 'mr-auto'} hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-300`}>
-                            <span className="text-gray-500 text-sm">{item.date}</span>
-                            <h3 className="font-bold text-lg mt-1 mb-2">{item.title}</h3>
-                            <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
+                {/* 主线任务在左、支线任务在右，各自按时间顺序向下排 */}
+                <div className="grid grid-cols-2 py-4">
+                  <div className="space-y-12 pr-6 md:pr-12">
+                    {mainTasks.map((item, index) => (
+                      <div
+                        key={item.id}
+                        className="relative animate-fade-in"
+                        style={{ animationDelay: `${index * 150}ms` }}
+                      >
+                        <div className="text-right transform transition-all duration-300 hover:scale-105">
+                          <div className="inline-block ml-auto">
+                            <span className={`inline-block ${item.typeColor} text-white text-xs font-semibold px-3 py-1 rounded-full mb-2`}>
+                              {item.type}
+                            </span>
+                            <div className="bg-[#FAF5F0] border-3 border-black rounded-xl p-4 ml-auto hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+                              <span className="text-gray-500 text-sm">{item.date}</span>
+                              <h3 className="font-bold text-lg mt-1 mb-2">{item.title}</h3>
+                              <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
+                            </div>
                           </div>
                         </div>
+                        <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-6 h-6 bg-[#FFD700] border-4 border-black rounded-full z-10"></div>
                       </div>
-                      <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-[#FFD700] border-4 border-black rounded-full z-10"></div>
-                      <div className="w-1/2"></div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+                  <div className="space-y-12 pl-6 md:pl-12">
+                    {sideTasks.map((item, index) => (
+                      <div
+                        key={item.id}
+                        className="relative animate-fade-in"
+                        style={{ animationDelay: `${index * 150}ms` }}
+                      >
+                        <div className="transform transition-all duration-300 hover:scale-105">
+                          <div className="inline-block mr-auto">
+                            <span className={`inline-block ${item.typeColor} text-white text-xs font-semibold px-3 py-1 rounded-full mb-2`}>
+                              {item.type}
+                            </span>
+                            <div className="bg-[#FAF5F0] border-3 border-black rounded-xl p-4 mr-auto hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-300">
+                              <span className="text-gray-500 text-sm">{item.date}</span>
+                              <h3 className="font-bold text-lg mt-1 mb-2">{item.title}</h3>
+                              <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 bg-[#FFD700] border-4 border-black rounded-full z-10"></div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
