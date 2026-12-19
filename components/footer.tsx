@@ -92,6 +92,11 @@ export function Footer() {
                     联系我
                   </a>
                 </li>
+                <li>
+                  <a href="/defense/" className="hover:text-white transition-colors">
+                    精智训练营答辩
+                  </a>
+                </li>
               </ul>
             </div>
 

@@ -4,6 +4,7 @@ import type { Project } from "@/lib/portfolio-projects"
 
 // 统一的项目封面：默认用品牌化几何封面，避免不相关的通用线稿；有真实截图的才用截图
 const coverMap: Record<string, { color: string; image?: string }> = {
+  "campus-security-prototype": { color: "#EF4444" },
   "huohua-ai-ops-platform": { color: "#2F81F7" },
   "intern-daily-workstation": { color: "#FFC224", image: "/uploads/huohua-worktable-preview.png" },
   "msds-hazard-identification-workflow": { color: "#10B981", image: "/uploads/covers/msds-hazard-identification-workflow.png" },

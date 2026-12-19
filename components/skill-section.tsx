@@ -105,14 +105,14 @@ export function SkillSection() {
           ))}
         </div>
 
-        <SectionLabel index="B" title="求职线 Skill" desc="简历、面试、作品集、逐字稿——把求职也产品化" />
+        <SectionLabel index="B" title="求职线 Skill" desc="简历、面试、投递、复盘、作品集——把求职也产品化" />
         <div className="mb-5 grid grid-cols-1 gap-2.5 lg:grid-cols-2">
           {standaloneSkills.filter((s) => (s.group ?? "job") === "job").map((skill) => (
             <StandaloneSkillCard key={skill.slug} skill={skill} />
           ))}
         </div>
 
-        <SectionLabel index="C" title="AI 工程化与职场提效 Skill" desc="提示词、对话策略、Skill 封装、日报——把日常工作流也工具化" />
+        <SectionLabel index="C" title="AI 工程化与职场提效 Skill" desc="提示词、对话策略、周报、Vibe Coding、代码视频——把日常工作流也工具化" />
         <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
           {standaloneSkills.filter((s) => s.group === "tool").map((skill) => (
             <StandaloneSkillCard key={skill.slug} skill={skill} />

@@ -18,9 +18,9 @@ const tags = [
 
 // 首屏核心数据：个人项目为公开仓库真实结果；实习 GMV 已脱敏为量级描述
 const heroMetrics = [
-  { icon: Gauge, value: "72%→92%", label: "多智能体评测准确率", hover: "hover:-translate-y-1.5", accent: "#6366F1" },
-  { icon: TrendingUp, value: "2h→3min", label: "运营周复盘提效", hover: "hover:rotate-[-1.5deg]", accent: "#2F81F7" },
-  { icon: Target, value: "70%→95%", label: "实习生触达完成率", hover: "hover:scale-[1.05]", accent: "#10B981" },
+  { icon: Gauge, value: "1207→2146", label: "好新品规模 · 达成 148.2%", hover: "hover:-translate-y-1.5", accent: "#6366F1" },
+  { icon: TrendingUp, value: "+33.5%", label: "新品订单增长", hover: "hover:rotate-[-1.5deg]", accent: "#2F81F7" },
+  { icon: Target, value: "62%→85%", label: "字段预填准确率", hover: "hover:scale-[1.05]", accent: "#10B981" },
   { icon: Coins, value: "千万级", label: "实习期间累计增量 GMV", hover: "hover:translate-x-1", accent: "#FF6B7A" },
 ]
 

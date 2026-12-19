@@ -43,6 +43,172 @@ export type Project = {
 export const projects: Project[] =  [
 
   {
+    "slug": "campus-security-prototype",
+    "index": "01",
+    "title": "校园安防智能预警平台",
+    "subtitle": "四类校园风险识别 → 一屏处置 → 预防闭环 · AI入企业永联专场黑客松三等奖",
+    "role": "AI入企业永联专场黑客松 · 三等奖",
+    "projectType": "competition",
+    "tier": "core",
+    "summary": "用 AI 识别校园火灾、人群拥挤与冲突、保安在岗异常、异常车辆四类风险，一屏完成复核、广播与派单，把「看监控」变成秒级处置：状态识别 → 介入报警 → 预防三段式闭环，按置信度与区域时段分 L1/L2/L3 告警；三种岗位各有一套 Personal Agent 视图，15 个工具按角色授权（7 只读 / 8 写），写操作先出「待确认动作」卡。",
+    "result": "可在线体验的交互原型 14 个页面（React 19.2 + TS + Vite，纯前端 + localStorage，GitHub Pages 部署）；四类 V1 场景 + 三级告警 + 适老化一屏处置卡 + 三角色 Personal Agent + 真实地图底图的校园地图与大屏模式 + 复核样本库与评测集 JSON 导出；获 AI入企业永联专场黑客松三等奖。",
+    "tags": [
+      "React",
+      "边缘 CV",
+      "Personal Agent",
+      "适老化",
+      "应急响应",
+      "黑客松"
+    ],
+    "keyMetric": {
+      "value": "三等奖",
+      "label": "AI入企业永联专场黑客松"
+    },
+    "metrics": [
+      {
+        "value": "4 类",
+        "label": "校园风险识别"
+      },
+      {
+        "value": "3 个",
+        "label": "岗位 Personal Agent"
+      },
+      {
+        "value": "15 个",
+        "label": "按角色授权工具"
+      },
+      {
+        "value": "14 个",
+        "label": "原型页面"
+      }
+    ],
+    "challenge": "校园安防靠保安盯几十上百路监控、逐路翻画面确认：发现晚、位置和现场说不清、再层层电话上报，而处置窗口只有几十秒到几分钟。保安和学校安全负责人年龄偏大、文化水平参差——界面必须大字大白话，流程要变成「照着点就能做」。",
+    "research": [
+      "四类 V1 场景：保安在岗与健康（睡岗 / 玩手机 / 脱岗 / 倒地）、火灾（校内明火烟雾 + 校园外围火情与红外测温）、人员密集与暴力冲突、异常车辆超速",
+      "三层递进角色：保安负责一线发现与到场处置，学校安全负责人是本校告警第一接收与处置人，区域安全负责人负责跨校区统筹、二级上报确认与考核",
+      "现状是「事后追溯」：监控只能回看，发现异常要逐路翻画面，位置和现场说不清，处置靠电话层层上报"
+    ],
+    "solution": [
+      "状态识别：边缘 CV 覆盖四类场景，结合烟感 / 温感交叉验证，按置信度和区域时段分 L1（仅记录）/ L2（VLM 复核 + 人工确认）/ L3（自动声光与预置广播）",
+      "介入报警：适老化一屏处置卡按「一句话状态 → 现场画面 → 先做这几步 → 应急广播词 → 派给谁 → 现场任务」排列，AI 依据与关键帧默认折叠",
+      "在岗异常三级流转：先提醒保安本人（10 分钟内可点「我在岗」或申诉）→ 一级上报学校安全负责人 → 仍未整改二级上报区域安全负责人，确认后才计入月报考核；健康风险直接按 L3 处置"
+    ],
+    "aiStrategy": [
+      "强实时检测在边缘完成，大模型只做语义复核、处置生成与报告——不把毫秒级的事压给 LLM",
+      "一个主 Agent + 三角色策略包：保安端只有 3 个入口、首屏 1 件当下事项、大字大按钮 +「听一遍」语音朗读；学校安全负责人看「需要你现在决定」的异常 + 自动日报 / 周报；区域安全负责人看跨校风险排序与多校区周报",
+      "15 个工具按角色授权（7 只读 / 8 写），越权写操作直接拦截；派单、广播、确认等写操作先给「待确认动作」卡，确认后才执行，取消或拦截都留痕",
+      "边界写进产品：不自动控制消防设施、不替代法定消防系统；L3 重大事件 60 秒无人确认才按硬条件自动预拨 110/119/120/122（10 秒可取消）；监控默认开隐私遮罩"
+    ],
+    "reflection": "这次黑客松最值钱的是「把边界写进产品」：AI 能识别、能建议，但对外广播和上报以人工确认为主，写操作必须先确认；告警要走通「发现 → 到场 → 闭环」的责任链。另一个体会是适老化不是把字放大就完了——保安端只有 3 个入口、首屏只放 1 件当下该做的事，流程才是真的照着点就能做。",
+    "detailCards": [
+      {
+        "tag": "产品架构",
+        "title": "状态识别 → 介入报警 → 预防 三段式闭环",
+        "table": {
+          "headers": [
+            "阶段",
+            "做什么",
+            "关键设计"
+          ],
+          "rows": [
+            [
+              "状态识别",
+              "边缘 CV 覆盖四类 V1 场景，烟感 / 温感交叉验证",
+              "按置信度与区域时段分 L1 / L2 / L3"
+            ],
+            [
+              "介入报警",
+              "一屏处置卡：复核 → 广播 → 派单 → 超时升级",
+              "适老化：一句话状态 + 先做这几步"
+            ],
+            [
+              "预防",
+              "风险热力图、巡检、演练模式、预案知识库、周月报",
+              "从「出事能看见」到「少出事」"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "三层角色递进：保安 → 学校安全负责人 → 区域安全负责人；派单超时未签收提醒学校安全负责人，重大事件升级区域安全负责人并同步校长 / 分管领导。",
+          "校园地图接入真实地图底图（标准图 / 卫星影像切换），告警、设备、保安、巡逻点位 4 类图层实时联动，可全屏进入大屏模式；数据范围按角色隔离：区域安全负责人看全域，学校安全负责人只看本校，保安只看本校区。"
+        ]
+      },
+      {
+        "tag": "AI 专项",
+        "title": "三角色 Personal Agent：一个主 Agent + 三套岗位策略包",
+        "table": {
+          "headers": [
+            "角色",
+            "入口",
+            "首屏看什么",
+            "写操作"
+          ],
+          "rows": [
+            [
+              "保安",
+              "3 个：今天 / 待办 / 我的",
+              "1 件现在该做的事 + 听一遍 + 打给值班室",
+              "接单 / 到场打卡 / 处置结果"
+            ],
+            [
+              "学校安全负责人",
+              "4 个：今天 / 告警 / 报告 / 我的",
+              "需要你现在决定的异常 + 自动日报 / 周报",
+              "确认 / 误报 / 派单 / 消警"
+            ],
+            [
+              "区域安全负责人",
+              "4 个：今天 / 校区 / 报告 / 我的",
+              "跨校风险排序 + 多校区周报",
+              "跨校统筹 / 二级上报确认"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "15 个工具按角色授权（7 只读 / 8 写），越权写操作直接拦截；写操作先出「待确认动作」卡，执行前重新校验角色权限、事件状态、校区归属与重复派单，取消或拦截均留痕。"
+        ]
+      },
+      {
+        "tag": "安全与边界",
+        "title": "把「什么时候不能自动」写进产品",
+        "paragraphs": [
+          "不自动控制消防设施，不替代法定消防系统；对外广播与上报以人工确认为主，L3 重大事件 60 秒无人确认 / 现场无法控制时才按硬条件自动预拨 110 / 119 / 120 / 122（10 秒可取消）。",
+          "告警降噪与数据飞轮：同校区同楼栋同区域同类型 15 分钟内的重复告警同源合并；可按范围限时静音（静音期间只留档不弹窗）；误报与闭环事件自动沉淀为复核样本，可筛选入评测集并导出 JSON。"
+        ]
+      },
+      {
+        "tag": "演示与产物",
+        "title": "5 分钟现场演示 9 步 + PRD 全文 + 在线原型",
+        "table": {
+          "headers": [
+            "材料",
+            "说明"
+          ],
+          "rows": [
+            [
+              "在线可交互原型",
+              "14 个页面，PC / 移动端单屏切换，三账号体验（patrol / manager / ops）"
+            ],
+            [
+              "产品 PRD",
+              "docs/PRD.md 全文，含岗位职责与不负责边界"
+            ],
+            [
+              "系统流程图",
+              "docs/assets/system-flow.jpg"
+            ]
+          ]
+        },
+        "link": {
+          "url": "https://alaraby527.github.io/campus-security-prototype/",
+          "label": "打开在线原型"
+        }
+      }
+    ],
+    "demoUrl": "https://alaraby527.github.io/campus-security-prototype/",
+    "sourceUrl": "https://github.com/Alaraby527/campus-security-prototype"
+  },
+  {
     "slug": "huohua-ai-ops-platform",
     "title": "AI 运营平台｜周画像→话术自动写回飞书",
     "subtitle": "把每周 2 小时的手动复盘压缩到 3 分钟",
@@ -198,7 +364,7 @@ export const projects: Project[] =  [
       }
     ],
     "sourceUrl": "https://github.com/Alaraby527/huohuahub-ai-creator-platform",
-    "index": "01"
+    "index": "02"
   },
   {
     "slug": "intern-daily-workstation",
@@ -348,11 +514,11 @@ export const projects: Project[] =  [
       }
     ],
     "sourceUrl": "https://github.com/Alaraby527/intern-daily-workstation",
-    "index": "02"
+    "index": "03"
   },
   {
     "slug": "msds-hazard-identification-workflow",
-    "index": "03",
+    "index": "04",
     "title": "MSDS 职业危害识别 Agent",
     "subtitle": "CAS 校验 + 本地 OCR 降级 + 人工复核，Demo→V1→V2 8/12→11/12",
     "role": "基于真实实习项目重做 · 独立设计与开发",
@@ -626,7 +792,7 @@ export const projects: Project[] =  [
     ],
     "sourceUrl": "https://github.com/Alaraby527/tv-buying-copilot",
     "demoUrl": "https://alaraby527.github.io/tv-buying-copilot/",
-    "index": "04"
+    "index": "05"
   },
   {
     "slug": "huohua-rag-qa-bot",
@@ -738,11 +904,11 @@ export const projects: Project[] =  [
       }
     ],
     "sourceUrl": "https://github.com/Alaraby527/huohuahub-ai-creator-platform",
-    "index": "05"
+    "index": "06"
   },
   {
     "slug": "lucky-growth-agent",
-    "index": "06",
+    "index": "07",
     "title": "Lucky Growth Agent｜瑞幸用户增长 Agent",
     "subtitle": "意图驱动的全链路用户增长 Agent，V1→V2→V3 三轮迭代",
     "role": "比赛/个人项目 · 2026 AI 先锋未来人才大赛",
@@ -907,7 +1073,7 @@ export const projects: Project[] =  [
   },
   {
     "slug": "invoice-risk-review-agent",
-    "index": "07",
+    "index": "08",
     "title": "企业报销票据风险审核 Agent",
     "subtitle": "可评测、可追溯、有人机兜底的高风险财务工作流",
     "role": "个人项目 · 独立设计与开发",
@@ -1061,7 +1227,7 @@ export const projects: Project[] =  [
   },
   {
     "slug": "ai-pm-coach",
-    "index": "08",
+    "index": "09",
     "title": "AI PM Coach｜AI 产品经理求职教练",
     "subtitle": "JD 差距分析 + 7 天行动计划 + 模拟面试四维评分",
     "role": "个人 MVP · 独立设计与开发",
@@ -1145,43 +1311,57 @@ export const projects: Project[] =  [
     "reflection": "工具不追求复杂，能在求职高压期每天被稳定打开、把动作接住，就是价值。",
     "sourceUrl": "https://github.com/Alaraby527/qiuzhao-workbench",
     "demoUrl": "https://dcniaqwtmoca.aiforce.cloud/app/app_17bp5kx9szq",
-    "index": "09"
-  },
-  {
-    "slug": "aipm-learning-assistant",
-    "title": "AI PM 系统学习平台",
-    "subtitle": "12 周计划 + 面试题库 + 能力自测 + 197 篇知识地图",
-    "role": "个人项目 · 独立设计与开发",
-    "projectType": "personal",
-    "tier": "supplementary",
-    "summary": "一张 AI 产品经理自学地图：12 周学习路线 + 面试题库 + 能力自测 + 197 篇知识图谱，把又多又散的 Agent、RAG、评测、Prompt 排成一条能跟着走、还能出题考自己的路径。",
-    "result": "React+TypeScript 纯前端学习平台，含 12 周计划、题库、自测与 197 篇知识地图。",
-    "tags": [
-      "React",
-      "TypeScript",
-      "知识体系",
-      "学习产品"
-    ],
-    "keyMetric": {
-      "value": "197 篇",
-      "label": "知识地图"
-    },
-    "metrics": [],
-    "challenge": "AI PM 要学的东西又多又散，Agent、RAG、评测、Prompt 工程混在一起，不知道先学什么、学到什么程度。",
-    "research": [],
-    "solution": [
-      "用 12 周计划排出学习路径，配面试题库和能力自测检查掌握度",
-      "197 篇知识地图把概念串成可检索的体系，React+TypeScript 纯前端实现"
-    ],
-    "aiStrategy": [],
-    "reflection": "做这个平台也是给自己梳理知识结构的过程——能讲清楚、能出题考自己，才算真的学会。",
-    "sourceUrl": "https://github.com/Alaraby527/aipm-learning-assistant",
-    "demoUrl": "https://dcniaqwtmoca.aiforce.cloud/app/app_17c9upcbfne",
     "index": "10"
   },
   {
-    "slug": "wealth-freedom-planner",
+    "slug": "aipm-learning-assistant",
     "index": "11",
+    "title": "AI 产品经理学习地图",
+    "subtitle": "5 层 48 节点 · 215 篇知识库原文 · 196 问答 + 96 客观题带解析",
+    "role": "个人项目 · 独立设计与开发",
+    "projectType": "personal",
+    "tier": "supplementary",
+    "summary": "一个跑在本机的 AI PM 学习站：5 层 48 个节点的课程全部写在站内，196 道问答题每题带一行「正确答案」，96 道客观题带解析；215 篇知识库原文入库 + 325 条节点↔原文映射，配三句话复述自评、间隔重复复习队列、错题本和层内进度。",
+    "result": "5 层 48 节点（43 必学）· 215 篇原文 · 325 条映射 · 196 问答 + 96 客观题；43 个必学节点按 90 分钟/天摊成 41 个学习日 / 9 周；零 npm 依赖（Node 22 原生 node:sqlite / node:http）。",
+    "tags": [
+      "Node.js",
+      "原生 SQLite",
+      "知识体系",
+      "学习产品",
+      "零依赖"
+    ],
+    "keyMetric": {
+      "value": "48 节点",
+      "label": "5 层学习地图"
+    },
+    "metrics": [
+      {
+        "value": "215 篇",
+        "label": "知识库原文"
+      },
+      {
+        "value": "292 道",
+        "label": "问答 + 客观题"
+      },
+      {
+        "value": "41 天",
+        "label": "90 分钟/天推进表"
+      }
+    ],
+    "challenge": "AI PM 要学的东西又多又散，Agent、RAG、评测、Prompt 工程混在一起，不知道先学什么、学到什么程度；只给资源清单的站点只会把人推回外链。",
+    "research": [],
+    "solution": [
+      "5 层 48 节点：PM 基本功 → AI 与 LLM 认知 → AI 产品设计 → 评测与工程 → 落地与商业化",
+      "48 门课全部写在站内（禁止「详见原文」跳转），215 篇知识库原文入库，左栏目录树 + 右栏大纲的三栏阅读器",
+      "学习闭环：三句话复述自评、间隔重复复习队列、错题本、层内进度；43 个必学节点按 90 分钟/天摊成 41 个学习日 / 9 周"
+    ],
+    "aiStrategy": [],
+    "reflection": "做学习地图也是逼自己把「听过」变成「能讲清、能出题」：每个概念都要按「具体场景 → 一句人话的定义 → 搞错了会怎样」三段落下来，写不出正确答案的概念就是还没学会。",
+    "sourceUrl": "https://github.com/Alaraby527/ai-pm-learning-map-v2"
+  },
+  {
+    "slug": "wealth-freedom-planner",
+    "index": "12",
     "title": "财富自由路径规划器",
     "subtitle": "像素风 + 蒸汽波的个人财富教练 · 五阶段路径 · 飞书云同步",
     "role": "个人项目 · 独立设计与开发",
@@ -1227,6 +1407,143 @@ export const projects: Project[] =  [
     "detailCards": [],
     "demoUrl": "https://wealth-freedom-planner.vercel.app",
     "sourceUrl": "https://github.com/Alaraby527/wealth-freedom-planner"
+  }
+
+  ,
+  {
+    "slug": "what-to-eat-today",
+    "index": "13",
+    "title": "今天吃什么｜五角场餐厅抽签与美食地图",
+    "subtitle": "抽签 / 盲盒 / 淘汰赛 + 700 米美食地图",
+    "role": "个人项目 · 独立设计与开发",
+    "projectType": "personal",
+    "tier": "supplementary",
+    "summary": "每天吃什么，抽一签决定。收录五角场附近 400+ 家餐厅：抽签、盲盒、淘汰赛三种决定方式，配 700 米美食地图（已吃点亮 + 街区收集成就）、回头客清单、拼饭投票与月度回顾，支持按口味 / 食材 / 餐补筛选和自建门店。",
+    "result": "纯前端单页应用：抽签 / 盲盒 / 淘汰赛三种玩法 + 美食地图与点亮成就 + 拼饭投票 + 月度回顾；配每日抽签次数、否决券与「今日挑战」。",
+    "tags": [
+      "JavaScript",
+      "原生前端",
+      "Leaflet",
+      "抽签",
+      "小工具"
+    ],
+    "keyMetric": {
+      "value": "3 种",
+      "label": "决定玩法"
+    },
+    "metrics": [
+      {
+        "value": "400+ 家",
+        "label": "抽签候选餐厅"
+      },
+      {
+        "value": "700 米",
+        "label": "美食地图范围"
+      }
+    ],
+    "challenge": "每天中午「吃什么」的选择成本太高：问一圈都说随便，打开外卖软件刷十分钟还是那几家。",
+    "research": [],
+    "solution": [
+      "抽签 / 盲盒 / 淘汰赛三种玩法，配每日抽签次数与「否决券」防反悔",
+      "700 米美食地图：吃过的店自动点亮，带街区收集与成就徽章；「回头客清单」管理喜欢的店",
+      "拼饭投票（发链接给同事投票）与月度回顾；支持口味 / 食材 / 餐补筛选和自建门店"
+    ],
+    "aiStrategy": [],
+    "reflection": "把每天的小摩擦做成产品：有用的不是算法多复杂，而是把「今天吃啥」从十分钟的纠结变成一次抽签的 3 秒。",
+    "demoUrl": "https://alaraby527.github.io/what-to-eat-today/",
+    "sourceUrl": "https://github.com/Alaraby527/what-to-eat-today"
+  },
+  {
+    "slug": "dsh-plan-board",
+    "index": "14",
+    "title": "dsh-plan-board｜DSH 会话计划看板插件",
+    "subtitle": "把「任务走到哪、还剩什么、AI 在干什么」画成一张可编辑的竖向流程图",
+    "role": "个人项目 · DeepSeek Harness 插件（MIT）",
+    "projectType": "personal",
+    "tier": "supplementary",
+    "summary": "给 DeepSeek Harness 做的会话视图插件：把多阶段任务画成一张竖向流程图（阶段 → 步骤 → 正在做的那一件），直接在图上改顺序、改措辞、删阶段、加阶段，按「应用」后 agent 下一轮就按你改的走。三个页签：进度流程图（也是编辑器）、现状 brief、分工思维导图。",
+    "result": "宿主半（会话投影 planboard + brief、4 个工具、本地 JSON 回拉）+ 界面半（右下角浮层卡片 / 可编辑流程图 / 分工导图）；MIT 开源。",
+    "tags": [
+      "DeepSeek Harness",
+      "JavaScript",
+      "插件",
+      "会话视图",
+      "流程图"
+    ],
+    "keyMetric": {
+      "value": "4 个",
+      "label": "给 agent 的工具"
+    },
+    "metrics": [
+      {
+        "value": "3 个",
+        "label": "页签"
+      },
+      {
+        "value": "330px",
+        "label": "浮层卡片宽度"
+      },
+      {
+        "value": "MIT",
+        "label": "开源许可"
+      }
+    ],
+    "challenge": "多阶段任务最容易出问题的地方不是做不完，而是「你想的和 AI 做的不是一回事」，中间没有东西让你一眼看出来。",
+    "research": [],
+    "solution": [
+      "会话投影 planboard + brief 两条状态同步；另有 ~/.dsh/plan-board/<sessionId>.json 每 4 秒回拉一次，手动改的顺序下一轮 agent 直接读到",
+      "流程图即编辑器：拖动排序、点状态点切换状态、就地改标题 / 步骤、撤销删除；改动先是草稿，按「应用」后才交给 AI",
+      "宿主半 / 界面半双半架构：shell.overlay 浮层拿不到会话投影、input.dock 又必须常驻，于是用零像素探针订阅投影写进模块级 store，浮层卡片再订阅 store 渲染"
+    ],
+    "aiStrategy": [],
+    "reflection": "做插件最绕的是宿主给的约束：两个插槽单独都满足不了需求，拆成「探针 + store + 浮层」才跑通。另一个设计点是「图就是编辑器」——计划一旦落到图上，就能指着某一格说「这一步不对，换成别的」。",
+    "sourceUrl": "https://github.com/Alaraby527/dsh-plan-board"
+  },
+  {
+    "slug": "dsh-vibe-sdd",
+    "index": "15",
+    "title": "规范模式｜给 vibe coding 装上工程硬门禁",
+    "subtitle": "七阶段状态机 + SDD 规格驱动 + 三层验收，不满足条件工具调用直接被拒",
+    "role": "个人项目 · DeepSeek Harness 模式 preset（MIT）",
+    "projectType": "personal",
+    "tier": "supplementary",
+    "summary": "DeepSeek Harness 的一个模式（Agent preset）：把 vibe coding 的随意感收进工程纪律——先有规格才准写代码、七阶段逐级推进、三层验收、只读冒烟锁、前后端契约隔离、文档整篇字数额度。不靠劝导，靠运行时硬门禁：不满足条件时工具调用被直接拒绝。",
+    "result": "9 条硬门禁 + 七阶段状态机 + 131 项测试（smoke / phases / apply / budget）；外部方法论 skill 编织进每个阶段的第一步。",
+    "tags": [
+      "DeepSeek Harness",
+      "SDD",
+      "Agent preset",
+      "工程规范",
+      "插件"
+    ],
+    "keyMetric": {
+      "value": "7 阶段",
+      "label": "状态机硬门禁"
+    },
+    "metrics": [
+      {
+        "value": "9 条",
+        "label": "硬门禁"
+      },
+      {
+        "value": "131 项",
+        "label": "测试"
+      },
+      {
+        "value": "MIT",
+        "label": "开源许可"
+      }
+    ],
+    "challenge": "Vibe coding 常见的问题：AI 写了一堆但项目跑偏、需求与开发不一致、设计被跳过、文档越写越长等于没写。",
+    "research": [],
+    "solution": [
+      "七阶段状态机：需求对齐 → 开源调研 → 方案输出 → MVP 开发 → 项目测试 → Bug 改进 → 最终交付，跳级被拒",
+      "写 apps/api、apps/web 前必须恰好有一个激活规格；跨端只能走 packages/contracts；.smoke-lock 存在时源码写入全被拒",
+      "写作纪律硬约束：每类产物有整篇额度（spec.md ≤90 行、plan.md ≤170 行……），超限时 write / edit 直接被拒"
+    ],
+    "aiStrategy": [],
+    "reflection": "「规矩」写进提示词会被忘掉，写成门禁才作数：被拒的时候返回缺什么、怎么办，agent 下一轮自己就会补。管住 AI 写代码的随意感，靠的不是反复提醒，而是让不该发生的调用根本发生不了。",
+    "sourceUrl": "https://github.com/Alaraby527/dsh-vibe-sdd"
   }
 
 ]
