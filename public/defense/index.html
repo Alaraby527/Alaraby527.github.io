@@ -696,6 +696,21 @@ body.timing #editbar{display:none}
 .tb-val{font-family:var(--mono);font-size:11.5px;font-weight:800;min-width:42px;display:inline-block;color:#2F81F7}
 .tb-anims{display:inline-flex;gap:4px;flex-wrap:wrap}
 .tb-modes{display:inline-flex;gap:4px}
+.tb-rank{font-family:var(--mono);font-size:11px;font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tb-mv{padding:1px 8px!important;font-size:14px!important;line-height:1.2!important}
+/* 出场顺序条：按顺序列出本页所有元素，点一下选中，用 ↑ ↓ 或条上的按钮调先后 */
+.tb-order{align-items:center}
+.op-strip{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+.op-chip{
+  display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border:2px solid var(--ink);background:#fff;
+  border-radius:999px;padding:3px 9px 3px 4px;font-family:inherit;font-weight:800;font-size:12px;line-height:1.2;
+  cursor:pointer;white-space:nowrap;transition:background .12s;
+}
+.op-chip b{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10.5px}
+.op-chip.click{background:#FFF3C4}
+.op-chip:hover{border-color:var(--blue)}
+.op-chip.on{background:var(--blue);color:#fff}
+.op-chip.on b{background:#fff;color:var(--blue)}
 .tb-anim{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 9px;font-family:inherit;font-weight:800;font-size:12px;line-height:1.2;cursor:pointer;transition:background .12s}
 .tb-anim:hover{background:#FFF3C4}
 .tb-anim.on{background:var(--blue);color:#fff}
@@ -1251,11 +1266,14 @@ body.timing .scene .a.tb-sel{outline:3px solid var(--blue);outline-offset:3px;bo
   <div class="tb-row">
     <span class="eb-tag">出场时序</span>
     <span class="tb-name" id="tbName">点页面里的元素，选中它来设置出场时间</span>
+    <span class="tb-rank" id="tbRank" title="本页出场顺序里的位置"></span>
+    <button class="eb-btn tb-mv" id="tbUp" type="button" title="往前挪一位（更早出现）" disabled>↑</button>
+    <button class="eb-btn tb-mv" id="tbDown" type="button" title="往后挪一位（更晚出现）" disabled>↓</button>
     <span class="eb-sep"></span>
     <span class="tb-lab">出场方式</span>
     <span class="tb-modes" id="tbModes">
       <button class="tb-anim" type="button" data-mode="auto" title="按「出场」时间自动出现">自动</button>
-      <button class="tb-anim" type="button" data-mode="click" title="演讲时点一下画面 / 按空格才出现（「顺序」越小越先出现）">点一下</button>
+      <button class="tb-anim" type="button" data-mode="click" title="演讲时点一下画面 / 按空格才出现（按出场顺序逐个出）">点一下</button>
     </span>
     <span class="eb-sep"></span>
     <label class="tb-lab"><span id="tbDelayLab">出场</span> <input type="range" id="tbDelay" min="0" max="8" step="0.05" value="0.3"><b class="tb-val" id="tbDelayVal">0.30s</b></label>
@@ -1279,6 +1297,10 @@ body.timing .scene .a.tb-sel{outline:3px solid var(--blue);outline-offset:3px;bo
     <span class="tb-note" id="tbInfo"></span>
     <span class="eb-sep"></span>
     <button class="eb-btn eb-done" id="tbDone">完成 <kbd>Esc</kbd></button>
+  </div>
+  <div class="tb-row tb-order">
+    <span class="eb-tag" style="background:var(--ink)">出场顺序</span>
+    <div class="op-strip" id="opStrip" aria-label="本页出场顺序"></div>
   </div>
 </div>
 
@@ -1958,6 +1980,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     clone.querySelectorAll('.tb-sel').forEach(el => el.classList.remove('tb-sel'));
     clone.querySelectorAll('.stepwait, .stepgo').forEach(el => el.classList.remove('stepwait', 'stepgo'));
     const tba = clone.querySelector('#tbAnims'); if (tba) tba.replaceChildren();
+    const ops = clone.querySelector('#opStrip'); if (ops) ops.replaceChildren();
+    const trk = clone.querySelector('#tbRank'); if (trk) trk.textContent = '';
     const sh = clone.querySelector('#stepHint'); if (sh) sh.textContent = '';
     const ebU = clone.querySelector('#ebUndo'), ebR = clone.querySelector('#ebRedo');
     if (ebU) ebU.setAttribute('disabled', '');
@@ -2098,6 +2122,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   const tbDelayVal = $('tbDelayVal'), tbDurVal = $('tbDurVal'), tbStepVal = $('tbStepVal');
   const tbAnims = $('tbAnims'), tbUndo = $('tbUndo'), tbRedo = $('tbRedo'), tbInfo = $('tbInfo');
   const tbModes = $('tbModes'), tbDelayLab = $('tbDelayLab'), stepHintEl = $('stepHint');
+  const tbRank = $('tbRank'), tbUp = $('tbUp'), tbDown = $('tbDown'), opStrip = $('opStrip');
 
   let sel = null;
   let step = 0.2;
@@ -2198,33 +2223,87 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     tbName.appendChild(meta);
     syncUI();
   }
-  /* 本页「点击出场」的元素，按出场值 d 从小到大排序（相同则按页面上下顺序） */
-  function pageClickList(si){
-    const list = items.filter(x => x.si === si && (store.get(x.tid) || {}).mode === 'click');
+  /* 本页所有元素按出场先后排成一列：出场值 d 小的在前（相同则按页面上下顺序） */
+  function pageOrder(si){
+    const list = items.filter(x => x.si === si);
     return list.sort((a, b) => {
-      const da = store.get(a.tid).d, db = store.get(b.tid).d;
+      const da = (store.get(a.tid) || { d: 0 }).d, db = (store.get(b.tid) || { d: 0 }).d;
       if (da !== db) return da - db;
       return (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
     });
   }
-  function clickRank(tid){
-    const si = parseInt(tid, 10);
-    return pageClickList(si).findIndex(x => x.tid === tid) + 1;
+  /* 本页「点一下」的元素：同样按上面的先后顺序排队 */
+  function pageClickList(si){
+    return pageOrder(si).filter(x => (store.get(x.tid) || {}).mode === 'click');
+  }
+  function rankOf(tid){
+    return pageOrder(parseInt(tid, 10)).findIndex(x => x.tid === tid) + 1;
+  }
+  function clickRank(tid){ return rankOf(tid); }
+  function chipLabel(el){
+    if (el.classList && el.classList.contains('sintro-photo')) return '证件照';
+    const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (t) return t.length > 9 ? t.slice(0, 9) + '…' : t;
+    return labelOf(el);
   }
   function syncUI(){
     if (!sel){ updateUndoUI(); return; }
     const t = store.get(sel.dataset.tid);
     if (!t) return;
     const isClick = t.mode === 'click';
+    const tid = sel.dataset.tid, si = parseInt(tid, 10);
+    const order = pageOrder(si);
+    const r = order.findIndex(x => x.tid === tid) + 1;
+    tbRank.textContent = '第 ' + r + ' 个 / ' + order.length;
+    tbUp.disabled = r <= 1; tbDown.disabled = r >= order.length;
     tbDelay.value = String(clamp(t.d, 0, 8));
     tbDelayLab.textContent = isClick ? '顺序' : '出场';
-    tbDelayVal.textContent = isClick ? ('第 ' + clickRank(sel.dataset.tid) + ' 个') : fmt(+tbDelay.value);
+    tbDelayVal.textContent = isClick ? ('第 ' + r + ' 个') : fmt(+tbDelay.value);
     tbDur.value = String(clamp(t.dur, 0.15, 2.5));
     tbDurVal.textContent = fmt(+tbDur.value);
     Array.from(tbAnims.children).forEach(b => b.classList.toggle('on', b.dataset.anim === t.anim));
     Array.from(tbModes.children).forEach(b => b.classList.toggle('on', b.dataset.mode === t.mode));
     updateUndoUI();
     updateInfo();
+  }
+  function renderStrip(){
+    if (!opStrip) return;
+    const list = pageOrder(idx);
+    opStrip.textContent = '';
+    const animName = {};
+    ANIMS.forEach(a => { animName[a[0]] = a[1]; });
+    list.forEach((x, i) => {
+      const t = store.get(x.tid) || {};
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'op-chip' + (sel === x.el ? ' on' : '') + (t.mode === 'click' ? ' click' : '');
+      chip.dataset.tid = x.tid;
+      chip.title = (t.mode === 'click' ? '点一下出场' : '自动出场') + ' · 动效：' + (animName[t.anim] || '上浮') + ' · 点一下选中它';
+      const n = document.createElement('b'); n.textContent = i + 1;
+      const nm = document.createElement('span'); nm.textContent = chipLabel(x.el);
+      chip.append(n, nm);
+      chip.addEventListener('click', () => { select(x.el); });
+      opStrip.appendChild(chip);
+    });
+    const on = opStrip.querySelector('.op-chip.on');
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  /* 把某个元素往前 / 往后挪一位：按新顺序重排本页出场值（0.1s 起，间隔 = 本页间隔） */
+  function moveItem(tid, dir){
+    const si = parseInt(tid, 10);
+    const list = pageOrder(si);
+    const i = list.findIndex(x => x.tid === tid);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= list.length) return;
+    const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    const pairs = list.map((x, k) => {
+      const cur = store.get(x.tid) || readNow(x.el);
+      return { tid: x.tid, next: { d: +(0.1 + k * step).toFixed(2), dur: cur.dur, anim: cur.anim, mode: cur.mode } };
+    });
+    setMany(pairs);
+    syncUI();
+    toast('已把「' + chipLabel(byTid.get(tid)) + '」调到第 ' + (j + 1) + ' 个出场');
+    replay();
   }
   function updateInfo(){
     const list = items.filter(x => x.si === idx);
@@ -2239,6 +2318,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     if (clicks && autos) tbInfo.textContent = '本页 ' + list.length + ' 个 · 自动 ' + autos + ' 个（约 ' + max.toFixed(1) + 's）· 点一下 ' + clicks + ' 个';
     else if (clicks) tbInfo.textContent = '本页 ' + list.length + ' 个 · 全部点一下（点一下出一个）';
     else tbInfo.textContent = '本页 ' + list.length + ' 个元素 · 约 ' + max.toFixed(1) + 's 播完';
+    renderStrip();
   }
   function updateUndoUI(){
     tbUndo.disabled = undoStack.length === 0;
@@ -2597,6 +2677,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   });
   tbUndo.addEventListener('click', (e) => { e.currentTarget.blur(); undo(); });
   tbRedo.addEventListener('click', (e) => { e.currentTarget.blur(); redo(); });
+  tbUp.addEventListener('click', (e) => { e.currentTarget.blur(); if (!sel){ toast('先点页面里的一个元素'); return; } moveItem(sel.dataset.tid, -1); });
+  tbDown.addEventListener('click', (e) => { e.currentTarget.blur(); if (!sel){ toast('先点页面里的一个元素'); return; } moveItem(sel.dataset.tid, +1); });
   $('tbSeq').addEventListener('click', (e) => { e.currentTarget.blur(); seqPage(); });
   $('tbClick').addEventListener('click', (e) => { e.currentTarget.blur(); clickPage(); });
   $('tbSeqAll').addEventListener('click', (e) => { e.currentTarget.blur(); seqAll(); });
@@ -2639,7 +2721,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   window.__defenseTiming = {
     items, store, orig, select, enterTiming, exitTiming, setMany, seqPage, clickPage, seqAll, samePage, resetPage,
     undo, redo, undoStack, redoStack, applyTiming, readNow, persist,
-    syncSteps, nextStep, sceneIsClick, refreshSteps, pageClickList, clickRank, updateStepHint
+    syncSteps, nextStep, sceneIsClick, refreshSteps, pageClickList, clickRank, updateStepHint,
+    pageOrder, rankOf, moveItem, renderStrip
   };
 })();
 </script>
