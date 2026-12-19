@@ -13,19 +13,12 @@ const timelineData = [
   { id: 10, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2025年8月", title: "第二次创业：陪玩工作室", description: "作为创始人搭建4人团队，完成招聘培训与小红书引流，实现日均5单的运营规模。", side: "right" },
   { id: 11, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2025年9月", title: "独自旅行15+城市", description: "海潮起潮落万年，而我只是碰巧路过。", side: "left" },
   { id: 12, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2025年11月", title: "辩论队副队长", description: "担任学院辩论队副队长，统筹队伍招新、新人培训与赛事带队，建立赛后复盘机制。", side: "right" },
-  { id: 13, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2025年11月", title: "开启求职准备", description: "参加精智训练营，感受到竞争压力，开始认真准备求职，思考未来发展方向。", side: "left" },
-  { id: 14, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年1月", title: "线下看新国辩", description: "第一次线下看新国辩，见到喜欢很久的辩手詹青云，实现了追星梦想。", side: "right" },
-  { id: 15, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年1月", title: "百应科技 · AI 产品实习生", description: "第一段 AI 产品实习：独立 owner 海外催收、法律咨询等外呼 Agent 项目，用评测体系 + Prompt 工程把医疗口腔转化率 46%→60%、催收挂机率 87%→63%、法律信息完整采集率 45%→82%。", side: "left" },
-  { id: 16, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年2月", title: "搭建AI个人网站", description: "第一次接触 vibe coding，零基础借助AI工具，8h内完成个人网站搭建与上线。", side: "right" },
-  { id: 17, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年2月", title: "上海杯辩论赛志愿", description: "大年初三为爱（辩论）回到上海，担任上海杯华语辩论赛后勤部志愿者，负责赛事设备调试与直播。", side: "left" },
-  { id: 18, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年3月", title: "京东零售 · AI 产品实习生", description: "在智能服务与 AI 产品部做 3C 家电 AI 导购 Agent：3C 咨询下单转化率 30.2%→37.5%，单月新增增量 GMV 约 1200 万元，人工转接率 38%→23%。", side: "right" },
-  { id: 19, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年5月", title: "黑客松大赛三等奖", description: "第一次参加黑客松，在抖音AI+创变者计划苏州姑苏站与团队一起获得三等奖。", side: "left" },
-  { id: 20, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年5月", title: "线上辩论集训营", description: "参加线上辩论集训营，第一次打网辩，新国辩冠军当教练，一辩稿被夸赞为“天降英才”。", side: "right" },
-  { id: 21, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年6月", title: "成为抖音AI创变者计划社长", description: "未来有一天，我也会正式加入字节吗？", side: "left" },
-  { id: 22, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年6月", title: "拓维信息 · AI 产品实习生", description: "在 AI 鸿蒙事业部做安全作业云平台 Agent：字段预填准确率 62%→85%，单任务周期 90min→20min，作业票一次提交合格率 65%→86%。", side: "right" },
-  { id: 23, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年9月", title: "得物 · 推荐策略产品实习生", description: "在算法产品部做新品冷启与扶持策略：好新品规模 1207→2146（达成 148.2%），新品订单 +33.5%，扶持渗透率 1.25%→2.00%。", side: "left" },
-  { id: 24, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年10月", title: "浙客松华为 PC 赛道一等奖", description: "参加浙客松，在华为 PC 赛道拿到一等奖。", side: "right" },
-  { id: 25, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年12月", title: "AI入企业永联专场黑客松三等奖", description: "在「AI 入企业 · 永联专场」黑客松中，凭「校园安防智能预警平台」获得三等奖。", side: "left" }
+  { id: 13, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年1月", title: "线下看新国辩", description: "第一次线下看新国辩，见到喜欢很久的辩手詹青云，实现了追星梦想。", side: "left" },
+  { id: 14, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年2月", title: "搭建AI个人网站", description: "第一次接触 vibe coding，零基础借助AI工具，8h内完成个人网站搭建与上线。", side: "right" },
+  { id: 15, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年2月", title: "上海杯辩论赛志愿", description: "大年初三为爱（辩论）回到上海，担任上海杯华语辩论赛后勤部志愿者，负责赛事设备调试与直播。", side: "left" },
+  { id: 16, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年5月", title: "黑客松大赛三等奖", description: "第一次参加黑客松，在抖音AI+创变者计划苏州姑苏站与团队一起获得三等奖。", side: "right" },
+  { id: 17, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年5月", title: "线上辩论集训营", description: "参加线上辩论集训营，第一次打网辩，新国辩冠军当教练，一辩稿被夸赞为“天降英才”。", side: "left" },
+  { id: 18, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年6月", title: "成为抖音AI创变者计划社长", description: "未来有一天，我也会正式加入字节吗？", side: "right" }
 ]
 
 // 原独立页面 /about-me 的内容,现合并进关于页(十八般武艺之前)
