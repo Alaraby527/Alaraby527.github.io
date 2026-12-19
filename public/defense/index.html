@@ -540,7 +540,6 @@ table.xl tr:last-child td{border-bottom:none;color:#9a8f84}
 /* ============================================================
    HUD · 顶栏 / 进度轨 / 箭头 / 提示
    ============================================================ */
-   ============================================================ */
 #topbar{position:fixed;top:14px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:50;pointer-events:none;transition:opacity .5s}
 #topbar>*{pointer-events:auto}
 .hud-left{display:flex;align-items:center;gap:10px}
@@ -602,6 +601,8 @@ table.xl tr:last-child td{border-bottom:none;color:#9a8f84}
 }
 body.moved #hint{opacity:0}
 @media (max-width:1180px){#hint{display:none}}
+/* 顶栏右侧按钮变多后，窄屏隐藏中间快捷键提示，避免与 HUD 重叠 */
+@media (max-width:1360px){#hint{display:none}}
 
 /* 讲稿抽屉 */
 #notes{
@@ -628,6 +629,33 @@ body.idle:not(.notes-open) #rail,
 body.idle:not(.notes-open) .side-arrow{opacity:.28}
 body.idle:not(.notes-open) #topbar:hover,
 body.idle:not(.notes-open) #rail:hover{opacity:1}
+
+/* ============================================================
+   编辑模式
+   ============================================================ */
+body.editing, body.editing .scene{-webkit-user-select:text;user-select:text}
+body.editing:not(.notes-open) #topbar, body.editing:not(.notes-open) #rail, body.editing:not(.notes-open) .side-arrow{opacity:1}
+body.editing #btnEdit{background:var(--blue);color:#fff}
+body.editing #btnEdit kbd{background:#fff;color:var(--blue)}
+[contenteditable]{outline:none}
+body.editing [contenteditable]{cursor:text;border-radius:4px;transition:box-shadow .15s,background .15s}
+body.editing [contenteditable]:hover{box-shadow:0 0 0 2px rgba(47,129,247,.55)}
+body.editing [contenteditable]:focus{box-shadow:0 0 0 2.5px var(--blue),0 0 0 6px rgba(47,129,247,.16);background:rgba(47,129,247,.07)}
+#editbar{position:fixed;left:50%;bottom:58px;transform:translateX(-50%) translateY(14px);z-index:70;display:flex;align-items:center;gap:7px;max-width:96vw;flex-wrap:wrap;justify-content:center;background:#fff;border:2.5px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);padding:7px 10px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+body.editing #editbar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.eb-tag{font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--blue);border:2px solid var(--ink);border-radius:999px;padding:4px 10px;line-height:1.2;white-space:nowrap}
+.eb-btn{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:5px 11px;font-family:inherit;font-weight:900;font-size:13px;line-height:1.25;box-shadow:2px 2px 0 var(--ink);cursor:pointer;white-space:nowrap;transition:background .12s,transform .08s,box-shadow .08s}
+.eb-btn:hover{background:#FFF3C4}
+.eb-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.eb-btn:disabled{opacity:.32;pointer-events:none;box-shadow:none}
+.eb-btn kbd{font-family:var(--mono);font-size:10px;background:var(--ink);color:#fff;border-radius:4px;padding:0 4px;margin-left:2px}
+.eb-done{background:var(--ink);color:#fff}
+.eb-done:hover{background:#2b2b2b}
+.eb-done kbd{background:#fff;color:var(--ink)}
+.eb-sep{width:2px;height:20px;background:#E7DED2;border-radius:2px;flex:none}
+#ebState{font-family:var(--mono);font-size:11px;font-weight:700;color:#6d6359;white-space:nowrap;padding:0 2px}
+#toast{position:fixed;left:50%;top:62px;transform:translate(-50%,-10px);z-index:90;background:var(--ink);color:#fff;border-radius:999px;padding:7px 18px;font-weight:800;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:3px 3px 0 rgba(0,0,0,.22);white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body data-scene="0">
@@ -1134,6 +1162,7 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
   </div>
   <div class="hud-right">
     <button class="hud-btn" id="btnTimer" title="点击开始 / 暂停计时"><span id="timerTxt">00:00</span><small>/ 05:00</small></button>
+    <button class="hud-btn" id="btnEdit" title="编辑页面文字（E 切换，支持撤销 / 自动保存）">编辑 <kbd>E</kbd></button>
     <button class="hud-btn" id="btnNotes" title="显示 / 隐藏逐字稿（对自己可见）">讲稿 <kbd>N</kbd></button>
     <button class="hud-btn" id="btnReplay" title="重播本页动画">重播 <kbd>R</kbd></button>
     <button class="hud-btn" id="btnAuto" title="自动放映">自动</button>
@@ -1153,7 +1182,21 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
   </div>
 </footer>
 
-<div id="hint">← → 翻页 · R 重播本页 · N 讲稿 · F 全屏</div>
+<div id="hint">← → 翻页 · R 重播本页 · N 讲稿 · F 全屏 · E 编辑</div>
+
+<div id="editbar" aria-label="编辑工具栏">
+  <span class="eb-tag">编辑模式</span>
+  <button class="eb-btn" id="ebUndo" title="撤销（Ctrl / ⌘ + Z）" disabled>↶ 撤销</button>
+  <button class="eb-btn" id="ebRedo" title="重做（Ctrl / ⌘ + Shift + Z）" disabled>↷ 重做</button>
+  <span class="eb-sep"></span>
+  <button class="eb-btn" id="ebSave" title="保存到本机浏览器（Ctrl / ⌘ + S）">保存</button>
+  <button class="eb-btn" id="ebExport" title="导出带修改的 HTML 文件">导出 HTML</button>
+  <button class="eb-btn" id="ebReset" title="清除本机保存的修改，恢复原版">恢复原版</button>
+  <span class="eb-sep"></span>
+  <span id="ebState">已保存</span>
+  <button class="eb-btn eb-done" id="ebDone">完成 <kbd>Esc</kbd></button>
+</div>
+<div id="toast"></div>
 
 <aside id="notes">
   <div class="notes-head">
@@ -1347,6 +1390,7 @@ document.getElementById('startBtn').addEventListener('click', (e) => {
    键盘 / 滚轮 / 触摸
    ============================================================ */
 window.addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('editing')) return;
   const k = e.key;
   if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)){
     e.preventDefault(); next();
@@ -1363,6 +1407,7 @@ window.addEventListener('keydown', (e) => {
 
 let wheelLock = 0;
 window.addEventListener('wheel', (e) => {
+  if (document.body.classList.contains('editing')) return;
   if (document.body.classList.contains('notes-open')) return;
   const now = Date.now();
   if (now - wheelLock < 950) return;
@@ -1376,6 +1421,7 @@ window.addEventListener('touchstart', (e) => {
   touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
 }, { passive: true });
 window.addEventListener('touchend', (e) => {
+  if (document.body.classList.contains('editing')) return;
   const dx = e.changedTouches[0].clientX - touchX;
   const dy = e.changedTouches[0].clientY - touchY;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
@@ -1478,6 +1524,7 @@ document.getElementById('btnFull').addEventListener('click', (e) => { e.currentT
 /* 名言卡片：点击可重播盖章 */
 document.querySelectorAll('.s2-q').forEach(q => {
   q.addEventListener('click', () => {
+    if (document.body.classList.contains('editing')) return;
     const st = q.querySelector('.s2-stamp');
     if (!st || !scenes[3].classList.contains('active')) return;
     const rot = st.dataset.rot || '-8deg';
@@ -1506,6 +1553,387 @@ wake();
 
 /* 防止点击按钮后空格再次触发按钮点击 */
 document.querySelectorAll('button').forEach(b => b.addEventListener('click', () => b.blur()));
+</script>
+
+<script>
+/* ============================================================
+   编辑模式：可编辑 · 自动保存 · 撤销 / 重做 · 导出 HTML
+   ============================================================ */
+(function(){
+  const KEY = 'defense_edits_v1';
+  const INLINE = new Set(['SPAN','B','STRONG','EM','I','U','S','SMALL','MARK','BR','KBD','SUP','SUB','FONT','WBR','ABBR','CODE','Q','CITE','TIME','A','LABEL']);
+  const EXCLUDE_SEL = '.num,.s5-typed,#worldPct,#worldBtn,#confetti';
+
+  const editables = [];              // [{ el, id, scene }]
+  const byId = new Map();
+  const original = new Map();        // id -> 原版 innerHTML
+  const committed = new Map();       // id -> 最近一次已提交（已保存）的 innerHTML
+  const undoStack = [];
+  const redoStack = [];
+  const pending = new Map();         // id -> 输入防抖计时器
+  let savedFp = '';
+  let toastTimer = null;
+
+  const $ = (s) => document.querySelector(s);
+  const ebUndo = $('#ebUndo'), ebRedo = $('#ebRedo'), ebState = $('#ebState');
+
+  /* ---------- 自动识别可编辑文字块 ---------- */
+  function isCandidate(el){
+    if (el.closest('svg')) return false;
+    if (el.matches(EXCLUDE_SEL)) return false;
+    if (!el.textContent.trim()) return false;
+    const kids = [];
+    for (const n of el.childNodes){
+      if (n.nodeType !== 1) continue;
+      if (n.tagName === 'BR') continue;
+      if (!INLINE.has(n.tagName)) return false;       // 含块级子元素 → 是容器，继续往下拆
+      if (!n.textContent.trim()) continue;            // 纯装饰的空标签（圆点、光标等）忽略
+      kids.push(n);
+    }
+    if (kids.length === 0) return true;
+    if (kids.length === 1) return true;               // 整句（含一个高亮词/箭头等）作为一个整体编辑
+    // 多个行内强调子元素（如 em / b）整体编辑；flex/grid 排布的小标签则拆开逐个编辑
+    return kids.every(k => getComputedStyle(k).display === 'inline');
+  }
+  function walk(el, ctx){
+    if (el.nodeType !== 1) return;
+    if (el.matches(EXCLUDE_SEL)) return;
+    if (el.closest('svg')) return;
+    if (isCandidate(el)){
+      const id = ctx.sceneIdx + '-' + (ctx.n++);
+      el.dataset.editId = id;
+      editables.push({ el, id, scene: ctx.sceneIdx });
+      byId.set(id, el);
+      return;
+    }
+    for (const c of el.children) walk(c, ctx);
+  }
+  function fingerprint(map){
+    let s = '';
+    map.forEach((v, k) => { s += k + ':' + v + '|'; });
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36) + ':' + s.length;
+  }
+  function collect(){
+    scenes.forEach((scene, si) => {
+      const ctx = { sceneIdx: si, n: 0 };
+      for (const c of scene.children) walk(c, ctx);
+    });
+    editables.forEach(({ el, id }) => original.set(id, el.innerHTML));
+    savedFp = fingerprint(original);
+  }
+
+  /* ---------- 本机保存 / 读取 ---------- */
+  function persistNow(){
+    const edits = {};
+    committed.forEach((html, id) => { if (html !== original.get(id)) edits[id] = html; });
+    try {
+      if (!Object.keys(edits).length) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, JSON.stringify({ v: 1, fp: savedFp, ts: Date.now(), edits }));
+    } catch (err) { console.warn('[edit] persist failed', err); }
+  }
+  function loadSaved(){
+    let raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (err) { return; }
+    if (!raw) return;
+    let data;
+    try { data = JSON.parse(raw); } catch (err) { return; }
+    if (!data || data.v !== 1 || !data.edits) return;
+    if (data.fp && data.fp !== savedFp){
+      // 原版页面已更新，旧的本机修改不再匹配
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      return;
+    }
+    Object.keys(data.edits).forEach(id => {
+      const el = byId.get(id);
+      if (el) el.innerHTML = data.edits[id];
+    });
+  }
+  function hasEdits(){
+    let dirty = false;
+    committed.forEach((html, id) => { if (html !== original.get(id)) dirty = true; });
+    return dirty;
+  }
+
+  /* ---------- 撤销 / 重做 ---------- */
+  function nowStr(){
+    const d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function setState(txt, dirty){
+    ebState.textContent = txt;
+    ebState.style.color = dirty ? '#c2410c' : '#6d6359';
+  }
+  function updateUI(){
+    ebUndo.disabled = undoStack.length === 0;
+    ebRedo.disabled = redoStack.length === 0;
+  }
+  function commit(id){
+    const t = pending.get(id);
+    if (t !== undefined){ clearTimeout(t); pending.delete(id); }
+    const el = byId.get(id);
+    if (!el) return false;
+    const after = el.innerHTML;
+    const before = committed.get(id);
+    if (after === before){ if (!pending.size) setState(hasEdits() ? '已自动保存 ' + nowStr() : '已保存', false); return false; }
+    undoStack.push({ id, before, after });
+    if (undoStack.length > 400) undoStack.shift();
+    redoStack.length = 0;
+    committed.set(id, after);
+    persistNow();
+    setState('已自动保存 ' + nowStr(), false);
+    updateUI();
+    return true;
+  }
+  function flushAll(){
+    Array.from(pending.keys()).forEach(id => commit(id));
+  }
+  function jumpToSceneOf(id){
+    const si = parseInt(id.split('-')[0], 10);
+    if (!isNaN(si) && si !== idx) go(si);
+  }
+  function undo(){
+    flushAll();
+    const e = undoStack.pop();
+    if (!e){ toast('没有可撤销的操作'); return; }
+    redoStack.push(e);
+    const el = byId.get(e.id);
+    if (el){
+      el.innerHTML = e.before;
+      committed.set(e.id, e.before);
+      persistNow();
+      jumpToSceneOf(e.id);
+    }
+    updateUI();
+    setState(hasEdits() ? '已撤销（已自动保存 ' + nowStr() + '）' : '已撤销', false);
+    toast('已撤销：' + (el ? (scenes[parseInt(e.id, 10)].dataset.label || '') : ''));
+  }
+  function redo(){
+    flushAll();
+    const e = redoStack.pop();
+    if (!e){ toast('没有可重做的操作'); return; }
+    undoStack.push(e);
+    const el = byId.get(e.id);
+    if (el){
+      el.innerHTML = e.after;
+      committed.set(e.id, e.after);
+      persistNow();
+      jumpToSceneOf(e.id);
+    }
+    updateUI();
+    setState('已重做（已自动保存 ' + nowStr() + '）', false);
+    toast('已重做');
+  }
+
+  /* ---------- 提示条 ---------- */
+  function toast(msg, ms){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), ms || 2000);
+  }
+
+  /* ---------- 编辑模式开关 ---------- */
+  function setEditing(on){
+    const editing = document.body.classList.contains('editing');
+    if (on === editing) return;
+    if (!on){ flushAll(); persistNow(); }
+    document.body.classList.toggle('editing', on);
+    const be = document.getElementById('btnEdit');
+    be.classList.toggle('on', on);
+    editables.forEach(({ el }) => {
+      if (on){
+        try {
+          el.contentEditable = 'plaintext-only';
+          if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
+        } catch (err) { el.contentEditable = 'true'; }
+        el.setAttribute('spellcheck', 'false');
+      } else {
+        if (document.activeElement === el) el.blur();
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+      }
+    });
+    if (on){
+      document.body.classList.remove('notes-open');
+      document.getElementById('btnNotes').classList.remove('on');
+      wake();
+      setState(hasEdits() ? '已恢复本机保存的修改' : '点击任意文字开始修改', false);
+      toast('编辑模式：点击文字直接改 · Ctrl/⌘+Z 撤销 · Ctrl/⌘+S 保存 · Esc 退出', 3200);
+    } else {
+      setState(hasEdits() ? '已保存 ' + nowStr() : '已保存', false);
+      toast('已退出编辑，修改已保存在本机浏览器');
+    }
+    updateUI();
+  }
+
+  /* ---------- 手动保存 / 恢复原版 ---------- */
+  function saveNow(){
+    flushAll();
+    persistNow();
+    setState('已保存 ' + nowStr(), false);
+    toast('已保存修改到本机浏览器');
+  }
+  function resetAll(){
+    flushAll();
+    if (!hasEdits()){
+      toast('当前没有修改');
+      return;
+    }
+    if (!window.confirm('清除本机保存的所有修改，恢复成原版内容？\n（撤销记录也会一并清空）')) return;
+    pending.forEach(t => clearTimeout(t));
+    pending.clear();
+    editables.forEach(({ el, id }) => {
+      const orig = original.get(id);
+      if (orig !== undefined && el.innerHTML !== orig){
+        el.innerHTML = orig;
+        committed.set(id, orig);
+      }
+    });
+    undoStack.length = 0;
+    redoStack.length = 0;
+    persistNow();
+    updateUI();
+    setState('已恢复原版', false);
+    toast('已恢复原版内容');
+  }
+
+  /* ---------- 导出 HTML ---------- */
+  function buildExport(){
+    const clone = document.documentElement.cloneNode(true);
+    const b = clone.querySelector('body');
+    if (b){ b.removeAttribute('class'); b.removeAttribute('style'); }
+    clone.querySelectorAll('.scene').forEach(s => s.classList.remove('active', 'from-left', 'from-right'));
+
+    // 清理运行时动态生成 / 实时状态
+    const rt = clone.querySelector('#railTicks'); if (rt) rt.replaceChildren();
+    const rf = clone.querySelector('#railFill'); if (rf) rf.removeAttribute('style');
+    const rh = clone.querySelector('#railHead'); if (rh) rh.removeAttribute('style');
+    clone.querySelectorAll('.s7-confetti').forEach(x => { x.replaceChildren(); x.removeAttribute('data-done'); });
+    const wf = clone.querySelector('#worldFill'); if (wf) wf.removeAttribute('style');
+    const wp = clone.querySelector('#worldPct'); if (wp) wp.textContent = '0.1%';
+    const wb = clone.querySelector('#worldBtn'); if (wb) wb.textContent = '推一下 →';
+    const stg = clone.querySelector('#stage'); if (stg) stg.removeAttribute('style');
+    clone.querySelectorAll('.num').forEach(el => { el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix || ''); });
+
+    const timerTxt = clone.querySelector('#timerTxt'); if (timerTxt) timerTxt.textContent = '00:00';
+    const bt = clone.querySelector('#btnTimer'); if (bt) bt.classList.remove('warn', 'over');
+    const bn = clone.querySelector('#btnNotes'); if (bn) bn.classList.remove('on');
+    const ba = clone.querySelector('#btnAuto'); if (ba) ba.classList.remove('on');
+    const notes = clone.querySelector('#notes'); if (notes) notes.removeAttribute('style');
+
+    // 清理编辑态痕迹
+    clone.querySelectorAll('[contenteditable]').forEach(el => { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); });
+    clone.querySelectorAll('[data-edit-id]').forEach(el => el.removeAttribute('data-edit-id'));
+    const ebU = clone.querySelector('#ebUndo'), ebR = clone.querySelector('#ebRedo');
+    if (ebU) ebU.setAttribute('disabled', '');
+    if (ebR) ebR.setAttribute('disabled', '');
+    const tt = clone.querySelector('#toast'); if (tt) tt.classList.remove('show');
+    const ebar = clone.querySelector('#editbar'); if (ebar) ebar.classList.remove('show');
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+  function exportHTML(){
+    flushAll();
+    persistNow();
+    const html = buildExport();
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'defense-edited.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+    toast('已导出 defense-edited.html（含全部修改）');
+  }
+
+  /* ---------- 事件：输入即自动保存 ---------- */
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const host = t.closest('[data-edit-id]');
+    if (!host) return;
+    const id = host.dataset.editId;
+    setState('输入中…', true);
+    clearTimeout(pending.get(id));
+    pending.set(id, setTimeout(() => commit(id), 420));
+  });
+  document.addEventListener('focusout', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const host = t.closest('[data-edit-id]');
+    if (host && host.dataset.editId && pending.has(host.dataset.editId)) commit(host.dataset.editId);
+  });
+
+  /* 编辑模式下：点击场景内按钮 / 链接不触发跳转 */
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('editing')) return;
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#editbar') || t.closest('#topbar') || t.closest('#rail') || t.closest('.side-arrow')) return;
+    const hit = t.closest('.scene button, .scene a');
+    if (hit){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  /* 快捷键 */
+  window.addEventListener('keydown', (e) => {
+    const editing = document.body.classList.contains('editing');
+    const mod = e.metaKey || e.ctrlKey;
+    const k = e.key;
+    if (!editing){
+      if ((k === 'e' || k === 'E') && !mod && !e.altKey){
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        e.preventDefault();
+        setEditing(true);
+      }
+      return;
+    }
+    if (mod && (k === 'z' || k === 'Z')){ e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+    if (mod && (k === 'y' || k === 'Y')){ e.preventDefault(); redo(); return; }
+    if (mod && (k === 's' || k === 'S')){ e.preventDefault(); saveNow(); return; }
+    if (k === 'Escape'){ e.preventDefault(); setEditing(false); return; }
+    if ((k === 'e' || k === 'E') && !mod && !e.altKey){
+      const t = e.target;
+      if (t && t.isContentEditable) return;   // 正在打字时照常输入字母 e
+      e.preventDefault();
+      setEditing(false);
+      return;
+    }
+    if (k === 'Enter' && e.target && e.target.isContentEditable && !e.isComposing){
+      e.preventDefault();
+      e.target.blur();
+    }
+  });
+
+  /* 按钮绑定 */
+  document.getElementById('btnEdit').addEventListener('click', (e) => {
+    e.currentTarget.blur();
+    setEditing(!document.body.classList.contains('editing'));
+  });
+  ebUndo.addEventListener('click', (e) => { e.currentTarget.blur(); undo(); });
+  ebRedo.addEventListener('click', (e) => { e.currentTarget.blur(); redo(); });
+  document.getElementById('ebSave').addEventListener('click', (e) => { e.currentTarget.blur(); saveNow(); });
+  document.getElementById('ebExport').addEventListener('click', (e) => { e.currentTarget.blur(); exportHTML(); });
+  document.getElementById('ebReset').addEventListener('click', (e) => { e.currentTarget.blur(); resetAll(); });
+  document.getElementById('ebDone').addEventListener('click', (e) => { e.currentTarget.blur(); setEditing(false); });
+
+  /* 页面关闭 / 切后台前落盘 */
+  window.addEventListener('beforeunload', () => { if (pending.size) flushAll(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pending.size) flushAll(); });
+
+  /* ---------- 初始化 ---------- */
+  collect();
+  loadSaved();
+  editables.forEach(({ el, id }) => committed.set(id, el.innerHTML));
+  updateUI();
+  if (hasEdits()) setState('已恢复本机保存的修改', false); else setState('已保存', false);
+
+  /* 调试 / 自动化测试钩子 */
+  window.__defenseEdit = { editables, setEditing, undo, redo, commit, flushAll, saveNow, resetAll, exportHTML, buildExport, undoStack, redoStack };
+})();
 </script>
 </body>
 </html>
