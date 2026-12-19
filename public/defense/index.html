@@ -509,73 +509,43 @@ table.xl tr:last-child td{border-bottom:none;color:#9a8f84}
    ============================================================ */
 .sintro{background:#FFFDF6}
 .sintro::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(16,185,129,.14) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(16,185,129,.14) 1.5px,transparent 1.5px);background-size:44px 44px;pointer-events:none}
-.sintro-wrap{position:absolute;inset:0;display:grid;grid-template-columns:568px 1fr;gap:34px;padding:84px 56px 72px 64px;align-items:center}
-.sintro-left{display:flex;flex-direction:column;gap:15px}
-.sintro-kicker{display:flex;align-items:center;gap:12px}
-.sintro-kicker .pill{background:var(--yellow);font-size:16px;padding:5px 14px}
-.sintro-kicker-t{font-size:12px;color:#6d6359}
+.sintro-wrap{position:absolute;inset:0;display:grid;grid-template-columns:372px 1fr;gap:60px;padding:92px 64px 76px 76px;align-items:center}
 
-/* 证件照 + 姓名 / 专业 / 届别 */
-.sintro-hero{display:grid;grid-template-columns:172px 1fr;gap:22px;align-items:end}
-.sintro-photo{position:relative;width:172px;height:212px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:7px;box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg);--rot:-2deg}
-.sintro-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;border-radius:8px;border:2px solid var(--ink)}
-.sintro-photo::before{content:"";position:absolute;top:-13px;left:50%;width:78px;height:22px;margin-left:-39px;background:rgba(255,194,36,.85);border:2px solid var(--ink);border-radius:4px;transform:rotate(2deg);z-index:2}
-.sintro-photo-tag{position:absolute;right:-12px;bottom:-12px;background:var(--blue);color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-family:var(--mono);font-size:12px;font-weight:700;box-shadow:2px 2px 0 var(--ink);white-space:nowrap;z-index:2}
-.sintro-id{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:2px}
-.sintro-hello{font-size:19px;font-weight:900;color:#5a5046;margin-bottom:8px}
-.sintro-nameline{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.sintro-name{
-  display:inline-block;font-family:var(--serif);font-weight:900;font-size:76px;line-height:1;
-  background:var(--pink);color:#fff;padding:4px 16px 8px;border:4px solid var(--ink);border-radius:18px;
-  box-shadow:6px 6px 0 var(--ink);transform:rotate(-2deg);--rot:-2deg;
-}
-.sintro-alias{font-family:var(--mono);font-weight:700;font-size:20px;letter-spacing:.02em;padding-bottom:8px}
-.sintro-school{margin-top:16px;font-size:21px;font-weight:700;line-height:1.6;color:#2b2620}
-.sintro-school b{background:var(--yellow);border:2px solid var(--ink);border-radius:6px;padding:0 7px}
-.sintro-dir{margin-top:4px;font-size:18px;font-weight:700;color:#3b3327}
-.sintro-dir .hl-y{border:2px solid var(--ink);padding:0 6px}
+/* 左：证件照 */
+.sintro-photo{position:relative;width:336px;height:432px;justify-self:center}
+.sintro-photo-back{position:absolute;inset:0;background:var(--blue);border:3.5px solid var(--ink);border-radius:22px;transform:rotate(2.6deg) translate(4px,2px)}
+.sintro-photo-card{position:absolute;inset:0;background:#fff;border:3.5px solid var(--ink);border-radius:20px;padding:11px 11px 0;box-shadow:8px 8px 0 var(--ink);transform:rotate(-2.2deg);--rot:-2.2deg;display:flex;flex-direction:column}
+.sintro-photo-card img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 22%;border:2.5px solid var(--ink);border-radius:11px;display:block}
+.sintro-photo-card::before{content:"";position:absolute;top:-15px;left:50%;width:104px;height:26px;margin-left:-52px;background:rgba(255,194,36,.85);border:2.5px solid var(--ink);border-radius:5px;transform:rotate(2.4deg);z-index:3}
+.sintro-photo-cap{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:#5a5046}
+.sintro-stamp{width:104px;height:58px;font-size:18px;transform:rotate(-7deg);border-width:4px;position:absolute;right:-20px;bottom:38px;background:#fff;border-radius:12px;white-space:nowrap;z-index:4}
+
+/* 右：信息 */
+.sintro-info{display:flex;flex-direction:column;align-items:flex-start}
+.sintro-kicker{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sintro-kicker .pill{background:var(--yellow);font-size:17px;padding:6px 16px}
+.sintro-kicker-t{font-size:12.5px;color:#6d6359}
+.sintro-hello{font-size:24px;font-weight:900;color:#5a5046;margin-bottom:8px}
+.sintro-nameline{display:flex;align-items:flex-end;gap:20px}
+.sintro-name{display:inline-block;font-family:var(--serif);font-weight:900;font-size:106px;line-height:1;background:var(--pink);color:#fff;padding:6px 22px 10px;border:4px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-2deg);--rot:-2deg}
+.sintro-alias{font-family:var(--mono);font-weight:700;font-size:25px;letter-spacing:.02em;padding-bottom:12px}
+.sintro-school{margin-top:22px;font-size:29px;font-weight:800;line-height:1.45;color:#1c1813}
+.sintro-school b{background:var(--yellow);border:2.5px solid var(--ink);border-radius:8px;padding:1px 10px}
+.sintro-dir{margin-top:6px;font-size:22px;font-weight:700;color:#3b3327}
+.sintro-dir .hl-y{border:2px solid var(--ink);padding:0 7px}
 
 /* 一句话概括 */
-.sintro-oneliner{position:relative;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:11px 18px 13px 22px;transform:rotate(.6deg);--rot:.6deg}
-.sintro-oneliner::before{content:"";position:absolute;left:-1px;top:11px;bottom:11px;width:8px;background:var(--yellow);border:2px solid var(--ink);border-radius:0 6px 6px 0}
-.sintro-onelabel{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#6d6359;margin-bottom:5px}
-.sintro-onelabel b{background:var(--ink);color:var(--yellow);border-radius:5px;padding:1px 7px;letter-spacing:.06em}
-.sintro-onetext{font-family:var(--serif);font-size:23px;font-weight:900;line-height:1.62}
-.sintro-onetext em{font-style:normal;background:linear-gradient(transparent 58%,#FFE08A 58%);padding:0 2px}
+.sintro-oneliner{margin-top:22px;padding-left:18px;border-left:6px solid var(--ink)}
+.sintro-onelabel{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sintro-onepill{background:var(--ink);color:var(--yellow);font-size:13px;font-weight:900;letter-spacing:.08em;border-radius:6px;padding:2px 9px}
+.sintro-onelabel .tag{font-size:11.5px;color:#6d6359}
+.sintro-onetext{font-family:var(--serif);font-size:26px;font-weight:900;line-height:1.52}
+.sintro-onetext em{font-style:normal;background:linear-gradient(transparent 62%,#FFE08A 62%);padding:0 2px}
 
 /* 小标签（来自个人网站） */
-.sintro-tags{display:flex;flex-wrap:wrap;gap:8px}
-.sintro-tags span{border:2.5px solid var(--ink);border-radius:999px;padding:4px 11px;font-size:14.5px;font-weight:800;line-height:1.35;background:#fff;box-shadow:2.5px 2.5px 0 var(--ink);white-space:nowrap}
-.sintro-tags span:nth-child(1){background:var(--pink);color:#fff}
-.sintro-tags span:nth-child(2){background:var(--blue);color:#fff}
-.sintro-tags span:nth-child(3){background:var(--yellow)}
-.sintro-tags span:nth-child(4){background:#4ECDC4}
-.sintro-tags span:nth-child(5){background:#AA96DA;color:#fff}
-.sintro-tags span:nth-child(6){background:#F38181}
-.sintro-tags span:nth-child(7){background:var(--green);color:#fff}
-.sintro-tags span:nth-child(8){background:#FCBAD3}
-.sintro-tags span:nth-child(9){background:#95E1D3}
-
-.sintro-card{position:relative;background:#fff;padding:22px 28px 22px;--rot:1.1deg;transform:rotate(1.1deg);box-shadow:8px 8px 0 var(--ink)}
-.sintro-cardhead{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:2.5px dashed #D9CFC2;padding-bottom:12px}
-.sintro-cardhead .tag{font-size:12px;color:#6d6359}
-.sintro-stamp{width:96px;height:54px;font-size:17px;transform:rotate(-5deg);border-width:4px;position:absolute;right:-22px;bottom:-24px;background:#fff;border-radius:12px;white-space:nowrap;z-index:2}
-.sintro-item{padding:13px 0 12px;border-bottom:2px dashed #E7DED2}
-.sintro-item:last-child{border-bottom:none;padding-bottom:0}
-.sintro-k{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:900;margin-bottom:10px}
-.sintro-no{font-family:var(--mono);font-size:12px;color:#6d6359;border:2px solid var(--ink);border-radius:6px;padding:0 6px}
-.sintro-jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.sintro-job{border:2.5px solid var(--ink);border-radius:12px;padding:9px 11px;background:var(--paper);display:flex;flex-direction:column;gap:3px}
-.sintro-job b{font-size:19px;font-weight:900}
-.sintro-job small{font-size:12px;font-weight:700;color:#6d6359;line-height:1.3}
-.sintro-job.j1{box-shadow:3px 3px 0 var(--yellow)}
-.sintro-job.j2{box-shadow:3px 3px 0 var(--pink)}
-.sintro-job.j3{box-shadow:3px 3px 0 var(--blue)}
-.sintro-job.j4{box-shadow:3px 3px 0 var(--green)}
-.sintro-honors{display:flex;flex-wrap:wrap;gap:8px}
-.sintro-honors span{font-size:14.5px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;background:#F8F3EA}
-.sintro-honors b{font-weight:900;background:var(--yellow);border-radius:4px;padding:0 4px}
-.sintro-topic{font-family:var(--serif);font-size:27px;font-weight:700}
+.sintro-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sintro-tags span{display:inline-flex;align-items:center;gap:7px;border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:15px;font-weight:800;line-height:1.3;background:#fff;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.sintro-tags span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot,#FFC224);border:1.5px solid var(--ink);flex:none}
 
 /* ============================================================
    HUD · 顶栏 / 进度轨 / 箭头 / 提示
@@ -726,71 +696,40 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
   <!-- ===== 1 · 自我介绍 ===== -->
   <section class="scene sintro" data-scene="1" data-label="自我介绍" data-theme="#FFFDF6" data-hold="22">
     <div class="sintro-wrap">
-      <div class="sintro-left">
+      <div class="a drop d2 sintro-photo">
+        <div class="sintro-photo-back"></div>
+        <div class="sintro-photo-card">
+          <img src="assets/id-photo.jpg" alt="杨惠雯证件照">
+          <div class="sintro-photo-cap"><span>证件照 · ID PHOTO</span><span>ALARABY-527</span></div>
+        </div>
+        <div class="stamp sintro-stamp">已核验 ✓</div>
+      </div>
+      <div class="sintro-info">
         <div class="a up d1 sintro-kicker">
           <span class="pill">第 0 题 · 送分题</span>
           <span class="tag sintro-kicker-t">BEFORE THE EXAM · 考生信息</span>
         </div>
-        <div class="sintro-hero">
-          <div class="a drop d2 sintro-photo">
-            <img src="assets/id-photo.jpg" alt="杨惠雯证件照">
-            <span class="sintro-photo-tag">证件照 · ID PHOTO</span>
-          </div>
-          <div class="sintro-id">
-            <div class="a up d3 sintro-hello">先认识一下 ——</div>
-            <div class="a pop d4 sintro-nameline">
-              <span class="sintro-name">杨惠雯</span>
-              <span class="sintro-alias">Alaraby</span>
-            </div>
-            <div class="a up d5 sintro-school">上海理工大学<br><b>储能科学与工程</b> · 2027 届</div>
-            <div class="a up d6 sintro-dir">方向：<span class="hl-y">AI 产品经理</span> · 搜推 / Agent</div>
-          </div>
+        <div class="a up d3 sintro-hello">先认识一下 ——</div>
+        <div class="a pop d4 sintro-nameline">
+          <span class="sintro-name">杨惠雯</span>
+          <span class="sintro-alias">Alaraby</span>
         </div>
+        <div class="a up d5 sintro-school">上海理工大学 · <b>储能科学与工程</b> · 2027 届</div>
+        <div class="a up d6 sintro-dir">方向：<span class="hl-y">AI 产品经理</span> · 搜推 / Agent</div>
         <div class="a up d7 sintro-oneliner">
-          <div class="sintro-onelabel"><b>一句话概括</b> ONE-LINE ABOUT ME</div>
-          <div class="sintro-onetext">一个<em>讨厌循规蹈矩</em>、<br>正在学着给自己「出题」的 <em>AI 产品经理预备役</em>。</div>
+          <div class="sintro-onelabel"><span class="sintro-onepill">一句话概括</span><span class="tag">ONE-LINE ABOUT ME</span></div>
+          <div class="sintro-onetext">一个<em>讨厌循规蹈矩</em>、正在学着给自己「出题」的 <em>AI 产品经理预备役</em>。</div>
         </div>
         <div class="sintro-tags">
-          <span class="a pop d9">小镇做题家（失败版）</span>
-          <span class="a pop d10">改变世界进度 0.1%</span>
-          <span class="a pop d11">单人 15 城漂流选手</span>
-          <span class="a pop d12">创业双连败结业生</span>
-          <span class="a pop d13">杂学半吊子收藏家</span>
-          <span class="a pop d14">吉他入门永久会员</span>
-          <span class="a pop d15">辩台线下预备役</span>
-          <span class="a pop d16">平权理想打工人</span>
-          <span class="a pop" style="--d:3.02s">蓝发限定皮肤</span>
-        </div>
-      </div>
-      <div class="sintro-right">
-        <div class="a right d3 sintro-card card">
-          <div class="sintro-cardhead">
-            <span class="tag">考生信息表 · CANDIDATE PROFILE</span>
-            <span class="tag">准考证号 ALARABY-527</span>
-          </div>
-          <div class="sintro-item">
-            <div class="sintro-k"><span class="sintro-no">01</span>四段实习</div>
-            <div class="sintro-jobs">
-              <div class="sintro-job j1"><b>拓维</b><small>AI 工作流实习生</small></div>
-              <div class="sintro-job j2"><b>百应</b><small>杭州 · AI 产品实习生</small></div>
-              <div class="sintro-job j3"><b>京东零售</b><small>AI 产品实习生</small></div>
-              <div class="sintro-job j4"><b>得物</b><small>搜推产品经理实习生</small></div>
-            </div>
-          </div>
-          <div class="sintro-item">
-            <div class="sintro-k"><span class="sintro-no">02</span>场外身份</div>
-            <div class="sintro-honors">
-              <span>抖音 AI 创变者计划 · <b>社长</b></span>
-              <span>抖音黑客松 · <b>三等奖</b></span>
-              <span>腾讯云 AI 校园大使</span>
-              <span>浙客松华为 PC 赛道 · 一等奖</span>
-            </div>
-          </div>
-          <div class="sintro-item">
-            <div class="sintro-k"><span class="sintro-no">03</span>今天这份卷子</div>
-            <div class="sintro-topic">一个「还差一个词」的 2026 年度总结。</div>
-          </div>
-          <div class="stamp sintro-stamp">已核验 ✓</div>
+          <span class="a pop d9" style="--dot:#FF6B7A">小镇做题家（失败版）</span>
+          <span class="a pop d10" style="--dot:#2F81F7">改变世界进度 0.1%</span>
+          <span class="a pop d11" style="--dot:#FFC224">单人 15 城漂流选手</span>
+          <span class="a pop d12" style="--dot:#4ECDC4">创业双连败结业生</span>
+          <span class="a pop d13" style="--dot:#AA96DA">杂学半吊子收藏家</span>
+          <span class="a pop d14" style="--dot:#F38181">吉他入门永久会员</span>
+          <span class="a pop d15" style="--dot:#10B981">辩台线下预备役</span>
+          <span class="a pop d16" style="--dot:#FCBAD3">平权理想打工人</span>
+          <span class="a pop" style="--dot:#95E1D3;--d:3.02s">蓝发限定皮肤</span>
         </div>
       </div>
     </div>
@@ -1256,7 +1195,7 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
    ============================================================ */
 const NOTES = [
   { cue: "按「开始答辩 →」或 → 进入下一页，计时自动开始。", text: "各位学长姐，大家下午好。非常抱歉，因为行程原因，今天只能以线上形式完成答辩。其实这场答辩，从去年站在台上时我就在幻想：一年后，我会以什么样的姿态回到这里。" },
-  { cue: "「第 0 题 · 送分题」→ 证件照落位 → 姓名、上海理工大学 · 储能科学与工程 · 2027 届 + 一句话概括 → 个人网站标签依次弹出 → 右侧考生信息表。", text: "先花 20 秒介绍下自己：我是杨惠雯，上海理工大学储能科学与工程专业 2027 届，方向是 AI 产品经理。一句话概括：一个讨厌循规蹈矩、正在学着给自己「出题」的 AI 产品经理预备役。四段实习——拓维、百应、京东零售，现在在得物做搜推；也是抖音 AI 创变者计划社长。" },
+  { cue: "「第 0 题 · 送分题」→ 证件照落位 → 姓名、上海理工大学 · 储能科学与工程 · 2027 届 + 一句话概括 → 个人网站标签依次弹出。", text: "先花 20 秒介绍下自己：我是杨惠雯，上海理工大学储能科学与工程专业 2027 届，方向是 AI 产品经理。一句话概括：一个讨厌循规蹈矩、正在学着给自己「出题」的 AI 产品经理预备役。四段实习——拓维、百应、京东零售，现在在得物做搜推；也是抖音 AI 创变者计划社长。" },
   { cue: "「潇洒」虚化退场，「焦虑」盖章落地 → 2026 的问号卡片、站台次数 01→02。", text: "去年，我用“潇洒”概括了大学前两年，用“焦虑”总结了大三。所以今年，我一直在找一个新的词，或者一句话。" },
   { cue: "四张名言卡片依次被盖章否决（可点卡片再盖一次章）；右上角「计划 A」翻车。", text: "我希望它来自一位知名历史人物，思辨、漂亮、富有哲理，既契合大家今天的心情，又展示人类跨越时空的理性和勇气。然后像写高考作文一样，用它组织全篇，在倒数第二段轻描淡写地引用，让大家立刻赞叹：“哇，升华了，说得太好了，不愧是我要原地发奖学金的人。”我也真翻了历史人物：王阳明说“人须在事上磨”，太沉；鲁迅说“地上本没有路”，太大；加缪说“我身上有个不可战胜的夏天”，太像朋友圈文案。每一句都对，每一句又都不完全是我。" },
   { cue: "三个「为什么」逐条浮出；最后「—— 但没有。」砸下来。", text: "找着找着，我发现这一年有太多问题，想要一句漂亮话替我回答：为什么周一到周三在拉 Excel，周四周到周六在拧螺丝？为什么简历上攒了四段实习，还是说不出自己想干什么？为什么别人都有方向，只有我在打转？" },
