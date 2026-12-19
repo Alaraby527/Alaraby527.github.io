@@ -16,10 +16,11 @@ const timelineData = [
   { id: 13, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年1月", title: "线下看新国辩", description: "第一次线下看新国辩，见到喜欢很久的辩手詹青云，实现了追星梦想。", side: "left" },
   { id: 14, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年2月", title: "搭建AI个人网站", description: "第一次接触 vibe coding，零基础借助AI工具，8h内完成个人网站搭建与上线。", side: "right" },
   { id: 15, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年2月", title: "上海杯辩论赛志愿", description: "大年初三为爱（辩论）回到上海，担任上海杯华语辩论赛后勤部志愿者，负责赛事设备调试与直播。", side: "left" },
-  { id: 16, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年5月", title: "黑客松大赛三等奖", description: "第一次参加黑客松，在抖音AI+创变者计划苏州姑苏站与团队一起获得三等奖。", side: "right" },
+  { id: 16, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年5月", title: "抖音创变者计划黑客松三等奖", description: "第一次参加黑客松，在抖音AI+创变者计划苏州姑苏站与团队一起获得三等奖。", side: "right" },
   { id: 17, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年5月", title: "线上辩论集训营", description: "参加线上辩论集训营，第一次打网辩，新国辩冠军当教练，一辩稿被夸赞为“天降英才”。", side: "left" },
   { id: 18, type: "主线任务", typeColor: "bg-[#FF6B7A]", date: "2026年6月", title: "成为抖音AI创变者计划社长", description: "未来有一天，我也会正式加入字节吗？", side: "right" },
-  { id: 19, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年12月", title: "AI入企业 · 永联实业专场黑客松三等奖", description: "今年第二场黑客松：和团队用 AI 识别校园火灾、人群拥挤与冲突、保安在岗异常、异常车辆四类风险，做成一屏处置的「校园安防智能预警平台」，拿到三等奖。", side: "left" }
+  { id: 19, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年10月", title: "浙客松华为 PC 赛道一等奖", description: "参加浙客松黑客松，在华为 PC 赛道拿到一等奖。", side: "left" },
+  { id: 20, type: "支线任务", typeColor: "bg-[#2F81F7]", date: "2026年12月", title: "AI入企业 · 永联实业专场黑客松三等奖", description: "今年第二场黑客松：和团队用 AI 识别校园火灾、人群拥挤与冲突、保安在岗异常、异常车辆四类风险，做成一屏处置的「校园安防智能预警平台」，拿到三等奖。", side: "right" }
 ]
 
 // 原独立页面 /about-me 的内容,现合并进关于页(十八般武艺之前)
