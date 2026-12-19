@@ -718,6 +718,11 @@ body.timing #editbar{display:none}
 body.timing .scene .a{cursor:pointer}
 body.timing .scene .a:hover{outline:2px dashed rgba(47,129,247,.55);outline-offset:3px;border-radius:6px}
 body.timing .scene .a.tb-sel{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+body.timing .scene .a.tb-sel2{outline:2px dashed #FF6B4A;outline-offset:4px;border-radius:6px}
+.op-grp{display:inline-flex;align-items:center;gap:4px;padding:2px 5px;border:2px dashed var(--ink);border-radius:999px;background:#F4F1EA;flex:0 0 auto}
+.op-grp::before{content:"";display:none}
+.op-chip.grp{border-width:1.5px}
+.op-chip.grp b{background:#FF6B4A}
 </style>
 </head>
 <body data-scene="0">
@@ -1301,6 +1306,9 @@ body.timing .scene .a.tb-sel{outline:3px solid var(--blue);outline-offset:3px;bo
   <div class="tb-row tb-order">
     <span class="eb-tag" style="background:var(--ink)">出场顺序</span>
     <div class="op-strip" id="opStrip" aria-label="本页出场顺序"></div>
+    <span class="eb-sep"></span>
+    <button class="eb-btn" id="tbJoin" type="button" title="让几个元素一起出现：只选了一个时并到「上一个」那一步；按住 Ctrl / ⌘ 或 Shift 点多个（也可点顺序条标签）再点这里，选中的一次全出">一起出</button>
+    <button class="eb-btn" id="tbSplit" type="button" title="把选中的元素拆成各自单独出现">拆开</button>
   </div>
 </div>
 
@@ -2123,8 +2131,11 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   const tbAnims = $('tbAnims'), tbUndo = $('tbUndo'), tbRedo = $('tbRedo'), tbInfo = $('tbInfo');
   const tbModes = $('tbModes'), tbDelayLab = $('tbDelayLab'), stepHintEl = $('stepHint');
   const tbRank = $('tbRank'), tbUp = $('tbUp'), tbDown = $('tbDown'), opStrip = $('opStrip');
+  const tbJoin = $('tbJoin'), tbSplit = $('tbSplit');
 
   let sel = null;
+  const selSet = new Set();
+  let grpSeq = 1;
   let step = 0.2;
   let timingOn = false;
   let resumeEditing = false;
@@ -2146,7 +2157,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     /* 非当前页的元素没在播动画，计算值可能是 0，回退到该动效的基准时长 */
     if (!dur || dur <= 0) dur = BASE_DUR[anim] || 0.78;
     const mode = el.dataset.step === '1' ? 'click' : 'auto';
-    return { d: isNaN(d) ? 0.06 : +d.toFixed(2), dur: +dur.toFixed(2), anim, mode };
+    const g = el.dataset.grp || '';
+    return { d: isNaN(d) ? 0.06 : +d.toFixed(2), dur: +dur.toFixed(2), anim, mode, g };
   }
   function applyTiming(el, t){
     el.style.setProperty('--d', t.d.toFixed(2) + 's');
@@ -2154,15 +2166,17 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     ANAMES.forEach(a => { if (a !== t.anim) el.classList.remove(a); });
     if (t.anim !== 'up') el.classList.add(t.anim);
     if (t.mode === 'click') el.dataset.step = '1'; else el.removeAttribute('data-step');
+    if (t.g) el.dataset.grp = t.g; else el.removeAttribute('data-grp');
   }
   function persist(){
     const out = {};
     store.forEach((t, tid) => {
       const o = orig.get(tid);
       if (!o) return;
-      if (t.d !== o.d || t.dur !== o.dur || t.anim !== o.anim || t.mode !== o.mode){
+      if (t.d !== o.d || t.dur !== o.dur || t.anim !== o.anim || t.mode !== o.mode || (t.g || '') !== (o.g || '')){
         const it = { d: t.d, dur: t.dur, anim: t.anim };
         if (t.mode !== 'auto') it.mode = t.mode;
+        if (t.g) it.g = t.g;
         out[tid] = it;
       }
     });
@@ -2186,7 +2200,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
         d: clamp(+t.d || 0, 0, 30),
         dur: clamp(+t.dur || 0.78, 0.1, 5),
         anim: ANAMES.indexOf(t.anim) >= 0 ? t.anim : 'up',
-        mode: t.mode === 'click' ? 'click' : 'auto'
+        mode: t.mode === 'click' ? 'click' : 'auto',
+        g: typeof t.g === 'string' ? t.g : ''
       };
       store.set(tid, v);
       applyTiming(el, v);
@@ -2209,18 +2224,37 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     const cls = (el.className || '').toString().split(/\s+/).filter(c => c && c !== 'a' && !/^d\d+$/.test(c));
     return cls.length ? '［' + cls.slice(0, 2).join(' · ') + '］' : '［元素］';
   }
-  function select(el){
-    if (sel === el){ syncUI(); return; }
-    if (sel) sel.classList.remove('tb-sel');
-    sel = el || null;
-    if (!sel){ tbName.textContent = '点页面里的元素，选中它来设置出场时间'; return; }
-    sel.classList.add('tb-sel');
-    const si = parseInt(sel.dataset.tid, 10);
+  function paintSel(){
+    items.forEach(({ el, tid }) => {
+      el.classList.toggle('tb-sel', selSet.has(tid) && el === sel);
+      el.classList.toggle('tb-sel2', selSet.has(tid) && el !== sel);
+    });
+  }
+  function select(el, add){
+    el = el || null;
+    if (!el){
+      selSet.clear(); sel = null;
+      items.forEach(({ el: e2 }) => e2.classList.remove('tb-sel', 'tb-sel2'));
+      tbName.textContent = '点页面里的元素，选中它来设置出场时间';
+      updateInfo();
+      return;
+    }
+    const tid = el.dataset.tid, si = parseInt(tid, 10);
+    if (add){
+      if (si !== idx){ toast('多选只能选同一页的元素'); return; }
+      if (selSet.has(tid)) selSet.delete(tid); else selSet.add(tid);
+      if (!selSet.size){ select(null); return; }
+    } else {
+      if (sel === el && selSet.size === 1){ syncUI(); return; }
+      selSet.clear(); selSet.add(tid);
+    }
+    sel = byTid.get(Array.from(selSet).pop()) || el;
     if (!isNaN(si) && si !== idx) go(si);
-    tbName.textContent = labelOf(sel);
+    tbName.textContent = (selSet.size > 1 ? '已选 ' + selSet.size + ' 个 · ' : '') + labelOf(sel);
     const meta = document.createElement('em');
     meta.textContent = '第 ' + (si + 1) + ' 页';
     tbName.appendChild(meta);
+    paintSel();
     syncUI();
   }
   /* 本页所有元素按出场先后排成一列：出场值 d 小的在前（相同则按页面上下顺序） */
@@ -2232,12 +2266,41 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
       return (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
     });
   }
-  /* 本页「点一下」的元素：同样按上面的先后顺序排队 */
+  /* ---------- 分组：同一组 = 一次出场（点一下时整组一起出来） ---------- */
+  function groupKey(tid){
+    const t = store.get(tid) || {};
+    return t.g ? 'g:' + t.g : 's:' + tid;
+  }
+  function groupMembers(tid){
+    const k = groupKey(tid);
+    return items.filter(x => groupKey(x.tid) === k).map(x => x.tid);
+  }
+  /* 本页按出场先后聚成「步骤」：同一组的元素算同一步 */
+  function pageSteps(si){
+    const map = new Map(), out = [];
+    pageOrder(si).forEach(x => {
+      const k = groupKey(x.tid);
+      let s = map.get(k);
+      if (!s){ s = { key: k, members: [] }; map.set(k, s); out.push(s); }
+      s.members.push(x);
+    });
+    out.forEach(s => {
+      const t = store.get(s.members[0].tid) || {};
+      s.d = t.d || 0;
+      s.click = s.members.some(m => (store.get(m.tid) || {}).mode === 'click');
+    });
+    return out;
+  }
+  function pageClickSteps(si){ return pageSteps(si).filter(s => s.click); }
+  /* 本页「点一下」的元素（按步骤顺序摊平，供兼容旧接口） */
   function pageClickList(si){
-    return pageOrder(si).filter(x => (store.get(x.tid) || {}).mode === 'click');
+    const out = [];
+    pageClickSteps(si).forEach(s => s.members.forEach(m => out.push(m)));
+    return out;
   }
   function rankOf(tid){
-    return pageOrder(parseInt(tid, 10)).findIndex(x => x.tid === tid) + 1;
+    const si = parseInt(tid, 10), k = groupKey(tid);
+    return pageSteps(si).findIndex(s => s.key === k) + 1;
   }
   function clickRank(tid){ return rankOf(tid); }
   function chipLabel(el){
@@ -2247,18 +2310,20 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     return labelOf(el);
   }
   function syncUI(){
-    if (!sel){ updateUndoUI(); return; }
+    if (!sel){ updateUndoUI(); renderStrip(); return; }
     const t = store.get(sel.dataset.tid);
     if (!t) return;
-    const isClick = t.mode === 'click';
     const tid = sel.dataset.tid, si = parseInt(tid, 10);
-    const order = pageOrder(si);
-    const r = order.findIndex(x => x.tid === tid) + 1;
-    tbRank.textContent = '第 ' + r + ' 个 / ' + order.length;
-    tbUp.disabled = r <= 1; tbDown.disabled = r >= order.length;
+    const steps = pageSteps(si);
+    const k = groupKey(tid);
+    const si2 = steps.findIndex(s => s.key === k);
+    const cur = steps[si2] || { members: [] };
+    const grpN = cur.members.length;
+    tbRank.textContent = '第 ' + (si2 + 1) + ' 个 / ' + steps.length + (grpN > 1 ? '（' + grpN + ' 个一起）' : '');
+    tbUp.disabled = si2 <= 0; tbDown.disabled = si2 >= steps.length - 1;
     tbDelay.value = String(clamp(t.d, 0, 8));
-    tbDelayLab.textContent = isClick ? '顺序' : '出场';
-    tbDelayVal.textContent = isClick ? ('第 ' + r + ' 个') : fmt(+tbDelay.value);
+    tbDelayLab.textContent = t.mode === 'click' ? '顺序' : '出场';
+    tbDelayVal.textContent = t.mode === 'click' ? ('第 ' + (si2 + 1) + ' 个') : fmt(+tbDelay.value);
     tbDur.value = String(clamp(t.dur, 0.15, 2.5));
     tbDurVal.textContent = fmt(+tbDur.value);
     Array.from(tbAnims.children).forEach(b => b.classList.toggle('on', b.dataset.anim === t.anim));
@@ -2268,45 +2333,122 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   }
   function renderStrip(){
     if (!opStrip) return;
-    const list = pageOrder(idx);
     opStrip.textContent = '';
     const animName = {};
     ANIMS.forEach(a => { animName[a[0]] = a[1]; });
-    list.forEach((x, i) => {
-      const t = store.get(x.tid) || {};
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'op-chip' + (sel === x.el ? ' on' : '') + (t.mode === 'click' ? ' click' : '');
-      chip.dataset.tid = x.tid;
-      chip.title = (t.mode === 'click' ? '点一下出场' : '自动出场') + ' · 动效：' + (animName[t.anim] || '上浮') + ' · 点一下选中它';
-      const n = document.createElement('b'); n.textContent = i + 1;
-      const nm = document.createElement('span'); nm.textContent = chipLabel(x.el);
-      chip.append(n, nm);
-      chip.addEventListener('click', () => { select(x.el); });
-      opStrip.appendChild(chip);
+    pageSteps(idx).forEach((s, i) => {
+      const grouped = s.members.length > 1;
+      const wrap = document.createElement('span');
+      if (grouped) wrap.className = 'op-grp';
+      s.members.forEach(x => {
+        const t = store.get(x.tid) || {};
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'op-chip' + (selSet.has(x.tid) ? ' on' : '') + (t.mode === 'click' ? ' click' : '') + (grouped ? ' grp' : '');
+        chip.dataset.tid = x.tid;
+        chip.title = (t.mode === 'click' ? '点一下出场' : '自动出场')
+          + (grouped ? '（和同框的 ' + s.members.length + ' 个一起出来）' : '')
+          + ' · 动效：' + (animName[t.anim] || '上浮') + ' · 点一下选中；Ctrl/⌘ 或 Shift 多选';
+        const n = document.createElement('b'); n.textContent = i + 1;
+        const nm = document.createElement('span'); nm.textContent = chipLabel(x.el);
+        chip.append(n, nm);
+        chip.addEventListener('click', (e) => { e.preventDefault(); select(x.el, e.shiftKey || e.metaKey || e.ctrlKey); });
+        wrap.appendChild(chip);
+      });
+      opStrip.appendChild(wrap);
     });
     const on = opStrip.querySelector('.op-chip.on');
     if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
-  /* 把某个元素往前 / 往后挪一位：按新顺序重排本页出场值（0.1s 起，间隔 = 本页间隔） */
+  /* 把选中的这一「步」（单个元素或一整组）往前 / 往后挪一位，并按新顺序重排出场值 */
   function moveItem(tid, dir){
     const si = parseInt(tid, 10);
-    const list = pageOrder(si);
-    const i = list.findIndex(x => x.tid === tid);
+    const steps = pageSteps(si);
+    const i = steps.findIndex(s => s.key === groupKey(tid));
     const j = i + dir;
-    if (i < 0 || j < 0 || j >= list.length) return;
-    const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
-    const pairs = list.map((x, k) => {
-      const cur = store.get(x.tid) || readNow(x.el);
-      return { tid: x.tid, next: { d: +(0.1 + k * step).toFixed(2), dur: cur.dur, anim: cur.anim, mode: cur.mode } };
+    if (i < 0 || j < 0 || j >= steps.length) return;
+    const tmp = steps[i]; steps[i] = steps[j]; steps[j] = tmp;
+    const pairs = [];
+    steps.forEach((s, k) => {
+      const d = +(0.1 + k * step).toFixed(2);
+      s.members.forEach(m => {
+        const cur = store.get(m.tid) || readNow(m.el);
+        pairs.push({ tid: m.tid, next: { d, dur: cur.dur, anim: cur.anim, mode: cur.mode, g: cur.g || '' } });
+      });
     });
     setMany(pairs);
     syncUI();
-    toast('已把「' + chipLabel(byTid.get(tid)) + '」调到第 ' + (j + 1) + ' 个出场');
+    const mv = steps[j];
+    toast('已把「' + chipLabel(mv.members[0].el) + '」' + (mv.members.length > 1 ? '（一组 ' + mv.members.length + ' 个）' : '') + '调到第 ' + (j + 1) + ' 个出场');
     replay();
+  }
+  /* 把选中的几个元素并成一组：一次点一下 / 同时出现。
+     只选了一个元素时，把它并到「上一个」那一步里（连点几下就依次并上去）。 */
+  function joinSelected(){
+    const tids = Array.from(selSet).filter(t => parseInt(t, 10) === idx);
+    if (!tids.length){ toast('先点一个元素再点「一起出」'); return; }
+    const order = pageOrder(idx);
+    const members = new Set();
+    tids.forEach(t => groupMembers(t).forEach(m => members.add(m)));
+    if (members.size < 2){
+      const steps = pageSteps(idx);
+      const k = steps.findIndex(s => s.members.some(m => m.tid === tids[0]));
+      if (k <= 0){
+        toast('它已经是第一个出场了：按住 Ctrl / ⌘ 或 Shift 多选几个，再点「一起出」就能让它们一起出来', 3000);
+        return;
+      }
+      steps[k - 1].members.forEach(m => members.add(m.tid));
+    } else {
+      /* 选中的只涉及「一步」时，连点会继续把上一步并进来 */
+      const steps = pageSteps(idx);
+      const hit = steps.filter(s => s.members.some(m => members.has(m.tid)));
+      if (hit.length === 1){
+        const k = steps.indexOf(hit[0]);
+        if (k > 0){ steps[k - 1].members.forEach(m => members.add(m.tid)); }
+        else { toast('它已经是第一个出场了：按住 Ctrl / ⌘ 或 Shift 多选几个，再点「一起出」就能让它们一起出来', 3000); return; }
+      }
+    }
+    const anchor = order.find(x => members.has(x.tid));
+    if (!anchor) return;
+    const a = store.get(anchor.tid);
+    const anyClick = order.some(x => members.has(x.tid) && (store.get(x.tid) || {}).mode === 'click');
+    const mode = anyClick ? 'click' : 'auto';
+    const token = 'g' + (grpSeq++) + 'x' + (Date.now() % 1000);
+    const pairs = order.filter(x => members.has(x.tid)).map(x => {
+      const cur = store.get(x.tid) || readNow(x.el);
+      return { tid: x.tid, next: { d: a.d, dur: cur.dur, anim: cur.anim, mode, g: token } };
+    });
+    setMany(pairs);
+    selSet.clear(); selSet.add(anchor.tid);
+    sel = anchor.el;
+    paintSel();
+    syncUI();
+    toast('已让这 ' + members.size + ' 个元素一起出现（' + (mode === 'click' ? '点一下全出' : '自动同时出') + '），可点 ↶ 撤销', 2800);
+  }
+  /* 把选中的组拆开，各自单独出现 */
+  function splitSelected(){
+    const tids = Array.from(selSet).filter(t => parseInt(t, 10) === idx);
+    if (!tids.length){ toast('先选中要拆开的元素'); return; }
+    const members = new Set();
+    tids.forEach(t => groupMembers(t).forEach(m => members.add(m)));
+    if (members.size < 2 || !tids.some(t => (store.get(t) || {}).g)){ toast('选中的元素没有并组，不用拆'); return; }
+    const order = pageOrder(idx).filter(x => members.has(x.tid));
+    const base = order.reduce((mn, x) => Math.min(mn, (store.get(x.tid) || { d: 0 }).d), 99);
+    const pairs = order.map((x, k) => {
+      const cur = store.get(x.tid) || readNow(x.el);
+      return { tid: x.tid, next: { d: +(base + k * step).toFixed(2), dur: cur.dur, anim: cur.anim, mode: cur.mode, g: '' } };
+    });
+    setMany(pairs);
+    selSet.clear();
+    order.forEach(x => selSet.add(x.tid));
+    sel = order[0].el;
+    paintSel();
+    syncUI();
+    toast('已拆开：这 ' + order.length + ' 个元素各自单独出现', 2400);
   }
   function updateInfo(){
     const list = items.filter(x => x.si === idx);
+    const steps = pageSteps(idx);
     let max = 0, clicks = 0;
     list.forEach(x => {
       const t = store.get(x.tid);
@@ -2315,18 +2457,20 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
       else max = Math.max(max, t.d + t.dur);
     });
     const autos = list.length - clicks;
-    if (clicks && autos) tbInfo.textContent = '本页 ' + list.length + ' 个 · 自动 ' + autos + ' 个（约 ' + max.toFixed(1) + 's）· 点一下 ' + clicks + ' 个';
-    else if (clicks) tbInfo.textContent = '本页 ' + list.length + ' 个 · 全部点一下（点一下出一个）';
-    else tbInfo.textContent = '本页 ' + list.length + ' 个元素 · 约 ' + max.toFixed(1) + 's 播完';
+    const cSteps = steps.filter(s => s.click).length;
+    const grp = steps.length < list.length ? ' · ' + list.length + ' 个并成 ' + steps.length + ' 步' : '';
+    if (clicks && autos) tbInfo.textContent = '本页 ' + list.length + ' 个 · 自动 ' + autos + ' 个（约 ' + max.toFixed(1) + 's）· 点一下 ' + clicks + ' 个 / ' + cSteps + ' 下' + grp;
+    else if (clicks) tbInfo.textContent = '本页 ' + list.length + ' 个 · 点一下 ' + cSteps + ' 下出完' + grp;
+    else tbInfo.textContent = '本页 ' + list.length + ' 个元素 · 约 ' + max.toFixed(1) + 's 播完' + grp;
     renderStrip();
   }
   function updateUndoUI(){
     tbUndo.disabled = undoStack.length === 0;
     tbRedo.disabled = redoStack.length === 0;
   }
-  function snapOne(tid){ const t = store.get(tid); return t ? { d: t.d, dur: t.dur, anim: t.anim, mode: t.mode } : null; }
-  function valOf(t){ return { d: t.d, dur: t.dur, anim: t.anim, mode: t.mode === 'click' ? 'click' : 'auto' }; }
-  function sameVal(a, b){ return a.d === b.d && a.dur === b.dur && a.anim === b.anim && a.mode === b.mode; }
+  function snapOne(tid){ const t = store.get(tid); return t ? { d: t.d, dur: t.dur, anim: t.anim, mode: t.mode, g: t.g || '' } : null; }
+  function valOf(t){ return { d: t.d, dur: t.dur, anim: t.anim, mode: t.mode === 'click' ? 'click' : 'auto', g: t.g || '' }; }
+  function sameVal(a, b){ return a.d === b.d && a.dur === b.dur && a.anim === b.anim && a.mode === b.mode && (a.g || '') === (b.g || ''); }
 
   /* ---------- 撤销 / 重做 ---------- */
   function pushUndo(entry){
@@ -2399,58 +2543,60 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     toast('已重做时序修改');
   }
 
-  /* ---------- 本页批量 ---------- */
+  /* ---------- 本页批量（按「步」排，已并组的元素保持一起出现） ---------- */
   function pageItems(){ return items.filter(x => x.si === idx); }
-  function seqPage(){
-    const list = pageItems();
+  function stepsOf(si){ return pageSteps(si); }
+  function seqPage(forceMode){
     const pairs = [];
-    list.forEach((x, i) => {
-      const cur = store.get(x.tid) || readNow(x.el);
-      pairs.push({ tid: x.tid, next: { d: +(0.1 + i * step).toFixed(2), dur: cur.dur, anim: cur.anim, mode: 'auto' } });
+    stepsOf(idx).forEach((s, i) => {
+      const d = +(0.1 + i * step).toFixed(2);
+      s.members.forEach(m => {
+        const cur = store.get(m.tid) || readNow(m.el);
+        pairs.push({ tid: m.tid, next: { d, dur: cur.dur, anim: cur.anim, mode: forceMode || 'auto', g: cur.g || '' } });
+      });
     });
     setMany(pairs);
-    toast('本页已按 0.1s 起、间隔 ' + fmt(step) + ' 依次入场');
+    toast('本页已按 0.1s 起、间隔 ' + fmt(step) + ' 依次入场' + (stepsOf(idx).length < pageItems().length ? '（并组的元素一起出）' : ''));
     replay();
   }
   function clickPage(){
-    const list = pageItems();
-    const pairs = [];
-    list.forEach((x, i) => {
-      const cur = store.get(x.tid) || readNow(x.el);
-      pairs.push({ tid: x.tid, next: { d: +(0.1 + i * step).toFixed(2), dur: cur.dur, anim: cur.anim, mode: 'click' } });
-    });
-    setMany(pairs);
-    toast('本页改为「点一下出一个」：演讲时点画面 / 按空格 / →，按顺序逐个出现（可点 ↶ 撤销）', 3200);
+    const before = stepsOf(idx).length;
+    seqPage('click');
+    toast('本页改为「点一下出一个」：共 ' + before + ' 下，点画面 / 空格 / → 按顺序出现' + (before < pageItems().length ? '（并组的元素一起出）' : '') + '，可点 ↶ 撤销', 3200);
   }
   function seqAll(){
-    const counter = {};
     const pairs = [];
-    items.forEach(x => {
-      counter[x.si] = (counter[x.si] || 0);
-      const cur = store.get(x.tid) || readNow(x.el);
-      pairs.push({ tid: x.tid, next: { d: +(0.1 + counter[x.si] * step).toFixed(2), dur: cur.dur, anim: cur.anim, mode: 'auto' } });
-      counter[x.si]++;
+    scenes.forEach((sc, si) => {
+      stepsOf(si).forEach((s, i) => {
+        const d = +(0.1 + i * step).toFixed(2);
+        s.members.forEach(m => {
+          const cur = store.get(m.tid) || readNow(m.el);
+          pairs.push({ tid: m.tid, next: { d, dur: cur.dur, anim: cur.anim, mode: 'auto', g: cur.g || '' } });
+        });
+      });
     });
     setMany(pairs);
-    toast('全篇 13 页已改为依次入场（间隔 ' + fmt(step) + '），可点 ↶ 撤销');
+    toast('全篇已改为依次入场（间隔 ' + fmt(step) + '），可点 ↶ 撤销');
     replay();
   }
   function samePage(){
-    const pairs = pageItems().map(x => {
+    const pairs = [];
+    pageItems().forEach(x => {
       const cur = store.get(x.tid) || readNow(x.el);
-      return { tid: x.tid, next: { d: 0.05, dur: cur.dur, anim: cur.anim, mode: 'auto' } };
+      pairs.push({ tid: x.tid, next: { d: 0.05, dur: cur.dur, anim: cur.anim, mode: 'auto', g: cur.g || '' } });
     });
     setMany(pairs);
     toast('本页元素改为同时出现');
     replay();
   }
   function resetPage(){
-    const pairs = pageItems().map(x => {
+    const pairs = [];
+    pageItems().forEach(x => {
       const o = orig.get(x.tid);
-      return { tid: x.tid, next: { d: o.d, dur: o.dur, anim: o.anim, mode: o.mode || 'auto' } };
+      pairs.push({ tid: x.tid, next: { d: o.d, dur: o.dur, anim: o.anim, mode: o.mode || 'auto', g: '' } });
     });
     setMany(pairs);
-    toast('本页时序已恢复原版');
+    toast('本页时序已恢复原版（分组也一并清除）');
     replay();
   }
 
@@ -2463,9 +2609,14 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     b.textContent = name;
     b.addEventListener('click', () => {
       if (!sel) return;
-      const cur = store.get(sel.dataset.tid);
-      if (!cur) return;
-      setOne(sel.dataset.tid, { d: cur.d, dur: cur.dur, anim: key, mode: cur.mode });
+      const targets = selSet.size ? Array.from(selSet) : [sel.dataset.tid];
+      const pairs = [];
+      targets.forEach(tid => {
+        const cur = store.get(tid);
+        if (!cur) return;
+        pairs.push({ tid, next: { d: cur.d, dur: cur.dur, anim: key, mode: cur.mode, g: cur.g || '' } });
+      });
+      setMany(pairs);
       syncUI();
       replay();
     });
@@ -2477,13 +2628,19 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     b.addEventListener('click', () => {
       const mode = b.dataset.mode;
       if (!sel){ toast('先点页面里的一个元素'); return; }
-      const cur = store.get(sel.dataset.tid);
-      if (!cur || cur.mode === mode) return;
-      setOne(sel.dataset.tid, { d: cur.d, dur: cur.dur, anim: cur.anim, mode });
+      const targets = selSet.size ? Array.from(selSet) : [sel.dataset.tid];
+      const pairs = [];
+      targets.forEach(tid => {
+        const cur = store.get(tid);
+        if (!cur || cur.mode === mode) return;
+        pairs.push({ tid, next: { d: cur.d, dur: cur.dur, anim: cur.anim, mode, g: cur.g || '' } });
+      });
+      if (!pairs.length) return;
+      setMany(pairs);
       syncUI();
       toast(mode === 'click'
-        ? '这个元素改为「点一下」出现：演讲时点画面/空格才出现（顺序：' + clickRank(sel.dataset.tid) + '）'
-        : '这个元素改回按「出场」时间自动出现');
+        ? (targets.length > 1 ? '这 ' + targets.length + ' 个元素改为「点一下」出现' : '这个元素改为「点一下」出现') + '（顺序：第 ' + clickRank(sel.dataset.tid) + ' 个）'
+        : (targets.length > 1 ? '这 ' + targets.length + ' 个元素改回自动出现' : '这个元素改回按「出场」时间自动出现'));
     });
   });
 
@@ -2503,7 +2660,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
       d: which === 'dur' ? t.d : +tbDelay.value,
       dur: which === 'd' ? t.dur : +tbDur.value,
       anim: t.anim,
-      mode: t.mode || 'auto'
+      mode: t.mode || 'auto',
+      g: t.g || ''
     };
     store.set(tid, after);
     applyTiming(el, after);
@@ -2517,7 +2675,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     ensureDrag();
     const cur = store.get(sel.dataset.tid);
     if (!cur) return;
-    const t = { d: +tbDelay.value, dur: cur.dur, anim: cur.anim, mode: cur.mode };
+    const t = { d: +tbDelay.value, dur: cur.dur, anim: cur.anim, mode: cur.mode, g: cur.g || '' };
     store.set(sel.dataset.tid, t);
     applyTiming(sel, t);
     tbDelayVal.textContent = cur.mode === 'click' ? ('第 ' + clickRank(sel.dataset.tid) + ' 个') : fmt(+tbDelay.value);
@@ -2532,7 +2690,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     ensureDrag();
     const cur = store.get(sel.dataset.tid);
     if (!cur) return;
-    const t = { d: cur.d, dur: +tbDur.value, anim: cur.anim, mode: cur.mode };
+    const t = { d: cur.d, dur: +tbDur.value, anim: cur.anim, mode: cur.mode, g: cur.g || '' };
     store.set(sel.dataset.tid, t);
     applyTiming(sel, t);
   });
@@ -2547,34 +2705,36 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   /* ============================================================
      点击出场：演讲时点一下 / 按空格 → 按顺序出现下一个元素
      ============================================================ */
-  let stepScene = -1, stepQueue = [], stepCur = 0;
+  let stepScene = -1, stepQueue = [], stepCur = 0;   /* stepQueue：每一步是一个元素数组（同组的元素一起出） */
 
+  function sceneClickSteps(si){ return pageClickSteps(si); }
   function sceneClickEls(si){
-    return pageClickList(si).map(x => x.el);
+    const out = [];
+    sceneClickSteps(si).forEach(s => s.members.forEach(m => out.push(m.el)));
+    return out;
   }
   function sceneIsClick(si){
-    return sceneClickEls(si).length > 0;
+    return sceneClickSteps(si).length > 0;
   }
   function clearStepClasses(){
     scenes.forEach(sc => sc.querySelectorAll('.a.stepwait, .a.stepgo').forEach(el => el.classList.remove('stepwait', 'stepgo')));
   }
-  /* 进入某一页时调用：把这页「点一下」的元素先藏起来，排好点击顺序 */
+  /* 进入某一页时调用：把这页「点一下」的元素先藏起来，排好点击顺序（同组一步） */
   function syncSteps(si, skip){
     stepScene = si; stepQueue = []; stepCur = 0;
     clearStepClasses();
     if (skip){ updateStepHint(); return; }
-    stepQueue = sceneClickEls(si);
-    stepQueue.forEach(el => el.classList.add('stepwait'));
+    stepQueue = sceneClickSteps(si).map(s => s.members.map(m => m.el));
+    stepQueue.forEach(group => group.forEach(el => el.classList.add('stepwait')));
     updateStepHint();
   }
-  /* 出下一个；没有待出的返回 false（交给翻页） */
+  /* 出下一个（一步可以多个元素一起出）；没有待出的返回 false（交给翻页） */
   function nextStep(){
     if (document.body.classList.contains('editing') || document.body.classList.contains('timing')) return false;
     if (stepScene !== idx || (!stepQueue.length && sceneIsClick(idx))) syncSteps(idx, false);
     if (stepCur >= stepQueue.length) return false;
-    const el = stepQueue[stepCur++];
-    el.classList.remove('stepwait');
-    el.classList.add('stepgo');
+    const group = stepQueue[stepCur++] || [];
+    group.forEach(el => { el.classList.remove('stepwait'); el.classList.add('stepgo'); });
     updateStepHint();
     return true;
   }
@@ -2606,9 +2766,10 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     try {
       const still = sel && parseInt(sel.dataset.tid, 10) === idx;
       if (!still){
+        selSet.clear();
         const first = scenes[idx].querySelector('.a');
         if (first) select(first);
-        else { if (sel) sel.classList.remove('tb-sel'); sel = null; tbName.textContent = '本页没有可单独设置的元素'; syncUI(); }
+        else { select(null); tbName.textContent = '本页没有可单独设置的元素'; }
       } else syncUI();
       updateInfo();
     } finally { inScene = false; }
@@ -2638,7 +2799,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     updateStepHint();
     if (window.fit) requestAnimationFrame(() => fit());
     wake();
-    toast('时序模式：点元素 → 调出场/动效/自动或「点一下」；本页可一键「依次入场」或「点击出场」', 3600);
+    toast('时序模式：底部「出场顺序」看谁先谁后，↑↓ 挪位置；Ctrl/⌘ 多选几个再点「一起出」，它们就一次一起出现', 4200);
   }
   function exitTiming(backToEdit){
     if (!timingOn) return;
@@ -2646,7 +2807,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     persist();
     document.body.classList.remove('timing');
     document.getElementById('btnTiming').classList.remove('on');
-    if (sel){ sel.classList.remove('tb-sel'); sel = null; }
+    selSet.clear();
+    select(null);
     if (backToEdit && E){
       E.setEditing(false, true);
       E.setEditing(true, true);
@@ -2667,7 +2829,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     if (!t || !t.closest) return;
     if (t.closest('#timebar') || t.closest('#editbar') || t.closest('#topbar') || t.closest('#rail') || t.closest('.side-arrow') || t.closest('#notes')) return;
     const a = t.closest('.scene .a');
-    if (a){ e.preventDefault(); e.stopPropagation(); select(a); }
+    if (a){ e.preventDefault(); e.stopPropagation(); select(a, e.shiftKey || e.metaKey || e.ctrlKey); }
   }, true);
 
   /* ---------- 按钮 ---------- */
@@ -2679,6 +2841,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   tbRedo.addEventListener('click', (e) => { e.currentTarget.blur(); redo(); });
   tbUp.addEventListener('click', (e) => { e.currentTarget.blur(); if (!sel){ toast('先点页面里的一个元素'); return; } moveItem(sel.dataset.tid, -1); });
   tbDown.addEventListener('click', (e) => { e.currentTarget.blur(); if (!sel){ toast('先点页面里的一个元素'); return; } moveItem(sel.dataset.tid, +1); });
+  tbJoin.addEventListener('click', (e) => { e.currentTarget.blur(); joinSelected(); });
+  tbSplit.addEventListener('click', (e) => { e.currentTarget.blur(); splitSelected(); });
   $('tbSeq').addEventListener('click', (e) => { e.currentTarget.blur(); seqPage(); });
   $('tbClick').addEventListener('click', (e) => { e.currentTarget.blur(); clickPage(); });
   $('tbSeqAll').addEventListener('click', (e) => { e.currentTarget.blur(); seqAll(); });
@@ -2722,7 +2886,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     items, store, orig, select, enterTiming, exitTiming, setMany, seqPage, clickPage, seqAll, samePage, resetPage,
     undo, redo, undoStack, redoStack, applyTiming, readNow, persist,
     syncSteps, nextStep, sceneIsClick, refreshSteps, pageClickList, clickRank, updateStepHint,
-    pageOrder, rankOf, moveItem, renderStrip
+    pageOrder, rankOf, moveItem, renderStrip, pageSteps, pageClickSteps, groupMembers, joinSelected, splitSelected,
+    selSet, join: joinSelected, split: splitSelected
   };
 })();
 </script>
