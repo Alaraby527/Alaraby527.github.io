@@ -162,25 +162,24 @@ body.editing .scene.active .a.stepwait{opacity:1 !important;animation:none !impo
    ============================================================ */
 .s1{background:#FFE08A}
 .s1::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(11,11,11,.045) 0 2px,transparent 2px 26px)}
-.s1-wrap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 90px 1.05fr;align-items:center;padding:70px 70px 56px}
-.s1-year{margin-bottom:26px;font-size:17px}
+.s1-wrap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 90px 1.05fr;align-items:start;padding:166px 70px 56px}
+.s1-year{margin-bottom:24px;font-size:17px}
 .s1-wordwrap{display:flex;align-items:flex-end;gap:22px}
-.s1-wordwrap2{display:flex;align-items:flex-end;gap:22px;margin-top:22px}
+.s1-wordwrap2{display:flex;align-items:flex-end;gap:22px;margin-top:26px}
 .s1-small-label{font-size:18px;font-weight:700;color:#4a4034;padding-bottom:24px;white-space:nowrap}
 .s1-word{font-family:var(--serif);font-weight:900;line-height:1}
 .s1-xy{font-size:118px;color:transparent;-webkit-text-stroke:3px var(--ink);opacity:.55}
 .s1-jl{font-size:172px;background:var(--pink);color:#fff;padding:0 26px 8px;border:4px solid var(--ink);border-radius:22px;box-shadow:9px 9px 0 var(--ink);transform:rotate(-2deg);--rot:-2deg}
-.s1-note{margin-top:30px;font-size:21px;font-weight:700;color:#3b3327}
-.s1-arrow{font-size:72px;font-weight:900;text-align:center;color:var(--ink)}
+.s1-arrow{font-size:72px;font-weight:900;text-align:center;color:var(--ink);align-self:center;margin-top:40px}
 .s1-blankcard{
   position:relative;border:4px dashed var(--ink);border-radius:24px;background:rgba(255,255,255,.72);
-  padding:34px 38px 30px;min-height:360px;display:flex;flex-direction:column;justify-content:center;gap:12px;
+  padding:30px 38px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px;
 }
 .s1-qmark{font-family:var(--serif);font-size:150px;font-weight:900;line-height:.9;animation:floaty 3.4s ease-in-out infinite}
 .s1-blanktext{font-size:40px;font-weight:900}
 .s1-search{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:18px;font-weight:700;color:#4a4034;margin-top:4px}
-.s1-count{margin-top:28px;display:flex;align-items:baseline;gap:16px}
-.s1-odometer{font-family:var(--mono);font-weight:700;font-size:42px;letter-spacing:.02em}
+.s1-count{margin-top:16px;padding-top:14px;border-top:2px dashed rgba(11,11,11,.28);display:flex;align-items:baseline;gap:14px}
+.s1-odometer{font-family:var(--mono);font-weight:700;font-size:36px;letter-spacing:.02em}
 .s1-odo2{background:var(--ink);color:var(--yellow);border-radius:8px;padding:0 8px}
 
 /* ============================================================
@@ -828,19 +827,18 @@ body.timing .scene .a.tb-sel2{outline:2px dashed #FF6B4A;outline-offset:4px;bord
           <span class="s1-small-label">大三</span>
           <span class="s1-word s1-jl">焦虑</span>
         </div>
-        <div class="a fade d8 s1-note">从走下台的那天起，我就开始找今年的词。</div>
       </div>
       <div class="s1-arrow a left d7">→</div>
       <div class="s1-col">
-        <div class="a up d6 s1-year tag">2026 · 我又回来了</div>
-        <div class="a pop d8 s1-blankcard">
+        <div class="a up d8 s1-year tag">2026 · 我又回来了</div>
+        <div class="a pop d9 s1-blankcard">
           <span class="s1-qmark">?</span>
           <div class="s1-blanktext">今年，换哪一个词？</div>
           <div class="s1-search"><span class="spin-dot"></span> 搜索中…</div>
-        </div>
-        <div class="a up d10 s1-count">
-          <span class="tag">站上这个台的次数</span>
-          <span class="s1-odometer">0<span class="s1-odo2">1</span> → 0<span class="s1-odo2">2</span></span>
+          <div class="a up d11 s1-count">
+            <span class="tag">站上这个台的次数</span>
+            <span class="s1-odometer">0<span class="s1-odo2">1</span> → 0<span class="s1-odo2">2</span></span>
+          </div>
         </div>
       </div>
     </div>
@@ -1340,7 +1338,7 @@ body.timing .scene .a.tb-sel2{outline:2px dashed #FF6B4A;outline-offset:4px;bord
 const NOTES = [
   { cue: "按「开始答辩 →」或 → 进入下一页，计时自动开始。", text: "各位学长姐，大家下午好。非常抱歉，因为行程原因，今天只能以线上形式完成答辩。其实这场答辩，从去年站在台上时我就在幻想：一年后，我会以什么样的姿态回到这里。" },
   { cue: "「第 0 题 · 送分题」→ 姓名、上海理工大学 · 储能科学与工程 · 2027 届 → 一句话概括 → 个人网站标签依次弹出 → 右侧证件照落位。", text: "先花 20 秒介绍下自己：我是杨惠雯，上海理工大学储能科学与工程专业 2027 届，方向是 AI 产品经理。一句话概括：一个讨厌循规蹈矩、正在学着给自己「出题」的 AI 产品经理预备役。四段实习——拓维、百应、京东零售，现在在得物做搜推；也是抖音 AI 创变者计划社长。" },
-  { cue: "「潇洒」虚化退场，「焦虑」盖章落地 → 2026 的问号卡片、站台次数 01→02。", text: "去年，我用“潇洒”概括了大学前两年，用“焦虑”总结了大三。所以今年，我一直在找一个新的词，或者一句话。" },
+  { cue: "「潇洒」→「焦虑」→ 箭头 →「2026 我又回来了」→ 问号卡片 → 卡内站台次数 01→02。", text: "去年，我用“潇洒”概括了大学前两年，用“焦虑”总结了大三。所以今年，我一直在找一个新的词，或者一句话。" },
   { cue: "四条条件卡片依次弹出：01 知名历史人物 → 02 思辨且富有哲理 → 03 契合今天的心情 → 04 跨越时空的理性和勇气；再落到「第 5 句 待定」。", text: "我希望它来自一位知名历史人物，思辨、漂亮、富有哲理，既契合大家今天的心情，又展示人类跨越时空的理性和勇气。然后像写高考作文一样，用它组织全篇，在倒数第二段轻描淡写地引用，让大家立刻赞叹：“哇，升华了，说得太好了，不愧是我要原地发奖学金的人。”我也真翻了历史人物：王阳明说“人须在事上磨”，太沉；鲁迅说“地上本没有路”，太大；加缪说“我身上有个不可战胜的夏天”，太像朋友圈文案。每一句都对，每一句又都不完全是我。" },
   { cue: "三个「为什么」逐条浮出；最后「—— 但没有。」砸下来。", text: "找着找着，我发现这一年有太多问题，想要一句漂亮话替我回答：为什么周一到周三在拉 Excel，周四周到周六在拧螺丝？为什么简历上攒了四段实习，还是说不出自己想干什么？为什么别人都有方向，只有我在打转？" },
   { cue: "左侧表格逐行填写、右侧机械臂与波形；底部一周七天逐格盖满。", text: "去年从精智训练营结业时，我满脑子都是“竞争压力”，于是把时间填满：周一到周三在上海电气做采购实习，对型号、对交期、拉表；周四周六在交大一家具身智能初创做机械装配和数据采集，拧螺丝、连传感器、记数据。那时我真心相信：把被安排的事做好，足够忙，就能成长，就能有竞争力。" },
@@ -1721,7 +1719,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   const KEY = 'defense_edits_v1';
   /* 改版前的旧指纹：页面某些页改版后（如重做「找一句名言」页），旧批次里没动过的文字块位置没变，继续认这些修改；
      认过之后会用新指纹重存一次，之后就不再走这个兼容 */
-  const LEGACY_FPS = ['1uc4ipw:5186'];
+  const LEGACY_FPS = ['1uc4ipw:5186', 'evtyue:5258'];
   let loadedLegacy = false;
   const INLINE = new Set(['SPAN','B','STRONG','EM','I','U','S','SMALL','MARK','BR','KBD','SUP','SUB','FONT','WBR','ABBR','CODE','Q','CITE','TIME','A','LABEL']);
   const EXCLUDE_SEL = '.num,.s5-typed,#worldPct,#worldBtn,#confetti';
@@ -1802,6 +1800,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     let data;
     try { data = JSON.parse(raw); } catch (err) { return; }
     if (!data || data.v !== 1 || !data.edits) return;
+    let isLegacy = false;
     if (data.fp && data.fp !== savedFp){
       if (LEGACY_FPS.indexOf(data.fp) < 0){
         // 原版页面已更新，旧的本机修改不再匹配
@@ -1809,8 +1808,10 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
         return;
       }
       loadedLegacy = true;
+      isLegacy = true;
     }
     Object.keys(data.edits).forEach(id => {
+      if (isLegacy && id === '2-5') return;   /* 旧第 3 页被删掉的那句已不在页面里，丢弃 */
       const el = byId.get(id);
       if (el) el.innerHTML = data.edits[id];
     });
@@ -2179,6 +2180,9 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     if (t.mode === 'click') el.dataset.step = '1'; else el.removeAttribute('data-step');
     if (t.g) el.dataset.grp = t.g; else el.removeAttribute('data-grp');
   }
+  /* 第 3 页（去年·今年）改版：删掉多余那句后元素顺序变了，旧版的 tid 按新结构平移，时间按新顺序重排 */
+  const T_MIG_V1 = { '2-2': '2-2', '2-4': '2-3', '2-5': '2-4', '2-6': '2-5', '2-7': '2-6' };
+  const T_MIG_V1D = { '2-2': 0.58, '2-3': 0.88, '2-4': 1.04, '2-5': 1.22, '2-6': 1.62 };
   function persist(){
     const out = {};
     store.forEach((t, tid) => {
@@ -2193,7 +2197,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     });
     try {
       if (!Object.keys(out).length) localStorage.removeItem(TKEY);
-      else localStorage.setItem(TKEY, JSON.stringify({ v: 1, items: out }));
+      else localStorage.setItem(TKEY, JSON.stringify({ v: 2, items: out }));
     } catch (err) { console.warn('[timing] persist failed', err); }
   }
   function restore(){
@@ -2202,13 +2206,16 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     if (!raw) return;
     let data;
     try { data = JSON.parse(raw); } catch (err) { return; }
-    if (!data || data.v !== 1 || !data.items) return;
-    Object.keys(data.items).forEach(tid => {
+    if (!data || (data.v !== 1 && data.v !== 2) || !data.items) return;
+    const isV1 = data.v === 1;
+    Object.keys(data.items).forEach(oldTid => {
+      let tid = oldTid;
+      if (isV1 && T_MIG_V1[oldTid]) tid = T_MIG_V1[oldTid];
       const el = byTid.get(tid);
       if (!el) return;
-      const t = data.items[tid];
+      const t = data.items[oldTid];
       const v = {
-        d: clamp(+t.d || 0, 0, 30),
+        d: (isV1 && T_MIG_V1D[tid] !== undefined) ? T_MIG_V1D[tid] : clamp(+t.d || 0, 0, 30),
         dur: clamp(+t.dur || 0.78, 0.1, 5),
         anim: ANAMES.indexOf(t.anim) >= 0 ? t.anim : 'up',
         mode: t.mode === 'click' ? 'click' : 'auto',
@@ -2217,6 +2224,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
       store.set(tid, v);
       applyTiming(el, v);
     });
+    if (isV1) persist();   /* 旧结构迁移完立刻按新结构存回去 */
   }
 
   /* ---------- 提示 ---------- */
