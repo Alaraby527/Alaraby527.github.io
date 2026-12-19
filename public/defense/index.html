@@ -656,6 +656,28 @@ body.editing #editbar{opacity:1;pointer-events:auto;transform:translateX(-50%) t
 #ebState{font-family:var(--mono);font-size:11px;font-weight:700;color:#6d6359;white-space:nowrap;padding:0 2px}
 #toast{position:fixed;left:50%;top:62px;transform:translate(-50%,-10px);z-index:90;background:var(--ink);color:#fff;border-radius:999px;padding:7px 18px;font-weight:800;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:3px 3px 0 rgba(0,0,0,.22);white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   出场时序编辑器
+   ============================================================ */
+#timebar{position:fixed;left:50%;bottom:56px;transform:translateX(-50%) translateY(14px);z-index:72;width:min(1240px,calc(100vw - 32px));background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:9px 14px 10px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+body.timing #timebar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+body.timing #editbar{display:none}
+.tb-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tb-row+.tb-row{margin-top:7px;padding-top:7px;border-top:2px dashed #E7DED2}
+.tb-name{font-weight:900;font-size:13px;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.tb-name em{font-style:normal;font-family:var(--mono);font-size:11px;color:#8a8076;font-weight:700;margin-left:4px}
+.tb-lab{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#4a423a;white-space:nowrap}
+.tb-lab input[type=range]{width:104px;accent-color:#2F81F7;cursor:pointer}
+.tb-val{font-family:var(--mono);font-size:11.5px;font-weight:800;min-width:42px;display:inline-block;color:#2F81F7}
+.tb-anims{display:inline-flex;gap:4px;flex-wrap:wrap}
+.tb-anim{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 9px;font-family:inherit;font-weight:800;font-size:12px;line-height:1.2;cursor:pointer;transition:background .12s}
+.tb-anim:hover{background:#FFF3C4}
+.tb-anim.on{background:var(--blue);color:#fff}
+.tb-note{font-family:var(--mono);font-size:11px;color:#8a8076;font-weight:700}
+body.timing .scene .a{cursor:pointer}
+body.timing .scene .a:hover{outline:2px dashed rgba(47,129,247,.55);outline-offset:3px;border-radius:6px}
+body.timing .scene .a.tb-sel{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body data-scene="0">
@@ -1163,6 +1185,7 @@ body.editing #editbar{opacity:1;pointer-events:auto;transform:translateX(-50%) t
   <div class="hud-right">
     <button class="hud-btn" id="btnTimer" title="点击开始 / 暂停计时"><span id="timerTxt">00:00</span><small>/ 05:00</small></button>
     <button class="hud-btn" id="btnEdit" title="编辑页面文字（E 切换，支持撤销 / 自动保存）">编辑 <kbd>E</kbd></button>
+    <button class="hud-btn" id="btnTiming" title="设置每个元素的出场时间与动效（T）">时序 <kbd>T</kbd></button>
     <button class="hud-btn" id="btnNotes" title="显示 / 隐藏逐字稿（对自己可见）">讲稿 <kbd>N</kbd></button>
     <button class="hud-btn" id="btnReplay" title="重播本页动画">重播 <kbd>R</kbd></button>
     <button class="hud-btn" id="btnAuto" title="自动放映">自动</button>
@@ -1182,7 +1205,7 @@ body.editing #editbar{opacity:1;pointer-events:auto;transform:translateX(-50%) t
   </div>
 </footer>
 
-<div id="hint">← → 翻页 · R 重播本页 · N 讲稿 · F 全屏 · E 编辑</div>
+<div id="hint">← → 翻页 · R 重播本页 · N 讲稿 · F 全屏 · E 编辑 · T 时序</div>
 
 <div id="editbar" aria-label="编辑工具栏">
   <span class="eb-tag">编辑模式</span>
@@ -1197,6 +1220,34 @@ body.editing #editbar{opacity:1;pointer-events:auto;transform:translateX(-50%) t
   <button class="eb-btn eb-done" id="ebDone">完成 <kbd>Esc</kbd></button>
 </div>
 <div id="toast"></div>
+
+<div id="timebar" aria-label="出场时序设置">
+  <div class="tb-row">
+    <span class="eb-tag">出场时序</span>
+    <span class="tb-name" id="tbName">点页面里的元素，选中它来设置出场时间</span>
+    <span class="eb-sep"></span>
+    <label class="tb-lab">出场 <input type="range" id="tbDelay" min="0" max="8" step="0.05" value="0.3"><b class="tb-val" id="tbDelayVal">0.30s</b></label>
+    <label class="tb-lab">时长 <input type="range" id="tbDur" min="0.15" max="2.5" step="0.05" value="0.78"><b class="tb-val" id="tbDurVal">0.78s</b></label>
+    <span class="eb-sep"></span>
+    <span class="tb-lab">动效</span>
+    <span class="tb-anims" id="tbAnims"></span>
+  </div>
+  <div class="tb-row">
+    <span class="eb-tag" style="background:var(--ink)">本页</span>
+    <label class="tb-lab">间隔 <input type="range" id="tbStep" min="0.05" max="1.2" step="0.05" value="0.2"><b class="tb-val" id="tbStepVal">0.20s</b></label>
+    <button class="eb-btn" id="tbSeq" title="按元素上下顺序，从 0.1s 开始依次间隔入场">依次入场</button>
+    <button class="eb-btn" id="tbSeqAll" title="全部 13 页都按顺序依次入场（可撤销）">全篇依次</button>
+    <button class="eb-btn" id="tbSame" title="本页所有元素同时出现">全部同时</button>
+    <button class="eb-btn" id="tbResetPage" title="本页时序恢复成原版">恢复本页</button>
+    <span class="eb-sep"></span>
+    <button class="eb-btn" id="tbUndo" title="撤销时序修改（Ctrl/⌘+Z）" disabled>↶</button>
+    <button class="eb-btn" id="tbRedo" title="重做时序修改（Ctrl/⌘+Shift+Z）" disabled>↷</button>
+    <button class="eb-btn" id="tbReplay" title="重播本页动画看效果">重播预览</button>
+    <span class="tb-note" id="tbInfo"></span>
+    <span class="eb-sep"></span>
+    <button class="eb-btn eb-done" id="tbDone">完成 <kbd>Esc</kbd></button>
+  </div>
+</div>
 
 <aside id="notes">
   <div class="notes-head">
@@ -1736,9 +1787,9 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   }
 
   /* ---------- 编辑模式开关 ---------- */
-  function setEditing(on){
+  function setEditing(on, silent){
     const editing = document.body.classList.contains('editing');
-    if (on === editing) return;
+    if (on === editing && !silent) return;
     if (!on){ flushAll(); persistNow(); }
     document.body.classList.toggle('editing', on);
     const be = document.getElementById('btnEdit');
@@ -1761,10 +1812,10 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
       document.getElementById('btnNotes').classList.remove('on');
       wake();
       setState(hasEdits() ? '已恢复本机保存的修改' : '点击任意文字开始修改', false);
-      toast('编辑模式：点击文字直接改 · Ctrl/⌘+Z 撤销 · Ctrl/⌘+S 保存 · Esc 退出', 3200);
+      if (!silent) toast('编辑模式：点击文字直接改 · Ctrl/⌘+Z 撤销 · Ctrl/⌘+S 保存 · Esc 退出', 3200);
     } else {
       setState(hasEdits() ? '已保存 ' + nowStr() : '已保存', false);
-      toast('已退出编辑，修改已保存在本机浏览器');
+      if (!silent) toast('已退出编辑，修改已保存在本机浏览器');
     }
     updateUI();
   }
@@ -1827,6 +1878,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     // 清理编辑态痕迹
     clone.querySelectorAll('[contenteditable]').forEach(el => { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); });
     clone.querySelectorAll('[data-edit-id]').forEach(el => el.removeAttribute('data-edit-id'));
+    clone.querySelectorAll('[data-tid]').forEach(el => el.removeAttribute('data-tid'));
+    clone.querySelectorAll('.tb-sel').forEach(el => el.classList.remove('tb-sel'));
     const ebU = clone.querySelector('#ebUndo'), ebR = clone.querySelector('#ebRedo');
     if (ebU) ebU.setAttribute('disabled', '');
     if (ebR) ebR.setAttribute('disabled', '');
@@ -1879,6 +1932,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
 
   /* 快捷键 */
   window.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('timing')) return;   /* 时序模式由时序编辑器接管 */
     const editing = document.body.classList.contains('editing');
     const mod = e.metaKey || e.ctrlKey;
     const k = e.key;
@@ -1933,6 +1987,450 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
 
   /* 调试 / 自动化测试钩子 */
   window.__defenseEdit = { editables, setEditing, undo, redo, commit, flushAll, saveNow, resetAll, exportHTML, buildExport, undoStack, redoStack };
+})();
+</script>
+
+<script>
+/* ============================================================
+   出场时序编辑器：设置每个元素什么时候出现、用什么动效
+   ============================================================ */
+(function(){
+  const TKEY = 'defense_timing_v1';
+  const ANIMS = [['up','上浮'],['pop','弹出'],['drop','落下'],['slam','盖章'],['zoom','放大'],['fade','淡入'],['left','左入'],['right','右入']];
+  const ANAMES = ANIMS.map(a => a[0]);
+  const E = window.__defenseEdit;
+
+  const items = [];              // [{ el, tid, si }]
+  const byTid = new Map();       // tid -> el
+  const store = new Map();       // tid -> { d, dur, anim } 当前值
+  const orig = new Map();        // tid -> 原版值
+
+  scenes.forEach((s, si) => {
+    s.querySelectorAll('.a').forEach((el, n) => {
+      const tid = si + '-' + n;
+      el.dataset.tid = tid;
+      items.push({ el, tid, si });
+      byTid.set(tid, el);
+    });
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const tbName = $('tbName'), tbDelay = $('tbDelay'), tbDur = $('tbDur'), tbStep = $('tbStep');
+  const tbDelayVal = $('tbDelayVal'), tbDurVal = $('tbDurVal'), tbStepVal = $('tbStepVal');
+  const tbAnims = $('tbAnims'), tbUndo = $('tbUndo'), tbRedo = $('tbRedo'), tbInfo = $('tbInfo');
+
+  let sel = null;
+  let step = 0.2;
+  let timingOn = false;
+  let resumeEditing = false;
+  let dragBefore = null;
+  const undoStack = [], redoStack = [];
+  let toastTimer = null;
+
+  function fmt(v){ return (Math.round(v * 100) / 100).toFixed(2) + 's'; }
+  function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+
+  const BASE_DUR = { up: 0.78, pop: 0.62, slam: 0.5, zoom: 0.9, fade: 1.3, drop: 0.85, left: 0.78, right: 0.78 };
+  function readNow(el){
+    const cs = getComputedStyle(el);
+    const dRaw = el.style.getPropertyValue('--d') || cs.getPropertyValue('--d') || '';
+    const d = parseFloat(dRaw);
+    let anim = 'up';
+    for (const a of ANAMES){ if (el.classList.contains(a)){ anim = a; break; } }
+    let dur = parseFloat(el.style.animationDuration) || parseFloat(cs.animationDuration);
+    /* 非当前页的元素没在播动画，计算值可能是 0，回退到该动效的基准时长 */
+    if (!dur || dur <= 0) dur = BASE_DUR[anim] || 0.78;
+    return { d: isNaN(d) ? 0.06 : +d.toFixed(2), dur: +dur.toFixed(2), anim };
+  }
+  function applyTiming(el, t){
+    el.style.setProperty('--d', t.d.toFixed(2) + 's');
+    el.style.animationDuration = t.dur.toFixed(2) + 's';
+    ANAMES.forEach(a => { if (a !== t.anim) el.classList.remove(a); });
+    if (t.anim !== 'up') el.classList.add(t.anim);
+  }
+  function persist(){
+    const out = {};
+    store.forEach((t, tid) => {
+      const o = orig.get(tid);
+      if (!o) return;
+      if (t.d !== o.d || t.dur !== o.dur || t.anim !== o.anim) out[tid] = { d: t.d, dur: t.dur, anim: t.anim };
+    });
+    try {
+      if (!Object.keys(out).length) localStorage.removeItem(TKEY);
+      else localStorage.setItem(TKEY, JSON.stringify({ v: 1, items: out }));
+    } catch (err) { console.warn('[timing] persist failed', err); }
+  }
+  function restore(){
+    let raw = null;
+    try { raw = localStorage.getItem(TKEY); } catch (err) { return; }
+    if (!raw) return;
+    let data;
+    try { data = JSON.parse(raw); } catch (err) { return; }
+    if (!data || data.v !== 1 || !data.items) return;
+    Object.keys(data.items).forEach(tid => {
+      const el = byTid.get(tid);
+      if (!el) return;
+      const t = data.items[tid];
+      const v = { d: clamp(+t.d || 0, 0, 30), dur: clamp(+t.dur || 0.78, 0.1, 5), anim: ANAMES.indexOf(t.anim) >= 0 ? t.anim : 'up' };
+      store.set(tid, v);
+      applyTiming(el, v);
+    });
+  }
+
+  /* ---------- 提示 ---------- */
+  function toast(msg){
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  /* ---------- 选中 ---------- */
+  function labelOf(el){
+    const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (t) return t.length > 22 ? t.slice(0, 22) + '…' : t;
+    const cls = (el.className || '').toString().split(/\s+/).filter(c => c && c !== 'a' && !/^d\d+$/.test(c));
+    return cls.length ? '［' + cls.slice(0, 2).join(' · ') + '］' : '［元素］';
+  }
+  function select(el){
+    if (sel === el){ syncUI(); return; }
+    if (sel) sel.classList.remove('tb-sel');
+    sel = el || null;
+    if (!sel){ tbName.textContent = '点页面里的元素，选中它来设置出场时间'; return; }
+    sel.classList.add('tb-sel');
+    const si = parseInt(sel.dataset.tid, 10);
+    if (!isNaN(si) && si !== idx) go(si);
+    tbName.textContent = labelOf(sel);
+    const meta = document.createElement('em');
+    meta.textContent = '第 ' + (si + 1) + ' 页';
+    tbName.appendChild(meta);
+    syncUI();
+  }
+  function syncUI(){
+    if (!sel){ updateUndoUI(); return; }
+    const t = store.get(sel.dataset.tid);
+    if (!t) return;
+    tbDelay.value = String(clamp(t.d, 0, 8));
+    tbDelayVal.textContent = fmt(+tbDelay.value);
+    tbDur.value = String(clamp(t.dur, 0.15, 2.5));
+    tbDurVal.textContent = fmt(+tbDur.value);
+    Array.from(tbAnims.children).forEach(b => b.classList.toggle('on', b.dataset.anim === t.anim));
+    updateUndoUI();
+    updateInfo();
+  }
+  function updateInfo(){
+    const list = items.filter(x => x.si === idx);
+    let max = 0;
+    list.forEach(x => { const t = store.get(x.tid); if (t) max = Math.max(max, t.d + t.dur); });
+    tbInfo.textContent = '本页 ' + list.length + ' 个元素 · 约 ' + max.toFixed(1) + 's 播完';
+  }
+  function updateUndoUI(){
+    tbUndo.disabled = undoStack.length === 0;
+    tbRedo.disabled = redoStack.length === 0;
+  }
+  function snapOne(tid){ const t = store.get(tid); return t ? { d: t.d, dur: t.dur, anim: t.anim } : null; }
+
+  /* ---------- 撤销 / 重做 ---------- */
+  function pushUndo(entry){
+    undoStack.push(entry);
+    if (undoStack.length > 300) undoStack.shift();
+    redoStack.length = 0;
+    updateUndoUI();
+  }
+  function setOne(tid, t, record){
+    const el = byTid.get(tid);
+    if (!el || !t) return;
+    if (record !== false) pushUndo({ items: [{ tid, before: snapOne(tid), after: { d: t.d, dur: t.dur, anim: t.anim } }] });
+    store.set(tid, { d: t.d, dur: t.dur, anim: t.anim });
+    applyTiming(el, t);
+    persist();
+  }
+  function setMany(pairs){   // pairs: [{tid, next}]
+    const entry = { items: [] };
+    pairs.forEach(({ tid, next }) => {
+      const before = snapOne(tid);
+      const el = byTid.get(tid);
+      if (!el || !before) return;
+      if (before.d === next.d && before.dur === next.dur && before.anim === next.anim) return;
+      entry.items.push({ tid, before, after: { d: next.d, dur: next.dur, anim: next.anim } });
+      store.set(tid, { d: next.d, dur: next.dur, anim: next.anim });
+      applyTiming(el, next);
+    });
+    if (!entry.items.length) return;
+    undoStack.push(entry);
+    if (undoStack.length > 300) undoStack.shift();
+    redoStack.length = 0;
+    persist();
+    updateUndoUI();
+    syncUI();
+  }
+  function applyEntry(entry, dir){
+    entry.items.forEach(it => {
+      const t = dir === 'undo' ? it.before : it.after;
+      const el = byTid.get(it.tid);
+      if (!el || !t) return;
+      store.set(it.tid, { d: t.d, dur: t.dur, anim: t.anim });
+      applyTiming(el, t);
+    });
+    persist();
+    const first = entry.items[0];
+    if (first){
+      const si = parseInt(first.tid, 10);
+      if (!isNaN(si) && si !== idx) go(si);
+      const el = byTid.get(first.tid);
+      if (el) select(el);
+    }
+    updateUndoUI();
+  }
+  function undo(){
+    if (dragBefore){ dragBefore = null; }
+    const e = undoStack.pop();
+    if (!e){ toast('没有可撤销的时序修改'); return; }
+    redoStack.push(e);
+    applyEntry(e, 'undo');
+    toast('已撤销时序修改');
+  }
+  function redo(){
+    const e = redoStack.pop();
+    if (!e){ toast('没有可重做的时序修改'); return; }
+    undoStack.push(e);
+    applyEntry(e, 'redo');
+    toast('已重做时序修改');
+  }
+
+  /* ---------- 本页批量 ---------- */
+  function pageItems(){ return items.filter(x => x.si === idx); }
+  function seqPage(){
+    const list = pageItems();
+    const pairs = [];
+    list.forEach((x, i) => {
+      const cur = store.get(x.tid) || readNow(x.el);
+      pairs.push({ tid: x.tid, next: { d: +(0.1 + i * step).toFixed(2), dur: cur.dur, anim: cur.anim } });
+    });
+    setMany(pairs);
+    toast('本页已按 0.1s 起、间隔 ' + fmt(step) + ' 依次入场');
+    replay();
+  }
+  function seqAll(){
+    const counter = {};
+    const pairs = [];
+    items.forEach(x => {
+      counter[x.si] = (counter[x.si] || 0);
+      const cur = store.get(x.tid) || readNow(x.el);
+      pairs.push({ tid: x.tid, next: { d: +(0.1 + counter[x.si] * step).toFixed(2), dur: cur.dur, anim: cur.anim } });
+      counter[x.si]++;
+    });
+    setMany(pairs);
+    toast('全篇 13 页已改为依次入场（间隔 ' + fmt(step) + '），可点 ↶ 撤销');
+    replay();
+  }
+  function samePage(){
+    const pairs = pageItems().map(x => {
+      const cur = store.get(x.tid) || readNow(x.el);
+      return { tid: x.tid, next: { d: 0.05, dur: cur.dur, anim: cur.anim } };
+    });
+    setMany(pairs);
+    toast('本页元素改为同时出现');
+    replay();
+  }
+  function resetPage(){
+    const pairs = pageItems().map(x => {
+      const o = orig.get(x.tid);
+      return { tid: x.tid, next: { d: o.d, dur: o.dur, anim: o.anim } };
+    });
+    setMany(pairs);
+    toast('本页时序已恢复原版');
+    replay();
+  }
+
+  /* ---------- 动效按钮 ---------- */
+  ANIMS.forEach(([key, name]) => {
+    const b = document.createElement('button');
+    b.className = 'tb-anim';
+    b.type = 'button';
+    b.dataset.anim = key;
+    b.textContent = name;
+    b.addEventListener('click', () => {
+      if (!sel) return;
+      const cur = store.get(sel.dataset.tid);
+      if (!cur) return;
+      setOne(sel.dataset.tid, { d: cur.d, dur: cur.dur, anim: key });
+      syncUI();
+      replay();
+    });
+    tbAnims.appendChild(b);
+  });
+
+  /* ---------- 滑块：拖动实时生效，松手记录一次撤销 + 重播 ---------- */
+  function ensureDrag(){
+    if (dragBefore || !sel) return;
+    const t = snapOne(sel.dataset.tid);
+    if (t) dragBefore = { tid: sel.dataset.tid, t };
+  }
+  function endDrag(which){
+    if (!dragBefore) return;
+    const { tid, t } = dragBefore;
+    dragBefore = null;
+    const el = byTid.get(tid);
+    if (!el || !t) return;
+    const after = {
+      d: which === 'dur' ? t.d : +tbDelay.value,
+      dur: which === 'd' ? t.dur : +tbDur.value,
+      anim: t.anim
+    };
+    store.set(tid, after);
+    applyTiming(el, after);
+    persist();
+    if (t.d !== after.d || t.dur !== after.dur) pushUndo({ items: [{ tid, before: t, after }] });
+    syncUI();
+    replay();
+  }
+  tbDelay.addEventListener('input', () => {
+    tbDelayVal.textContent = fmt(+tbDelay.value);
+    if (!sel) return;
+    ensureDrag();
+    const cur = store.get(sel.dataset.tid);
+    if (!cur) return;
+    const t = { d: +tbDelay.value, dur: cur.dur, anim: cur.anim };
+    store.set(sel.dataset.tid, t);
+    applyTiming(sel, t);
+  });
+  tbDelay.addEventListener('change', () => {
+    if (sel) endDrag('d');
+    else toast('先点页面里的一个元素');
+  });
+  tbDur.addEventListener('input', () => {
+    tbDurVal.textContent = fmt(+tbDur.value);
+    if (!sel) return;
+    ensureDrag();
+    const cur = store.get(sel.dataset.tid);
+    if (!cur) return;
+    const t = { d: cur.d, dur: +tbDur.value, anim: cur.anim };
+    store.set(sel.dataset.tid, t);
+    applyTiming(sel, t);
+  });
+  tbDur.addEventListener('change', () => {
+    if (sel) endDrag('dur');
+  });
+  tbStep.addEventListener('input', () => {
+    step = +tbStep.value;
+    tbStepVal.textContent = fmt(step);
+  });
+
+  /* ---------- 选中元素：捕获阶段拦截点击 ---------- */
+  document.addEventListener('click', (e) => {
+    if (!timingOn) return;
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#timebar') || t.closest('#editbar') || t.closest('#topbar') || t.closest('#rail') || t.closest('.side-arrow') || t.closest('#notes')) return;
+    const a = t.closest('.scene .a');
+    if (a){ e.preventDefault(); e.stopPropagation(); select(a); }
+  }, true);
+
+  /* ---------- 切换页面时刷新选中 ---------- */
+  const origActivate = window.activate;
+  let inScene = false;
+  function onScene(){
+    if (!timingOn) return;
+    inScene = true;
+    try {
+      const still = sel && parseInt(sel.dataset.tid, 10) === idx;
+      if (!still){
+        const first = scenes[idx].querySelector('.a');
+        if (first) select(first);
+        else { if (sel) sel.classList.remove('tb-sel'); sel = null; tbName.textContent = '本页没有可单独设置的元素'; syncUI(); }
+      } else syncUI();
+      updateInfo();
+    } finally { inScene = false; }
+  }
+  if (typeof origActivate === 'function'){
+    window.activate = function(){
+      const r = origActivate.apply(this, arguments);
+      if (timingOn) onScene();
+      return r;
+    };
+  }
+
+  /* ---------- 进入 / 退出 ---------- */
+  function enterTiming(){
+    if (timingOn) return;
+    resumeEditing = document.body.classList.contains('editing');
+    if (resumeEditing && E) E.setEditing(false, true);
+    document.body.classList.remove('notes-open');
+    document.getElementById('btnNotes').classList.remove('on');
+    document.body.classList.add('editing', 'timing');
+    document.getElementById('btnTiming').classList.add('on');
+    document.getElementById('btnEdit').classList.remove('on');
+    timingOn = true;
+    const first = scenes[idx].querySelector('.a');
+    if (first) select(first); else syncUI();
+    updateInfo();
+    wake();
+    toast('时序模式：点元素 → 调出场时间/动效；本页可一键「依次入场」', 3200);
+  }
+  function exitTiming(backToEdit){
+    if (!timingOn) return;
+    timingOn = false;
+    persist();
+    document.body.classList.remove('timing');
+    document.getElementById('btnTiming').classList.remove('on');
+    if (sel){ sel.classList.remove('tb-sel'); sel = null; }
+    if (backToEdit && E){
+      E.setEditing(false, true);
+      E.setEditing(true, true);
+      document.getElementById('btnEdit').classList.add('on');
+      toast('已退出时序，回到文字编辑（修改已自动保存）');
+    } else {
+      document.body.classList.remove('editing');
+      toast('已退出，时序修改已保存在本机浏览器');
+    }
+  }
+
+  /* ---------- 按钮 ---------- */
+  document.getElementById('btnTiming').addEventListener('click', (e) => {
+    e.currentTarget.blur();
+    timingOn ? exitTiming(false) : enterTiming();
+  });
+  tbUndo.addEventListener('click', (e) => { e.currentTarget.blur(); undo(); });
+  tbRedo.addEventListener('click', (e) => { e.currentTarget.blur(); redo(); });
+  $('tbSeq').addEventListener('click', (e) => { e.currentTarget.blur(); seqPage(); });
+  $('tbSeqAll').addEventListener('click', (e) => { e.currentTarget.blur(); seqAll(); });
+  $('tbSame').addEventListener('click', (e) => { e.currentTarget.blur(); samePage(); });
+  $('tbResetPage').addEventListener('click', (e) => { e.currentTarget.blur(); resetPage(); });
+  $('tbReplay').addEventListener('click', (e) => { e.currentTarget.blur(); replay(); });
+  $('tbDone').addEventListener('click', (e) => { e.currentTarget.blur(); exitTiming(false); });
+
+  /* ---------- 快捷键 ---------- */
+  window.addEventListener('keydown', (e) => {
+    if (!timingOn) {
+      if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !e.altKey){
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        e.preventDefault();
+        enterTiming();
+      }
+      return;
+    }
+    const mod = e.metaKey || e.ctrlKey, k = e.key;
+    if (mod && (k === 'z' || k === 'Z')){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+    if (mod && (k === 'y' || k === 'Y')){ e.preventDefault(); redo(); return; }
+    if (k === 'Escape'){ e.preventDefault(); exitTiming(resumeEditing); return; }
+    if (k === 'ArrowRight' || k === 'PageDown'){ e.preventDefault(); go(idx + 1); return; }
+    if (k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); go(idx - 1); return; }
+    if (k === 'r' || k === 'R'){ e.preventDefault(); replay(); return; }
+    if (k === 'Enter'){ e.preventDefault(); replay(); return; }
+  });
+
+  /* ---------- 初始化 ---------- */
+  items.forEach(({ el, tid }) => { const t = readNow(el); orig.set(tid, t); store.set(tid, { d: t.d, dur: t.dur, anim: t.anim }); });
+  restore();
+  updateUndoUI();
+
+  window.__defenseTiming = {
+    items, store, orig, select, enterTiming, exitTiming, setMany, seqPage, seqAll, samePage, resetPage,
+    undo, redo, undoStack, redoStack, applyTiming, readNow, persist
+  };
 })();
 </script>
 </body>
