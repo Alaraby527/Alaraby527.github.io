@@ -505,7 +505,55 @@ table.xl tr:last-child td{border-bottom:none;color:#9a8f84}
 .s11-marquee .s5-marquee-track{font-size:18px;color:var(--yellow);animation-duration:30s}
 
 /* ============================================================
+   S1 · 自我介绍（第 0 题 · 送分题）
+   ============================================================ */
+.sintro{background:#FFFDF6}
+.sintro::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(16,185,129,.14) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(16,185,129,.14) 1.5px,transparent 1.5px);background-size:44px 44px;pointer-events:none}
+.sintro-wrap{position:absolute;inset:0;display:grid;grid-template-columns:490px 1fr;gap:42px;padding:94px 58px 78px 70px;align-items:center}
+.sintro-kicker{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.sintro-kicker .pill{background:var(--yellow)}
+.sintro-kicker-t{font-size:12.5px;color:#6d6359}
+.sintro-hello{font-size:23px;font-weight:900;color:#5a5046;margin-bottom:12px}
+.sintro-nameline{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sintro-name{
+  display:inline-block;font-family:var(--serif);font-weight:900;font-size:104px;line-height:1.02;
+  background:var(--pink);color:#fff;padding:0 20px 8px;border:4px solid var(--ink);border-radius:22px;
+  box-shadow:8px 8px 0 var(--ink);transform:rotate(-2deg);--rot:-2deg;
+}
+.sintro-alias{font-family:var(--mono);font-weight:700;font-size:22px;letter-spacing:.02em;padding-bottom:18px}
+.sintro-school{margin-top:26px;font-size:23px;font-weight:700;line-height:1.5}
+.sintro-school b{background:var(--yellow);border:2px solid var(--ink);border-radius:6px;padding:1px 8px}
+.sintro-dir{margin-top:10px;font-size:23px;font-weight:700}
+.sintro-dir .hl-y{border:2px solid var(--ink)}
+.sintro-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.sintro-tags span{border:2.5px solid var(--ink);border-radius:999px;padding:5px 13px;font-size:15px;font-weight:700;background:#fff;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.sintro-tags span:nth-child(1){background:var(--blue);color:#fff}
+.sintro-tags span:nth-child(2){background:var(--green);color:#fff}
+
+.sintro-card{position:relative;background:#fff;padding:22px 28px 22px;--rot:1.1deg;transform:rotate(1.1deg);box-shadow:8px 8px 0 var(--ink)}
+.sintro-cardhead{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:2.5px dashed #D9CFC2;padding-bottom:12px}
+.sintro-cardhead .tag{font-size:12px;color:#6d6359}
+.sintro-stamp{width:96px;height:54px;font-size:17px;transform:rotate(-5deg);border-width:4px;position:absolute;right:-22px;bottom:-24px;background:#fff;border-radius:12px;white-space:nowrap;z-index:2}
+.sintro-item{padding:13px 0 12px;border-bottom:2px dashed #E7DED2}
+.sintro-item:last-child{border-bottom:none;padding-bottom:0}
+.sintro-k{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:900;margin-bottom:10px}
+.sintro-no{font-family:var(--mono);font-size:12px;color:#6d6359;border:2px solid var(--ink);border-radius:6px;padding:0 6px}
+.sintro-jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sintro-job{border:2.5px solid var(--ink);border-radius:12px;padding:9px 11px;background:var(--paper);display:flex;flex-direction:column;gap:3px}
+.sintro-job b{font-size:19px;font-weight:900}
+.sintro-job small{font-size:12px;font-weight:700;color:#6d6359;line-height:1.3}
+.sintro-job.j1{box-shadow:3px 3px 0 var(--yellow)}
+.sintro-job.j2{box-shadow:3px 3px 0 var(--pink)}
+.sintro-job.j3{box-shadow:3px 3px 0 var(--blue)}
+.sintro-job.j4{box-shadow:3px 3px 0 var(--green)}
+.sintro-honors{display:flex;flex-wrap:wrap;gap:8px}
+.sintro-honors span{font-size:14.5px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;background:#F8F3EA}
+.sintro-honors b{font-weight:900;background:var(--yellow);border-radius:4px;padding:0 4px}
+.sintro-topic{font-family:var(--serif);font-size:27px;font-weight:700}
+
+/* ============================================================
    HUD · 顶栏 / 进度轨 / 箭头 / 提示
+   ============================================================ */
    ============================================================ */
 #topbar{position:fixed;top:14px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:50;pointer-events:none;transition:opacity .5s}
 #topbar>*{pointer-events:auto}
@@ -599,7 +647,7 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
 <body data-scene="0">
 
 <!-- ============================================================
-     舞台（12 个场景）
+     舞台（13 个场景）
      ============================================================ -->
 <div id="viewport">
 <div id="stage">
@@ -649,8 +697,63 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 1 · 去年 → 今年 ===== -->
-  <section class="scene s1" data-scene="1" data-label="去年 · 今年" data-theme="#FFE08A" data-hold="12">
+  <!-- ===== 1 · 自我介绍 ===== -->
+  <section class="scene sintro" data-scene="1" data-label="自我介绍" data-theme="#FFFDF6" data-hold="18">
+    <div class="sintro-wrap">
+      <div class="sintro-left">
+        <div class="a up d1 sintro-kicker">
+          <span class="pill">第 0 题 · 送分题</span>
+          <span class="tag sintro-kicker-t">BEFORE THE EXAM · 考生信息</span>
+        </div>
+        <div class="a up d2 sintro-hello">先认识一下 ——</div>
+        <div class="a pop d3 sintro-nameline">
+          <span class="sintro-name">杨惠雯</span>
+          <span class="sintro-alias">Alaraby</span>
+        </div>
+        <div class="a up d4 sintro-school">上海理工大学 · <b>储能科学与工程</b> · 2027 届</div>
+        <div class="a up d5 sintro-dir">方向：<span class="hl-y">AI 产品经理</span> · 搜推 / Agent</div>
+        <div class="a pop d6 sintro-tags">
+          <span>小镇做题家（失败版）</span>
+          <span>改变世界进度 0.1%</span>
+          <span>单人 15 城漂流选手</span>
+        </div>
+      </div>
+      <div class="sintro-right">
+        <div class="a right d3 sintro-card card">
+          <div class="sintro-cardhead">
+            <span class="tag">考生信息表 · CANDIDATE PROFILE</span>
+            <span class="tag">准考证号 ALARABY-527</span>
+          </div>
+          <div class="sintro-item">
+            <div class="sintro-k"><span class="sintro-no">01</span>四段实习</div>
+            <div class="sintro-jobs">
+              <div class="sintro-job j1"><b>拓维</b><small>AI 工作流实习生</small></div>
+              <div class="sintro-job j2"><b>百应</b><small>杭州 · AI 产品实习生</small></div>
+              <div class="sintro-job j3"><b>京东零售</b><small>AI 产品实习生</small></div>
+              <div class="sintro-job j4"><b>得物</b><small>搜推产品经理实习生</small></div>
+            </div>
+          </div>
+          <div class="sintro-item">
+            <div class="sintro-k"><span class="sintro-no">02</span>场外身份</div>
+            <div class="sintro-honors">
+              <span>抖音 AI 创变者计划 · <b>社长</b></span>
+              <span>抖音黑客松 · <b>三等奖</b></span>
+              <span>腾讯云 AI 校园大使</span>
+              <span>浙客松华为 PC 赛道 · 一等奖</span>
+            </div>
+          </div>
+          <div class="sintro-item">
+            <div class="sintro-k"><span class="sintro-no">03</span>今天这份卷子</div>
+            <div class="sintro-topic">一个「还差一个词」的 2026 年度总结。</div>
+          </div>
+          <div class="stamp sintro-stamp">已核验 ✓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2 · 去年 → 今年 ===== -->
+  <section class="scene s1" data-scene="2" data-label="去年 · 今年" data-theme="#FFE08A" data-hold="12">
     <div class="s1-wrap">
       <div class="s1-col">
         <div class="a up d1 s1-year tag">2025 · 去年 · 这个台上</div>
@@ -680,8 +783,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 2 · 找一句名言 ===== -->
-  <section class="scene s2 dark" data-scene="2" data-label="找一句名言" data-theme="#101014" data-hold="46">
+  <!-- ===== 3 · 找一句名言 ===== -->
+  <section class="scene s2 dark" data-scene="3" data-label="找一句名言" data-theme="#101014" data-hold="46">
     <div class="s2-head">
       <div class="a up d1 tag s2-kicker">STEP 01 / 找一句名言</div>
       <h2 class="a up d2 s2-title">要求：<span class="hl-y">知名历史人物</span> · 思辨 · 有哲理 · 能升华</h2>
@@ -724,8 +827,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 3 · 三个为什么 ===== -->
-  <section class="scene s3 dark" data-scene="3" data-label="三个为什么" data-theme="#0D1B3E" data-hold="21">
+  <!-- ===== 4 · 三个为什么 ===== -->
+  <section class="scene s3 dark" data-scene="4" data-label="三个为什么" data-theme="#0D1B3E" data-hold="21">
     <div class="s3-mark">“</div>
     <div class="s3-list">
       <div class="s3-q a up d1"><span class="s3-idx">Q1</span><p>为什么周一到周三在<span class="hl-y">拉 Excel</span>，<br>周四周六在<span class="hl-b">拧螺丝</span>？</p></div>
@@ -739,8 +842,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 4 · 周一到周六 ===== -->
-  <section class="scene s4" data-scene="4" data-label="一周七天" data-theme="#F0BE3A" data-hold="30">
+  <!-- ===== 5 · 周一到周六 ===== -->
+  <section class="scene s4" data-scene="5" data-label="一周七天" data-theme="#F0BE3A" data-hold="30">
     <div class="s4-top">
       <span class="a up d1 pill">2025 冬 — 2026 春</span>
       <h2 class="a up d2 s4-title">一周七天，我把自己填满</h2>
@@ -809,8 +912,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 5 · 辞职 & 个人网站 ===== -->
-  <section class="scene s5" data-scene="5" data-label="辞职 · 建站" data-theme="#FAF5F0" data-hold="29">
+  <!-- ===== 6 · 辞职 & 个人网站 ===== -->
+  <section class="scene s5" data-scene="6" data-label="辞职 · 建站" data-theme="#FAF5F0" data-hold="29">
     <div class="s5-left">
       <div class="a up d1 tag" style="color:#6d6359">某一天 · 实习一个月后</div>
       <h2 class="a pop d2 s5-quit">我辞职了。</h2>
@@ -863,8 +966,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 6 · 腾讯面邀 → 只是 demo ===== -->
-  <section class="scene s6" data-scene="6" data-label="只是 demo" data-theme="#2F81F7" data-hold="20">
+  <!-- ===== 7 · 腾讯面邀 → 只是 demo ===== -->
+  <section class="scene s6" data-scene="7" data-label="只是 demo" data-theme="#2F81F7" data-hold="20">
     <div class="s6-left">
       <div class="a drop d1 s6-invite card">
         <div class="tag">INTERVIEW INVITE</div>
@@ -883,8 +986,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 7 · 黑客松 → 社长 ===== -->
-  <section class="scene s7 dark" data-scene="7" data-label="黑客松 · 社长" data-theme="#0F0F12" data-hold="28">
+  <!-- ===== 8 · 黑客松 → 社长 ===== -->
+  <section class="scene s7 dark" data-scene="8" data-label="黑客松 · 社长" data-theme="#0F0F12" data-hold="28">
     <div class="s7-confetti" id="confetti"></div>
     <div class="s7-left">
       <div class="a up d1 tag">2026.05 · 第一次黑客松</div>
@@ -911,8 +1014,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 8 · 四段路 ===== -->
-  <section class="scene s8" data-scene="8" data-label="四段路" data-theme="#FAF5F0" data-hold="23">
+  <!-- ===== 9 · 四段路 ===== -->
+  <section class="scene s8" data-scene="9" data-label="四段路" data-theme="#FAF5F0" data-hold="23">
     <div class="s8-head">
       <h2 class="a up d1 s8-title">四段路：从「被安排的事」到「我认定的事」</h2>
       <div class="a up d1 tag">2026.07 — NOW · AI 产品经理</div>
@@ -963,8 +1066,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     <div class="a up d11 s8-foot">我想做一个<b>离真实用户更近</b>的 AI 产品经理。</div>
   </section>
 
-  <!-- ===== 9 · 倒数第二段 → 出题 ===== -->
-  <section class="scene s9 dark" data-scene="9" data-label="倒数第二段 · 出题" data-theme="#0B0B10" data-hold="37">
+  <!-- ===== 10 · 倒数第二段 → 出题 ===== -->
+  <section class="scene s9 dark" data-scene="10" data-label="倒数第二段 · 出题" data-theme="#0B0B10" data-hold="37">
     <div class="s9-label a fade d1">— 倒数第二段 —</div>
     <div class="s9-gifts">
       <div class="a up d2 s9-nope">我还是没能找到那句完美的名言。</div>
@@ -987,8 +1090,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 10 · 那句名言（Coda） ===== -->
-  <section class="scene s10 dark" data-scene="10" data-label="那句名言" data-theme="#140F2B" data-hold="12">
+  <!-- ===== 11 · 那句名言（Coda） ===== -->
+  <section class="scene s10 dark" data-scene="11" data-label="那句名言" data-theme="#140F2B" data-hold="12">
     <div class="s10-spot"></div>
     <div class="s10-qmark">“</div>
     <div class="s10-body">
@@ -1002,8 +1105,8 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
     </div>
   </section>
 
-  <!-- ===== 11 · 未来 + 谢谢 ===== -->
-  <section class="scene s11" data-scene="11" data-label="未来 · 谢谢" data-theme="#FAF5F0" data-hold="31">
+  <!-- ===== 12 · 未来 + 谢谢 ===== -->
+  <section class="scene s11" data-scene="12" data-label="未来 · 谢谢" data-theme="#FAF5F0" data-hold="31">
     <div class="s11-left">
       <div class="a up d1 tag">NEXT / 未来规划</div>
       <div class="s11-cards">
@@ -1109,6 +1212,7 @@ body.idle:not(.notes-open) #rail:hover{opacity:1}
    ============================================================ */
 const NOTES = [
   { cue: "按「开始答辩 →」或 → 进入下一页，计时自动开始。", text: "各位学长姐，大家下午好。非常抱歉，因为行程原因，今天只能以线上形式完成答辩。其实这场答辩，从去年站在台上时我就在幻想：一年后，我会以什么样的姿态回到这里。" },
+  { cue: "「第 0 题 · 送分题」→ 姓名、学校、方向依次落位 → 四段实习卡片亮起 → 「已核验」盖章。", text: "先花 20 秒介绍下自己：我是杨惠雯，上海理工大学储能科学与工程专业 2027 届，方向是 AI 产品经理。四段实习——拓维、百应、京东零售，现在在得物做搜推；也是抖音 AI 创变者计划社长。" },
   { cue: "「潇洒」虚化退场，「焦虑」盖章落地 → 2026 的问号卡片、站台次数 01→02。", text: "去年，我用“潇洒”概括了大学前两年，用“焦虑”总结了大三。所以今年，我一直在找一个新的词，或者一句话。" },
   { cue: "四张名言卡片依次被盖章否决（可点卡片再盖一次章）；右上角「计划 A」翻车。", text: "我希望它来自一位知名历史人物，思辨、漂亮、富有哲理，既契合大家今天的心情，又展示人类跨越时空的理性和勇气。然后像写高考作文一样，用它组织全篇，在倒数第二段轻描淡写地引用，让大家立刻赞叹：“哇，升华了，说得太好了，不愧是我要原地发奖学金的人。”我也真翻了历史人物：王阳明说“人须在事上磨”，太沉；鲁迅说“地上本没有路”，太大；加缪说“我身上有个不可战胜的夏天”，太像朋友圈文案。每一句都对，每一句又都不完全是我。" },
   { cue: "三个「为什么」逐条浮出；最后「—— 但没有。」砸下来。", text: "找着找着，我发现这一年有太多问题，想要一句漂亮话替我回答：为什么周一到周三在拉 Excel，周四周到周六在拧螺丝？为什么简历上攒了四段实习，还是说不出自己想干什么？为什么别人都有方向，只有我在打转？" },
@@ -1236,9 +1340,9 @@ function activate(i, dir){
   btnNext.classList.toggle('disabled', i === N - 1);
 
   runCounters(s);
-  if (i === 7) burstConfetti(s);
+  if (i === 8) burstConfetti(s);
 
-  if (i === 11){
+  if (i === 12){
     worldFill.style.transition = 'none';
     worldFill.style.width = '0%';
     const t = setTimeout(() => {
@@ -1408,7 +1512,7 @@ document.getElementById('btnFull').addEventListener('click', (e) => { e.currentT
 document.querySelectorAll('.s2-q').forEach(q => {
   q.addEventListener('click', () => {
     const st = q.querySelector('.s2-stamp');
-    if (!st || !scenes[2].classList.contains('active')) return;
+    if (!st || !scenes[3].classList.contains('active')) return;
     const rot = st.dataset.rot || '-8deg';
     st.animate([
       { transform: 'scale(2.1) rotate(-22deg)', opacity: 0 },
