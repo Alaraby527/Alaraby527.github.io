@@ -58,6 +58,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .hl-y{background:var(--yellow);color:var(--ink);padding:0 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hl-p{background:var(--pink);color:#fff;padding:0 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hl-b{background:var(--blue);color:#fff;padding:0 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl-g{background:var(--green);color:#fff;padding:0 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .stamp{
   display:inline-flex;align-items:center;justify-content:center;text-align:center;
   font-family:var(--serif);font-weight:900;color:var(--red);
@@ -183,40 +184,40 @@ body.editing .scene.active .a.stepwait{opacity:1 !important;animation:none !impo
 .s1-odo2{background:var(--ink);color:var(--yellow);border-radius:8px;padding:0 8px}
 
 /* ============================================================
-   S2 · 找一句名言
+   S2 · 找一句名言（突出「这句话的四个条件」）
    ============================================================ */
 .s2{background:#101014}
 .s2::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(250,245,240,.07) 1.5px,transparent 1.5px);background-size:28px 28px}
-.s2-head{position:absolute;left:66px;top:78px;right:380px}
-.s2-kicker{color:var(--yellow);font-size:15px;margin-bottom:12px}
-.s2-title{font-size:38px;font-weight:900;line-height:1.3}
-.s2-plan{
-  position:absolute;right:62px;top:72px;width:280px;background:#FFF7E0;color:var(--ink);
-  border:3px solid var(--ink);border-radius:14px;padding:11px 16px 9px;box-shadow:6px 6px 0 var(--pink);
-  transform:rotate(2.4deg);--rot:2.4deg;
+.s2-head{position:absolute;left:66px;top:56px;right:66px}
+.s2-kicker{color:var(--yellow);font-size:15px;margin-bottom:10px}
+.s2-title{font-family:var(--serif);font-size:54px;font-weight:900;line-height:1.2}
+.s2-sub{margin-top:8px;font-size:20px;font-weight:700;color:#CFC6B8}
+.s2-sub b{color:var(--yellow)}
+.s2-conds{position:absolute;left:66px;right:66px;top:212px;display:grid;grid-template-columns:1fr 1fr;gap:20px 26px}
+.s2-cond{
+  position:relative;display:flex;align-items:center;gap:20px;
+  background:var(--paper);color:var(--ink);border:3px solid #000;border-radius:18px;
+  padding:18px 24px 18px 20px;height:180px;transform:rotate(var(--rot,0deg));
 }
-.s2-plan ol{margin:5px 0 0 18px;font-size:13px;line-height:1.5;font-weight:500}
-.s2-plan li:nth-child(3){font-weight:900;background:var(--yellow);border-radius:4px;padding:0 4px}
-.s2-plan-stamp{position:absolute;right:-14px;bottom:-17px;width:126px;height:54px;border-radius:12px;font-size:15px;transform:rotate(-9deg);border-width:4px;background:#fff;white-space:nowrap}
-.s2-grid{position:absolute;left:58px;right:58px;top:216px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.s2-q{
-  position:relative;background:var(--paper);color:var(--ink);border:3px solid #000;border-radius:16px;
-  padding:24px 20px 46px;min-height:262px;display:flex;flex-direction:column;justify-content:space-between;
-  transform:rotate(var(--rot,0deg));cursor:pointer;
-}
-.s2-q:hover{outline:3px dashed var(--yellow);outline-offset:5px}
-.s2-q:nth-child(1){box-shadow:7px 7px 0 var(--yellow)}
-.s2-q:nth-child(2){box-shadow:7px 7px 0 var(--pink)}
-.s2-q:nth-child(3){box-shadow:7px 7px 0 var(--blue)}
-.s2-q:nth-child(4){box-shadow:7px 7px 0 var(--green)}
-.s2-quote{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.5}
-.s2-author{font-family:var(--mono);font-size:14px;font-weight:700;color:#5a5046;text-align:right}
-.s2-stamp{position:absolute;right:-12px;bottom:-14px;width:86px;height:86px;font-size:29px;transform:rotate(var(--rot,-8deg))}
-.s2-stamp-long{width:132px;height:58px;border-radius:14px;font-size:21px;bottom:-26px}
-.s2-foot{position:absolute;left:66px;right:66px;bottom:74px;display:flex;align-items:center;justify-content:space-between;gap:26px}
-.s2-conclusion{font-size:26px;line-height:1.5}
+.s2-cond:nth-child(1){box-shadow:7px 7px 0 var(--yellow)}
+.s2-cond:nth-child(2){box-shadow:7px 7px 0 var(--pink)}
+.s2-cond:nth-child(3){box-shadow:7px 7px 0 var(--blue)}
+.s2-cond:nth-child(4){box-shadow:7px 7px 0 var(--green)}
+.s2-num{flex:none;width:70px;height:70px;border-radius:999px;border:3px solid #000;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:25px;background:#fff}
+.s2-cond:nth-child(1) .s2-num{background:var(--yellow)}
+.s2-cond:nth-child(2) .s2-num{background:var(--pink);color:#fff}
+.s2-cond:nth-child(3) .s2-num{background:var(--blue);color:#fff}
+.s2-cond:nth-child(4) .s2-num{background:var(--green);color:#fff}
+.s2-ct{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.36}
+.s2-cd{margin-top:7px;font-size:15.5px;font-weight:500;color:#6d6359;line-height:1.45}
+.s2-foot{position:absolute;left:66px;right:66px;bottom:42px;display:flex;flex-direction:column;gap:14px}
+.s2-passed{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:700;color:#A9A296}
+.s2-passed i{font-style:normal;border:1.5px solid rgba(250,245,240,.28);border-radius:999px;padding:2px 10px;font-family:var(--mono);font-size:12.5px;color:#BDB3A5}
+.s2-footrow{display:flex;align-items:center;justify-content:space-between;gap:26px}
+.s2-conclusion{font-size:23px;line-height:1.5}
 .s2-conclusion b{color:var(--yellow)}
-.s2-slot{display:flex;align-items:center;gap:12px;border:2.5px dashed rgba(250,245,240,.55);border-radius:14px;padding:10px 18px;white-space:nowrap}
+.s2-slot{display:flex;align-items:center;gap:12px;border:2.5px dashed rgba(250,245,240,.55);border-radius:14px;padding:9px 16px;white-space:nowrap}
+.s2-slot .tag{font-size:14px;color:#A9A296}
 .s2-slot-line{font-family:var(--mono);color:var(--yellow);letter-spacing:.05em}
 .s2-slot-state{font-size:18px;font-weight:900;color:var(--pink)}
 
@@ -849,43 +850,45 @@ body.timing .scene .a.tb-sel2{outline:2px dashed #FF6B4A;outline-offset:4px;bord
   <section class="scene s2 dark" data-scene="3" data-label="找一句名言" data-theme="#101014" data-hold="46">
     <div class="s2-head">
       <div class="a up d1 tag s2-kicker">STEP 01 / 找一句名言</div>
-      <h2 class="a up d2 s2-title">要求：<span class="hl-y">知名历史人物</span> · 思辨 · 有哲理 · 能升华</h2>
+      <h2 class="a up d2 s2-title">我在找一句名言。</h2>
+      <div class="a up d3 s2-sub">但它得同时满足 <b>四个条件</b>，一条都不能少。</div>
     </div>
-    <div class="a right d2 s2-plan">
-      <div class="tag" style="font-size:12px;color:#7a7168">高考作文 · 计划 A</div>
-      <ol>
-        <li>引言</li>
-        <li>论证</li>
-        <li>倒数第二段：引用名言</li>
-        <li>升华 <b>+10 分</b></li>
-      </ol>
-      <div class="stamp s2-plan-stamp">计划 A · 翻车</div>
-    </div>
-    <div class="s2-grid">
-      <div class="s2-q a drop d3" style="--rot:-2.4deg">
-        <div class="s2-quote">人须在事上磨，<br>方立得住。</div>
-        <div class="s2-author">— 王阳明</div>
-        <div class="stamp s2-stamp a slam d7" data-rot="-10deg" style="--rot:-10deg">太沉</div>
+    <div class="s2-conds">
+      <div class="s2-cond a pop d4" style="--rot:-1.1deg">
+        <div class="s2-num">01</div>
+        <div class="s2-cbody">
+          <div class="s2-ct">来自一位<span class="hl-y">知名的历史人物</span></div>
+          <div class="s2-cd">不是三天的热搜，是时间筛过的人。</div>
+        </div>
       </div>
-      <div class="s2-q a drop d4" style="--rot:1.6deg">
-        <div class="s2-quote">其实地上本没有路，<br>走的人多了，<br>也便成了路。</div>
-        <div class="s2-author">— 鲁迅</div>
-        <div class="stamp s2-stamp a slam d8" data-rot="8deg" style="--rot:8deg">太大</div>
+      <div class="s2-cond a pop d5" style="--rot:1deg">
+        <div class="s2-num">02</div>
+        <div class="s2-cbody">
+          <div class="s2-ct"><span class="hl-p">思辨</span>，且富有哲理</div>
+          <div class="s2-cd">不是鸡汤，是能反着再想一层的话。</div>
+        </div>
       </div>
-      <div class="s2-q a drop d5" style="--rot:-1.2deg">
-        <div class="s2-quote">一蓑烟雨<br>任平生。</div>
-        <div class="s2-author">— 苏轼</div>
-        <div class="stamp s2-stamp a slam d9" data-rot="-7deg" style="--rot:-7deg">太飘</div>
+      <div class="s2-cond a pop d6" style="--rot:0.9deg">
+        <div class="s2-num">03</div>
+        <div class="s2-cbody">
+          <div class="s2-ct">契合大家<span class="hl-b">今天的心情</span></div>
+          <div class="s2-cd">说的正是此刻，坐在这儿的你我。</div>
+        </div>
       </div>
-      <div class="s2-q a drop d6" style="--rot:2deg">
-        <div class="s2-quote">我身上有一个<br>不可战胜的<br>夏天。</div>
-        <div class="s2-author">— 加缪</div>
-        <div class="stamp s2-stamp s2-stamp-long a slam d10" data-rot="5deg" style="--rot:5deg">太像朋友圈</div>
+      <div class="s2-cond a pop d7" style="--rot:-0.8deg">
+        <div class="s2-num">04</div>
+        <div class="s2-cbody">
+          <div class="s2-ct">展示出人类跨越时空的<span class="hl-g">理性和勇气</span></div>
+          <div class="s2-cd">在黑暗里，仍然选择思考、选择向前。</div>
+        </div>
       </div>
     </div>
     <div class="s2-foot">
-      <div class="a up d11 s2-conclusion">不是他们说得不好——<b>每一句都对，每一句又都不完全是我。</b></div>
-      <div class="a up d12 s2-slot"><span class="tag" style="color:#A9A296">第 5 句</span><span class="s2-slot-line">____________</span><span class="s2-slot-state">待定</span></div>
+      <div class="a up d8 s2-passed">翻过的，都差一点：<i>王阳明 · 太沉</i><i>鲁迅 · 太大</i><i>苏轼 · 太飘</i><i>加缪 · 太像朋友圈</i></div>
+      <div class="s2-footrow">
+        <div class="a up d9 s2-conclusion">不是他们说得不好——<b>每一句都对，每一句又都不完全是我。</b></div>
+        <div class="a up d10 s2-slot"><span class="tag">第 5 句</span><span class="s2-slot-line">____________</span><span class="s2-slot-state">待定</span></div>
+      </div>
     </div>
   </section>
 
@@ -1338,7 +1341,7 @@ const NOTES = [
   { cue: "按「开始答辩 →」或 → 进入下一页，计时自动开始。", text: "各位学长姐，大家下午好。非常抱歉，因为行程原因，今天只能以线上形式完成答辩。其实这场答辩，从去年站在台上时我就在幻想：一年后，我会以什么样的姿态回到这里。" },
   { cue: "「第 0 题 · 送分题」→ 姓名、上海理工大学 · 储能科学与工程 · 2027 届 → 一句话概括 → 个人网站标签依次弹出 → 右侧证件照落位。", text: "先花 20 秒介绍下自己：我是杨惠雯，上海理工大学储能科学与工程专业 2027 届，方向是 AI 产品经理。一句话概括：一个讨厌循规蹈矩、正在学着给自己「出题」的 AI 产品经理预备役。四段实习——拓维、百应、京东零售，现在在得物做搜推；也是抖音 AI 创变者计划社长。" },
   { cue: "「潇洒」虚化退场，「焦虑」盖章落地 → 2026 的问号卡片、站台次数 01→02。", text: "去年，我用“潇洒”概括了大学前两年，用“焦虑”总结了大三。所以今年，我一直在找一个新的词，或者一句话。" },
-  { cue: "四张名言卡片依次被盖章否决（可点卡片再盖一次章）；右上角「计划 A」翻车。", text: "我希望它来自一位知名历史人物，思辨、漂亮、富有哲理，既契合大家今天的心情，又展示人类跨越时空的理性和勇气。然后像写高考作文一样，用它组织全篇，在倒数第二段轻描淡写地引用，让大家立刻赞叹：“哇，升华了，说得太好了，不愧是我要原地发奖学金的人。”我也真翻了历史人物：王阳明说“人须在事上磨”，太沉；鲁迅说“地上本没有路”，太大；加缪说“我身上有个不可战胜的夏天”，太像朋友圈文案。每一句都对，每一句又都不完全是我。" },
+  { cue: "四条条件卡片依次弹出：01 知名历史人物 → 02 思辨且富有哲理 → 03 契合今天的心情 → 04 跨越时空的理性和勇气；再落到「第 5 句 待定」。", text: "我希望它来自一位知名历史人物，思辨、漂亮、富有哲理，既契合大家今天的心情，又展示人类跨越时空的理性和勇气。然后像写高考作文一样，用它组织全篇，在倒数第二段轻描淡写地引用，让大家立刻赞叹：“哇，升华了，说得太好了，不愧是我要原地发奖学金的人。”我也真翻了历史人物：王阳明说“人须在事上磨”，太沉；鲁迅说“地上本没有路”，太大；加缪说“我身上有个不可战胜的夏天”，太像朋友圈文案。每一句都对，每一句又都不完全是我。" },
   { cue: "三个「为什么」逐条浮出；最后「—— 但没有。」砸下来。", text: "找着找着，我发现这一年有太多问题，想要一句漂亮话替我回答：为什么周一到周三在拉 Excel，周四周到周六在拧螺丝？为什么简历上攒了四段实习，还是说不出自己想干什么？为什么别人都有方向，只有我在打转？" },
   { cue: "左侧表格逐行填写、右侧机械臂与波形；底部一周七天逐格盖满。", text: "去年从精智训练营结业时，我满脑子都是“竞争压力”，于是把时间填满：周一到周三在上海电气做采购实习，对型号、对交期、拉表；周四周六在交大一家具身智能初创做机械装配和数据采集，拧螺丝、连传感器、记数据。那时我真心相信：把被安排的事做好，足够忙，就能成长，就能有竞争力。" },
   { cue: "「我辞职了」→ 个人网站骨架逐块拼出 → 标签跑马灯（来自 GitHub 主页）。", text: "可实习越久，我越迷茫。盯着 Excel 我问自己：每天拉这些表，除了变成熟练的打杂工，我还能得到什么？一个月后，我辞职了。辞职后，一次偶然，我让 AI 帮我做了一个个人网站，几个小时就上线了。我第一次发现，AI 的能力远超我的想象。于是我又想：它能不能帮我做一款软件？" },
@@ -1716,6 +1719,10 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
    ============================================================ */
 (function(){
   const KEY = 'defense_edits_v1';
+  /* 改版前的旧指纹：页面某些页改版后（如重做「找一句名言」页），旧批次里没动过的文字块位置没变，继续认这些修改；
+     认过之后会用新指纹重存一次，之后就不再走这个兼容 */
+  const LEGACY_FPS = ['1uc4ipw:5186'];
+  let loadedLegacy = false;
   const INLINE = new Set(['SPAN','B','STRONG','EM','I','U','S','SMALL','MARK','BR','KBD','SUP','SUB','FONT','WBR','ABBR','CODE','Q','CITE','TIME','A','LABEL']);
   const EXCLUDE_SEL = '.num,.s5-typed,#worldPct,#worldBtn,#confetti';
 
@@ -1796,9 +1803,12 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     try { data = JSON.parse(raw); } catch (err) { return; }
     if (!data || data.v !== 1 || !data.edits) return;
     if (data.fp && data.fp !== savedFp){
-      // 原版页面已更新，旧的本机修改不再匹配
-      try { localStorage.removeItem(KEY); } catch (err) {}
-      return;
+      if (LEGACY_FPS.indexOf(data.fp) < 0){
+        // 原版页面已更新，旧的本机修改不再匹配
+        try { localStorage.removeItem(KEY); } catch (err) {}
+        return;
+      }
+      loadedLegacy = true;
     }
     Object.keys(data.edits).forEach(id => {
       const el = byId.get(id);
@@ -2093,6 +2103,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   collect();
   loadSaved();
   editables.forEach(({ el, id }) => committed.set(id, el.innerHTML));
+  if (loadedLegacy) persistNow();      /* 旧指纹的修改已认领，用新指纹重存一次 */
   updateUI();
   if (hasEdits()) setState('已恢复本机保存的修改', false); else setState('已保存', false);
 
