@@ -126,16 +126,6 @@ body.editing .scene.active .a.stepwait{opacity:1 !important;animation:none !impo
 .mark-p{background:var(--pink);color:#fff;padding:1px 10px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .mark-b{background:var(--blue);color:#fff;padding:1px 10px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 
-/* ---------- S0 · 开场 ---------- */
-.s0-inner{position:absolute;left:112px;top:150px;width:1200px}
-.s0-title{margin-top:34px;font-size:100px;font-weight:900;line-height:1.15;letter-spacing:-.01em}
-.s0-em{background:var(--yellow);padding:2px 18px 6px;border-radius:18px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.s0-sub{margin-top:36px;font-size:32px;font-weight:500;color:#5c544b;line-height:1.5}
-.s0-foot{position:absolute;left:112px;bottom:106px;display:flex;align-items:center;gap:40px}
-.s0-meta{font-size:21px;font-weight:700;color:#5c544b;line-height:1.7}
-.s0-cta{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:17px 36px;font-size:23px;font-weight:900;box-shadow:6px 6px 0 var(--yellow);cursor:pointer;transition:transform .15s}
-.s0-cta:hover{transform:translate(-2px,-2px)}
-
 /* ---------- S1 · 自我介绍 ---------- */
 .s1-wrap{position:absolute;left:112px;right:112px;top:96px;bottom:92px;display:flex;align-items:center;gap:84px}
 .s1-main{flex:1;min-width:0}
@@ -176,39 +166,14 @@ body.editing .scene.active .a.stepwait{opacity:1 !important;animation:none !impo
 .s3-t{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1.35}
 .s3-foot{margin-top:26px;font-size:23px;color:#B5AEA2;font-weight:500}
 
-/* ---------- S4 · 一周七天 ---------- */
-.s4-wrap{position:absolute;left:112px;right:112px;top:96px;bottom:84px}
-.s4-h{margin-top:22px;font-size:62px;font-weight:900}
-.s4-cols{margin-top:42px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.s4-col{border:3px solid var(--ink);border-radius:20px;padding:26px 30px;background:#fff;box-shadow:8px 8px 0 var(--ink);min-height:236px}
-.s4-col.b{background:var(--blue);color:#fff}
-.s4-days{font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:.08em;color:#7c6c43}
-.s4-col.b .s4-days{color:#FFE08A}
-.s4-role{margin-top:12px;font-size:36px;font-weight:900;line-height:1.3}
-.s4-did{margin-top:16px;font-size:22px;font-weight:500;line-height:1.65;opacity:.85}
-.s4-week{margin-top:36px;display:flex;align-items:center;gap:12px}
-.s4-day{width:64px;height:64px;border:3px solid var(--ink);border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;background:#FFE08A;box-shadow:3px 3px 0 var(--ink)}
-.s4-day.b{background:var(--blue);color:#fff}
-.s4-day.empty{background:#fff;border-style:dashed;color:#9a9084;box-shadow:none}
-
-/* ---------- S5 · 三个为什么 ---------- */
-.s5-wrap{position:absolute;left:112px;right:112px;top:104px;bottom:88px}
-.s5-q{display:flex;gap:26px;align-items:flex-start;padding:24px 0;border-bottom:2px solid rgba(250,245,240,.16)}
-.s5-q:first-child{padding-top:22px}
-.s5-i{flex:none;margin-top:12px;font-family:var(--mono);font-size:16px;font-weight:700;color:var(--yellow);border:2px solid var(--yellow);border-radius:8px;padding:2px 8px}
-.s5-q p{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1.5}
-.s5-u{border-bottom:6px solid var(--pink);padding-bottom:2px}
-.s5-foot{margin-top:34px;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--pink)}
-
-/* ---------- S6 · 辞职 · 建站 ---------- */
-.s6-wrap{position:absolute;left:112px;right:112px;top:110px;bottom:96px}
-.s6-big{margin-top:24px;font-family:var(--serif);font-size:132px;font-weight:900;line-height:1.05}
-.s6-line{margin-top:34px;font-size:31px;font-weight:500;color:#4d463e;line-height:1.5}
-.s6-prompt{margin-top:34px;display:inline-flex;align-items:center;gap:18px;background:var(--ink);color:#fff;border-radius:18px;padding:22px 30px;font-size:31px;font-weight:700}
-.s6-prompt i{font-style:normal;color:var(--yellow)}
-.s6-meta{font-family:var(--mono);font-size:17px;font-weight:700;color:#FFE08A;letter-spacing:.04em}
-.s6-close{margin-top:44px;font-size:34px;font-weight:700;line-height:1.55}
-.s6-close b{background:var(--yellow);padding:1px 10px;border-radius:8px}
+/* ---------- 三个为什么 ---------- */
+.w5-wrap{position:absolute;left:112px;right:112px;top:104px;bottom:88px}
+.w5-q{display:flex;gap:26px;align-items:flex-start;padding:24px 0;border-bottom:2px solid rgba(250,245,240,.16)}
+.w5-q:first-child{padding-top:22px}
+.w5-i{flex:none;margin-top:12px;font-family:var(--mono);font-size:16px;font-weight:700;color:var(--yellow);border:2px solid var(--yellow);border-radius:8px;padding:2px 8px}
+.w5-q p{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1.5}
+.w5-u{border-bottom:6px solid var(--pink);padding-bottom:2px}
+.w5-foot{margin-top:34px;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--pink)}
 
 /* ---------- S7 · 黑客松 · 社长 ---------- */
 .s7-wrap{position:absolute;left:112px;right:112px;top:100px;bottom:92px}
@@ -293,6 +258,159 @@ body.editing .scene.active .a.stepwait{opacity:1 !important;animation:none !impo
 .s13-big{margin-top:30px;font-size:128px;font-weight:900;line-height:1.1}
 .s13-sub{margin-top:36px;font-size:28px;font-weight:700;color:#C9C2E6}
 .s13-line{margin-top:64px;font-family:var(--serif);font-size:25px;font-weight:600;color:#9d96b8}
+/* ===== 复用旧版界面元件：封面 / 一周七天 / 辞职建站 ===== */
+/* --- 封面 --- */
+/* ============================================================
+   S0 · 封面
+   ============================================================ */
+.v0{background:var(--paper)}
+.v0::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,11,11,.09) 1.5px,transparent 1.5px);background-size:26px 26px;pointer-events:none}
+.v0-grid{position:absolute;inset:0;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;padding:70px 64px 56px 72px;gap:20px}
+.v0-kicker{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.v0-kicker .pill:first-child{background:var(--yellow)}
+.v0-title{font-size:92px;line-height:1.08;font-weight:900;letter-spacing:-.02em}
+.v0-title>span{display:block}
+.v0-word{display:inline-block;background:var(--pink);color:#fff;padding:0 18px 6px;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-3deg);margin-left:6px}
+.v0-slot{
+  margin-top:34px;display:flex;align-items:center;gap:16px;width:600px;height:76px;
+  border:3px dashed var(--ink);border-radius:16px;padding:0 20px;background:rgba(255,255,255,.65);
+}
+.v0-slot-label{color:#7a7168;font-size:13px}
+.v0-blank{flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 24px);position:relative}
+.v0-blank .caret{position:absolute;right:-4px;top:-22px;width:5px;height:44px;background:var(--ink);animation:blink 1s step-end infinite}
+.v0-pct{font-family:var(--mono);font-weight:700;font-size:26px;display:flex;align-items:center;gap:8px}
+.spin-dot{width:16px;height:16px;border:3px solid var(--ink);border-top-color:transparent;border-radius:50%;display:inline-block;animation:spin 1s linear infinite}
+.v0-sub{margin-top:24px;font-size:21px;line-height:1.65;color:#333}
+.v0-cta{margin-top:26px;display:flex;align-items:center;gap:18px}
+.cta-btn{
+  border:3px solid var(--ink);background:var(--ink);color:#fff;font-weight:900;font-size:24px;
+  padding:13px 30px;border-radius:16px;box-shadow:5px 5px 0 var(--yellow);transition:transform .15s,box-shadow .15s;
+}
+.cta-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--yellow)}
+.cta-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--yellow)}
+.v0-cta-note{font-size:15px;color:#6d6359}
+.v0-right{display:flex;justify-content:center}
+.browser{width:486px;overflow:hidden;transform:rotate(2deg);--rot:2deg}
+.v0 .browser{overflow:visible}
+.v0 .browser-bar{border-radius:15px 15px 0 0}
+.v0 .browser-body{border-radius:0 0 15px 15px}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:3px solid var(--ink);background:#fff}
+.bdot{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.browser-url{margin-left:10px;font-size:12px;letter-spacing:.02em;color:#444;background:#F2ECE4;border-radius:99px;padding:4px 12px;flex:1;text-align:center;overflow:hidden;white-space:nowrap}
+.browser-body{position:relative;background:#F3EBDD;padding:26px 22px 22px;min-height:430px}
+.v0-avatar-wrap{position:relative;width:330px;height:330px;margin:0 auto;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(160deg,#FFF6D8 0%,#FFE3E6 100%);overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+.v0-avatar{width:100%;height:100%;object-fit:contain;display:block}
+.v0-scan{position:absolute;left:0;right:0;height:46px;top:-60px;background:linear-gradient(180deg,transparent,rgba(47,129,247,.16),transparent);animation:scanMove 4.2s linear infinite}
+@keyframes scanMove{from{top:-60px}to{top:360px}}
+.sticker{
+  position:absolute;border:2.5px solid var(--ink);border-radius:999px;padding:7px 15px;font-weight:900;font-size:16px;
+  box-shadow:3px 3px 0 var(--ink);white-space:nowrap;
+}
+.v0-st1{left:-34px;top:-26px;background:var(--yellow);--rot:-4deg;transform:rotate(-4deg)}
+.v0-st2{right:-34px;top:44px;background:var(--blue);color:#fff;--rot:4deg;transform:rotate(4deg)}
+.v0-st3{left:-46px;bottom:96px;background:var(--pink);color:#fff;--rot:-3deg;transform:rotate(-3deg)}
+.v0-st4{right:-30px;bottom:40px;background:#fff;--rot:3deg;transform:rotate(3deg)}
+.v0-st5{left:34px;bottom:-26px;background:var(--green);color:#fff;--rot:2deg;transform:rotate(2deg)}
+
+
+/* --- 一周七天 --- */
+/* ============================================================
+   S4 · 周一到周六
+   ============================================================ */
+.v4{background:#FFD34E}
+.v4-top{position:absolute;left:64px;right:64px;top:68px;display:flex;align-items:center;gap:20px;z-index:6}
+.v4-top .pill{background:#fff}
+.v4-title{font-size:40px;font-weight:900}
+.v4-left{position:absolute;left:0;top:0;bottom:86px;width:52%;padding:146px 40px 0 64px}
+.v4-right{position:absolute;right:0;top:0;bottom:86px;width:48%;background:var(--blue);color:#fff;padding:146px 56px 0 48px;border-left:3px solid var(--ink)}
+.v4-days{font-family:var(--mono);font-weight:700;font-size:20px;letter-spacing:.06em;margin-bottom:10px}
+.v4-right .v4-days{color:#FFE08A}
+.v4-co{font-size:27px;font-weight:900;margin-bottom:16px}
+.v4-excel{position:relative;padding:0 0 10px;overflow:hidden;box-shadow:5px 5px 0 rgba(11,11,11,.9)}
+.xl-bar{display:flex;align-items:center;gap:5px;padding:8px 12px;border-bottom:2.5px solid var(--ink);background:#fff}
+.xl-bar span{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.xl-bar span:nth-child(1){background:var(--pink)}.xl-bar span:nth-child(2){background:var(--yellow)}.xl-bar span:nth-child(3){background:var(--green)}
+.xl-bar em{margin-left:8px;font-style:normal;font-size:12px;color:#444;text-transform:none;letter-spacing:.02em}
+table.xl{width:100%;border-collapse:collapse;font-size:15px}
+table.xl th{background:#EFE7DC;font-weight:700;padding:6px 10px;text-align:left;border-bottom:2px solid var(--ink);font-size:13px}
+table.xl td{padding:6px 10px;border-bottom:1.5px solid #E3D9CC}
+table.xl tr:last-child td{border-bottom:none;color:#9a8f84}
+.xl-ok{color:#0a7a55;font-weight:700}
+.xl-wait{color:#b45309;font-weight:700}
+.xl-formula{position:absolute;right:12px;bottom:14px;background:var(--ink);color:var(--yellow);padding:3px 9px;border-radius:6px;font-size:11.5px}
+.v4-cap{margin-top:14px;font-size:22px;font-weight:900}
+.v4-right .v4-cap{color:#FFE08A}
+.v4-robot{padding:12px 14px 10px;box-shadow:5px 5px 0 rgba(11,11,11,.9)}
+.v4-robot svg{display:block;width:100%;height:182px}
+.arm{transform-origin:118px 150px;animation:armSwing 2.8s ease-in-out infinite}
+@keyframes armSwing{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-9deg)}}
+.gear-a{transform-origin:344px 150px;animation:spin 5.5s linear infinite}
+.gear-b{transform-origin:292px 162px;animation:spin 3.6s linear infinite reverse}
+.v4-waverow{display:flex;align-items:center;gap:12px;border-top:2.5px solid var(--ink);margin-top:6px;padding-top:8px}
+.v4-wave{flex:1;height:34px}
+.v4-wave path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:620;stroke-dashoffset:620}
+.scene.active .v4-wave path{animation:waveDraw 2.6s .7s linear infinite}
+@keyframes waveDraw{0%{stroke-dashoffset:620}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-620}}
+.v4-mono{font-size:11px;color:#555;white-space:nowrap}
+.v4-week{position:absolute;left:0;right:0;bottom:0;height:86px;background:var(--paper);border-top:3px solid var(--ink);display:flex;align-items:center;gap:10px;padding:0 64px;z-index:7}
+.v4-day{width:46px;height:46px;border:3px solid var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;box-shadow:3px 3px 0 var(--ink);flex:none}
+.v4-day.y{background:#FFD34E}
+.v4-day.b{background:var(--blue);color:#fff}
+.v4-day.n{background:#fff;border-style:dashed;box-shadow:none;color:#8a7f73}
+.v4-truth{margin-left:22px;font-size:22px;font-weight:900;white-space:nowrap}
+
+
+/* --- 辞职 · 建站 --- */
+/* ============================================================
+   S5 · 辞职 & 个人网站
+   ============================================================ */
+.v6{background:var(--paper)}
+.v6::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,11,11,.08) 1.5px,transparent 1.5px);background-size:26px 26px}
+.v6-left{position:absolute;left:64px;top:82px;width:44%;bottom:64px}
+.v6-quit{font-size:96px;font-weight:900;line-height:1.1;margin:14px 0 22px;position:relative;display:inline-block}
+.v6-quit::after{content:"";position:absolute;left:-4px;right:-8px;bottom:6px;height:26px;background:var(--yellow);z-index:-1;border-radius:6px;transform:rotate(-1deg)}
+.v6-letter{position:relative;padding:16px 20px 14px;width:530px;background:#fff;--rot:-1.4deg}
+.v6-letter-title{font-weight:900;font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.v6-lstamp{width:74px;height:42px;font-size:14px;border-width:3px;transform:rotate(8deg)}
+.v6-letter-line{display:flex;gap:12px;font-size:16px;line-height:1.7;padding:6px 0;border-top:1.5px dashed #d9cfc2}
+.v6-letter-line span:first-child{flex:none;font-family:var(--mono);font-size:12px;color:#7a7168;padding-top:3px;width:52px}
+.v6-fill{font-weight:700}
+.v6-then{margin-top:22px;font-size:20px;font-weight:900;color:#4a4034}
+.v6-prompt{margin-top:10px;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:14px;padding:12px 16px;width:540px;box-shadow:4px 4px 0 var(--yellow)}
+.v6-prompt-icon{color:var(--yellow);font-size:18px}
+.v6-typed{display:inline-block;white-space:nowrap;overflow:hidden;border-right:3px solid var(--paper);width:0;font-size:22px;font-weight:700;line-height:1.4}
+.scene.active .v6-typed{animation:typeIn 1.1s steps(12) 1.7s both,caret 0.8s step-end infinite}
+@keyframes typeIn{from{width:0}to{width:12em}}
+.v6-typed-meta{margin-left:auto;font-size:11.5px;color:var(--yellow);white-space:nowrap}
+.v6-right{position:absolute;right:52px;top:76px;width:50%}
+.v6-browser{--rot:1.2deg;transform:rotate(1.2deg);box-shadow:7px 7px 0 var(--ink);width:100%}
+.v6-live{margin-left:auto;background:var(--green);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:1px 10px;font-family:var(--mono);font-size:11px;font-weight:700;animation:blink 1.6s step-end infinite}
+.v6-site{padding:18px 18px 16px;min-height:336px;background:#FBF7F1}
+.sk{background:#fff;border:2.5px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
+.sk-nav{height:26px;margin-bottom:12px;background:#fff;position:relative}
+.sk-nav::before{content:"";position:absolute;left:8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.sk-nav::after{content:"";position:absolute;right:10px;top:8px;width:120px;height:8px;border-radius:99px;background:#E9E1D6}
+.sk-row{display:flex;gap:14px;align-items:stretch}
+.sk-col{flex:1;display:flex;flex-direction:column;gap:8px}
+.sk-tag{width:130px;height:22px;border-radius:99px;background:var(--yellow)}
+.sk-h1{height:22px;width:92%;background:var(--pink);border-color:var(--ink)}
+.sk-h2{height:22px;width:78%;background:var(--blue)}
+.sk-h2b{height:22px;width:60%;background:var(--yellow)}
+.sk-btn{width:110px;height:30px;border-radius:8px;background:var(--ink);margin-top:6px}
+.sk-face{width:150px;height:150px;flex:none;background:linear-gradient(160deg,#FFF6D8,#FFE3E6);overflow:hidden;--rot:2deg;transform:rotate(2deg)}
+.sk-face img{width:100%;height:100%;object-fit:contain}
+.sk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.sk-stat{padding:8px 10px;text-align:center}
+.sk-stat b{display:block;font-size:20px;font-weight:900;line-height:1.2}
+.sk-stat span{font-size:11px;color:#6d6359}
+.v6-real{margin-top:16px;font-size:24px;font-weight:900;display:inline-block;background:var(--yellow);border:2.5px solid var(--ink);border-radius:10px;padding:3px 12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.2deg)}
+.v6-real2{margin-top:12px;font-size:22px;line-height:1.55;font-weight:500}
+.v6-real2 b{font-weight:900;background:var(--pink);color:#fff;padding:0 8px;border-radius:6px}
+.v6-marquee{position:absolute;left:0;right:0;bottom:0;height:56px;background:var(--pink);border-top:3px solid var(--ink);overflow:hidden;display:flex;align-items:center}
+.v6-marquee-track{display:flex;white-space:nowrap;animation:marquee 26s linear infinite;font-weight:900;font-size:19px;color:#fff}
+.v6-marquee-track span{padding-right:10px}
+
+
 
 /* ============================================================
    HUD · 顶栏 / 进度轨 / 箭头 / 提示
@@ -503,16 +621,46 @@ body.ordering #btnOrder{background:var(--yellow)}
 <div id="viewport">
 <div id="stage">
 
-  <!-- ===== 0 · 开场 ===== -->
-  <section class="scene s0" data-scene="0" data-label="开场" data-theme="#FAF5F0" data-hold="18">
-    <div class="s0-inner">
-      <div class="a kick d1">第九期「精智训练营」结业答辩</div>
-      <h1 class="a s0-title d2">压轴出场的<span class="s0-em">二战选手</span>，<br>想讲得轻松一点。</h1>
-      <p class="a s0-sub d4">今天不讲那么功利 —— 就当作一次分享来听。</p>
-    </div>
-    <div class="s0-foot">
-      <div class="a s0-meta d6">杨惠雯 · 上海理工大学 · 2027 届<br>AI 产品经理方向 · Alaraby527</div>
-      <button id="startBtn" class="a s0-cta d7">开始答辩 <span>→</span></button>
+  <!-- ===== 0 · 封面 ===== -->
+  <section class="scene v0" data-scene="0" data-label="开场" data-theme="#FAF5F0" data-hold="20">
+    <div class="v0-grid">
+      <div class="v0-left">
+        <div class="a up d1 v0-kicker">
+          <span class="pill">第九期「精智训练营」结业答辩</span>
+          <span class="pill">2026 年度总结</span>
+        </div>
+        <h1 class="v0-title">
+          <span class="a up d2">2026 年度总结，</span>
+          <span class="a up d3">还差一个<span class="v0-word">词</span></span>
+        </h1>
+        <div class="a up d4 v0-slot">
+          <span class="v0-slot-label tag">CURRENTLY SEARCHING</span>
+          <span class="v0-blank"><i class="caret"></i></span>
+          <span class="v0-pct">99%<span class="spin-dot"></span></span>
+        </div>
+        <p class="a up d5 v0-sub">杨惠雯 · 上海理工大学 · 2027 届<br>从「能动」半路出家互联网的 AI 产品经理 · <span class="mono">Alaraby527</span></p>
+        <div class="a up d6 v0-cta">
+          <button id="startBtn" class="cta-btn">开始答辩 <span>→</span></button>
+          <span class="v0-cta-note">压轴出场的二战选手 —— 今天不讲那么功利，就当作一次分享来听</span>
+        </div>
+      </div>
+      <div class="v0-right">
+        <div class="a drop d3 browser card">
+          <div class="browser-bar">
+            <span class="bdot" style="background:#FF6B7A"></span><span class="bdot" style="background:#FFC224"></span><span class="bdot" style="background:#10B981"></span>
+            <span class="browser-url tag">alaraby527.github.io</span>
+          </div>
+          <div class="browser-body">
+            <div class="v0-avatar-wrap">
+              <img class="v0-avatar floaty" src="assets/avatar.png" alt="Alaraby 角色形象">
+              <div class="v0-scan"></div>
+            </div>
+            <span class="sticker v0-st1 a pop d7">小镇做题家（失败版）</span>
+            <span class="sticker v0-st2 a pop d8">改变世界进度 0.1%</span>
+            <span class="sticker v0-st3 a pop d9">单人 15 城漂流选手</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -576,55 +724,132 @@ body.ordering #btnOrder{background:var(--yellow)}
   </section>
 
   <!-- ===== 4 · 一周七天 ===== -->
-  <section class="scene s4" data-scene="4" data-label="一周七天" data-theme="#FAF5F0" data-hold="26">
-    <div class="s4-wrap">
-      <div class="a kick d1">去年 12 月 · 行动解决焦虑</div>
-      <h2 class="a s4-h d2">一周七天，我把自己填满。</h2>
-      <div class="s4-cols">
-        <div class="a s4-col d3">
-          <div class="s4-days">周一 — 周三</div>
-          <div class="s4-role">采购实习生</div>
-          <div class="s4-did">对型号 · 对交期 · 拉表 · 录入合同</div>
-        </div>
-        <div class="a s4-col b d4">
-          <div class="s4-days">周四 — 周六</div>
-          <div class="s4-role">初创 · 机械装配兼数采实习生</div>
-          <div class="s4-did">拧螺丝 · 连传感器 · 记数据</div>
+  <section class="scene v4" data-scene="4" data-label="一周七天" data-theme="#FFD34E" data-hold="30">
+    <div class="v4-top">
+      <span class="a up d1 pill">行动解决焦虑</span>
+      <h2 class="a up d2 v4-title">一周七天，我把自己填满</h2>
+    </div>
+    <div class="v4-left">
+      <div class="a up d2 v4-days">周一 — 周三</div>
+      <div class="a up d3 v4-co">采购实习生</div>
+      <div class="a pop d4 v4-excel card">
+        <div class="xl-bar"><span></span><span></span><span></span><em class="tag">采购台账.xlsx</em></div>
+        <table class="xl">
+          <tr><th>物料</th><th>型号</th><th>交期</th><th>状态</th></tr>
+          <tr><td>轴承</td><td>6204-2RS</td><td>12-22</td><td class="xl-ok">已催</td></tr>
+          <tr><td>伺服电机</td><td>ECMA-C2</td><td>12-25</td><td class="xl-wait">待确认</td></tr>
+          <tr><td>密封圈</td><td>O-35×2</td><td>12-28</td><td class="xl-ok">在途</td></tr>
+          <tr><td>线束</td><td>XH-6P</td><td>01-03</td><td class="xl-wait">对账中</td></tr>
+          <tr><td>……</td><td>……</td><td>……</td><td>……</td></tr>
+        </table>
+        <div class="xl-formula tag">=VLOOKUP(A2, 库存表, 4, 0)</div>
+      </div>
+      <p class="a up d7 v4-cap">对型号 · 对交期 · 拉表 · 录入合同</p>
+    </div>
+    <div class="v4-right">
+      <div class="a up d4 v4-days">周四 — 周六</div>
+      <div class="a up d5 v4-co">初创 · 机械装配兼数采实习生</div>
+      <div class="a pop d6 v4-robot card">
+        <svg viewBox="0 0 420 190" aria-hidden="true">
+          <line x1="24" y1="168" x2="396" y2="168" stroke="#0B0B0B" stroke-width="4" stroke-dasharray="10 8"/>
+          <rect x="52" y="146" width="132" height="24" rx="8" fill="#FFC224" stroke="#0B0B0B" stroke-width="5"/>
+          <g class="arm">
+            <line x1="118" y1="150" x2="224" y2="78" stroke="#0B0B0B" stroke-width="26" stroke-linecap="round"/>
+            <line x1="118" y1="150" x2="224" y2="78" stroke="#FAF5F0" stroke-width="14" stroke-linecap="round"/>
+            <line x1="224" y1="78" x2="300" y2="112" stroke="#0B0B0B" stroke-width="22" stroke-linecap="round"/>
+            <line x1="224" y1="78" x2="300" y2="112" stroke="#FF6B7A" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="224" cy="78" r="15" fill="#FAF5F0" stroke="#0B0B0B" stroke-width="5"/>
+            <circle cx="118" cy="150" r="18" fill="#FF6B7A" stroke="#0B0B0B" stroke-width="5"/>
+            <path d="M300 112 l26 -10 M300 112 l24 14" stroke="#0B0B0B" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="332" cy="100" r="8" fill="#FFC224" stroke="#0B0B0B" stroke-width="4"/>
+            <circle cx="330" cy="128" r="8" fill="#FFC224" stroke="#0B0B0B" stroke-width="4"/>
+          </g>
+          <g class="gear-a">
+            <circle cx="344" cy="150" r="26" fill="none" stroke="#0B0B0B" stroke-width="12" stroke-dasharray="13 10"/>
+            <circle cx="344" cy="150" r="10" fill="#FFC224" stroke="#0B0B0B" stroke-width="4"/>
+          </g>
+          <g class="gear-b">
+            <circle cx="292" cy="162" r="15" fill="none" stroke="#0B0B0B" stroke-width="9" stroke-dasharray="9 8"/>
+          </g>
+        </svg>
+        <div class="v4-waverow">
+          <svg class="v4-wave" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 22 L36 22 L44 7 L52 37 L60 15 L68 29 L76 22 L120 22 L128 11 L136 33 L144 22 L190 22 L198 5 L206 39 L214 13 L222 31 L230 22 L280 22 L288 9 L296 35 L304 19 L312 27 L320 22 L366 22 L374 13 L382 31 L390 22 L400 22"/>
+          </svg>
+          <span class="v4-mono">sensor_01 · 0.982 · 0.977 · 0.984 · 0.971 …</span>
         </div>
       </div>
-      <div class="s4-week">
-        <div class="a pop d5 s4-day">一</div>
-        <div class="a pop d6 s4-day">二</div>
-        <div class="a pop d7 s4-day">三</div>
-        <div class="a pop d8 s4-day b">四</div>
-        <div class="a pop d9 s4-day b">五</div>
-        <div class="a pop d10 s4-day b">六</div>
-        <div class="a pop d11 s4-day empty">日</div>
-      </div>
+      <p class="a up d8 v4-cap">拧螺丝 · 连传感器 · 记数据</p>
+    </div>
+    <div class="v4-week">
+      <div class="v4-day y a pop d1">一</div>
+      <div class="v4-day y a pop d2">二</div>
+      <div class="v4-day y a pop d3">三</div>
+      <div class="v4-day b a pop d4">四</div>
+      <div class="v4-day b a pop d5">五</div>
+      <div class="v4-day b a pop d6">六</div>
+      <div class="v4-day n a pop d7">日</div>
+      <div class="a up d10 v4-truth">「行动解决焦虑」—— 于是我把一周七天，全填满。</div>
     </div>
   </section>
 
   <!-- ===== 5 · 三个为什么 ===== -->
   <section class="scene s5 dark" data-scene="5" data-label="三个为什么" data-theme="#0D1B3E" data-hold="34">
-    <div class="s5-wrap">
+    <div class="w5-wrap">
       <div class="a kick d1">但当我看着简历上的两行字</div>
       <div class="s5-list">
-        <div class="a s5-q d2"><span class="s5-i">Q1</span><p>「录入 xxx 份合同 0 差错」「一天打标 xxx 条数据」——<br>真的能带来<span class="mark">竞争力</span>吗？</p></div>
-        <div class="a s5-q d5"><span class="s5-i">Q2</span><p>这样的工作，真的是<span class="mark-p">我想要的</span>吗？</p></div>
-        <div class="a s5-q d8"><span class="s5-i">Q3</span><p>AI 时代，我要成长为什么样子，才<span class="s5-u">不会被替代</span>？</p></div>
+        <div class="a w5-q d2"><span class="w5-i">Q1</span><p>「录入 xxx 份合同 0 差错」「一天打标 xxx 条数据」——<br>真的能带来<span class="mark">竞争力</span>吗？</p></div>
+        <div class="a w5-q d5"><span class="w5-i">Q2</span><p>这样的工作，真的是<span class="mark-p">我想要的</span>吗？</p></div>
+        <div class="a w5-q d8"><span class="w5-i">Q3</span><p>AI 时代，我要成长为什么样子，才<span class="w5-u">不会被替代</span>？</p></div>
       </div>
-      <div class="a s5-foot d11">我只是练熟了打杂 —— 但至少知道了：我不想干什么。</div>
+      <div class="a w5-foot d11">我只是练熟了打杂 —— 但至少知道了：我不想干什么。</div>
     </div>
   </section>
 
   <!-- ===== 6 · 辞职 · 建站 ===== -->
-  <section class="scene s6" data-scene="6" data-label="辞职 · 建站" data-theme="#FAF5F0" data-hold="26">
-    <div class="s6-wrap">
-      <div class="a kick d1">于是我选择了离职</div>
-      <h2 class="a s6-big d2">我辞职了。</h2>
-      <div class="a s6-line d4">离职后的某个晚上，我刷到一条视频 ——「用 AI 做一个个人网站」。</div>
-      <div class="a s6-prompt d6"><i>✦</i>「帮我做一个个人网站。」<span class="s6-meta">一个通宵 · 零基础 · 上线</span></div>
-      <div class="a s6-close d8">震惊于 AI 的能力，我第一次冒出一个念头：<br><b>也许，AI 就是我想走的赛道。</b></div>
+  <section class="scene v6" data-scene="6" data-label="辞职 · 建站" data-theme="#FAF5F0" data-hold="29">
+    <div class="v6-left">
+      <div class="a up d1 tag" style="color:#6d6359">实习一个月后的某一天</div>
+      <h2 class="a pop d2 v6-quit">我辞职了。</h2>
+      <div class="a left d4 v6-letter card">
+        <div class="v6-letter-title">离职申请 <span class="stamp v6-lstamp">批准 ✓</span></div>
+        <div class="v6-letter-line"><span>原因</span><span class="v6-fill">每天拉表，除了练成熟练打杂工，我还能得到什么？</span></div>
+        <div class="v6-letter-line"><span>下一步</span><span class="v6-fill">不知道想干什么 —— 但知道了不想干什么。</span></div>
+      </div>
+      <div class="a up d6 v6-then">然后，命运的推背 —— 某个晚上刷到一条视频：</div>
+      <div class="a up d7 v6-prompt">
+        <span class="v6-prompt-icon">✦</span>
+        <span class="v6-typed">“帮我做一个个人网站。”</span>
+        <span class="v6-typed-meta tag">一个通宵 · 零基础 · 上线</span>
+      </div>
+    </div>
+    <div class="v6-right">
+      <div class="a pop d8 v6-browser card">
+        <div class="browser-bar">
+          <span class="bdot" style="background:#FF6B7A"></span><span class="bdot" style="background:#FFC224"></span><span class="bdot" style="background:#10B981"></span>
+          <span class="browser-url tag">alaraby527.github.io</span>
+          <span class="v6-live">LIVE</span>
+        </div>
+        <div class="browser-body v6-site">
+          <div class="sk sk-nav a up d9"></div>
+          <div class="sk-row">
+            <div class="sk-col">
+              <div class="sk sk-tag a up d10"></div>
+              <div class="sk sk-h1 a up d11"></div>
+              <div class="sk sk-h2 a up d11"></div>
+              <div class="sk sk-h2b a up d12"></div>
+              <div class="sk sk-btn a up d13"></div>
+            </div>
+            <div class="sk sk-face a pop d12"><img src="assets/avatar.png" alt=""></div>
+          </div>
+          <div class="sk-stats">
+            <div class="sk sk-stat a pop d13"><b>72→92%</b><span>多智能体评测准确率</span></div>
+            <div class="sk sk-stat a pop d14"><b>2h→3min</b><span>运营周复盘提效</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="a up d15 v6-real">它真的上线了。</div>
+      <div class="a up d16 v6-real2">震惊于 AI 的能力，我第一次冒出一个念头：<br><b>也许 AI 就是我想走的赛道。</b></div>
     </div>
   </section>
 
@@ -687,16 +912,14 @@ body.ordering #btnOrder{background:var(--yellow)}
   </section>
 
   <!-- ===== 11 · 倒数第二段 ===== -->
-  <section class="scene s11 dark" data-scene="11" data-label="倒数第二段" data-theme="#0B0B10" data-hold="44">
+  <section class="scene s11 dark" data-scene="11" data-label="倒数第二段" data-theme="#0B0B10" data-hold="36">
     <div class="s11-label a fade d1">— 倒数第二段 —</div>
     <div class="s11-wrap">
-      <div class="a s11-l d2">本以为，可以大言不惭地喊出「我找到那句话了」。</div>
-      <div class="a s11-l d3">可今年秋招给了我沉重一击：那些曾经邀我投递简历的大厂，秋招连简历都没过。</div>
-      <h2 class="a s11-h d5">到了倒数第二段，<br>我还是没能找到那句完美的名言。</h2>
-      <div class="a s11-l d7">就像考研报名截止的前一天，我还在纠结到底要不要考研。</div>
-      <div class="a s11-turn d9">但这一切，都没有关系。</div>
-      <div class="a s11-big d10">当我们终于选择相信什么的时候，<br>我们知道那不是出于无知和盲目，<br>而是因为，我们<span class="s11-hl">认真地怀疑过</span>。</div>
-      <div class="a s11-l2 d13">至于那个最终的答案，也许本来就不是现在必须找到的。<br>我还有一生的时间，去找它。</div>
+      <div class="a s11-l d2">本以为能喊出「我找到那句话了」；可今年秋招，连简历都没过。</div>
+      <h2 class="a s11-h d4">到了倒数第二段，<br>我还是没能找到那句完美的名言。</h2>
+      <div class="a s11-turn d7">但这一切，都没有关系。</div>
+      <div class="a s11-big d9">当我们终于选择相信什么的时候，<br>我们知道那不是出于无知和盲目，<br>而是因为，我们<span class="s11-hl">认真地怀疑过</span>。</div>
+      <div class="a s11-l2 d12">至于那个答案，我还有一生的时间去找它。</div>
     </div>
   </section>
 
@@ -871,18 +1094,18 @@ body.ordering #btnOrder{background:var(--yellow)}
    数据：逐页讲稿（与稿子逐段对应）
    ============================================================ */
 const NOTES = [
-  { cue: "按「开始答辩 →」或 → 进入下一页，计时自动开始。", text: "各位学长姐大家晚上好，想必到现在大家也比较疲惫了，所以作为今天压轴出场的二战选手，我希望我的答辩可以不要那么功利，可以轻松一点，就当作一个分享来听。" },
+  { cue: "封面：标题「还差一个词」→ CURRENTLY SEARCHING 槽 → 右侧个人网站卡。点「开始答辩 →」或按 → 进入下一页，计时开始。", text: "各位学长姐大家晚上好，想必到现在大家也比较疲惫了，所以作为今天压轴出场的二战选手，我希望我的答辩可以不要那么功利，可以轻松一点，就当作一个分享来听。" },
   { cue: "姓名 → 学校专业 → 一句话概括 → 两排标签 → 右侧证件照。", text: "先重新做一个自我介绍，我叫杨惠雯，一个从能动半路出家互联网的AI产品经理。" },
   { cue: "「潇洒」→「焦虑」→ 箭头 →「2026 · 我又回来了」→ 问号 → 底部站台次数。", text: "其实今天的答辩从去年我还站在台上的时候就开始幻想，我会以一个什么样的姿态重新站在这里。2025我用“潇洒”概括了大学的前两年，用“焦虑”总结了大三，所以今年，我也一直在努力寻找一个词或者一个句子。" },
   { cue: "四条条件逐条出现 → 底部「像写高考作文一样…」。", text: "我希望它能够来自一位知名的历史人物，它能够思辨且富有哲理，既能契合大家今天的心情，又能展示出人类跨越时空的理性和勇气。然后就可以像写高考作文一样，以这句话为中心来组织整篇答辩，在发言的倒数第二段轻描淡写地引用它，让大家立刻就开始赞叹：“哇，升华了，说得太好了，不愧是我要原地发奖学金的人”。于是，我开始从“焦虑”和“不自信”的反义词出发，并追溯过去一年到底干了什么。" },
-  { cue: "左右两栏 → 底部一周七天逐格出现。", text: "去年12月，秉持着行动解决焦虑的心态，我把自己所有时间都填满，周1-3我是采购实习生，周4-6我是初创的机械装配兼数采实习生。" },
+  { cue: "左侧 Excel 台账 → 右侧机械臂与传感器波形 → 底部一周七天逐格点亮 → 收句。", text: "去年12月，秉持着行动解决焦虑的心态，我把自己所有时间都填满，周1-3我是采购实习生，周4-6我是初创的机械装配兼数采实习生。" },
   { cue: "三个「为什么」逐条出现 → 最后一句「不想干什么」。", text: "但当我看着简历上“录入xxx份合同0差错”“一天打标多少条数据”，我开始思考，这样的内容真的能带来竞争力和能力壁垒吗？这样的工作真的是我想要的吗？AI时代的到来，我要成长为什么样子才能不被替代？我发现我只是练就了如何熟练地打杂，却没有思考过为什么要实习，想要通过实习获得什么，以及这份实习是否真的能帮助我在想走的方向上带来增量。当我意识到，虽然我不知道自己到底想干什么，但我至少知道自己不想干什么了，于是很快我就选择了离职。" },
-  { cue: "「我辞职了」→ 那句 prompt → 结论。", text: "也许是命运的推背，在离职不久后的某个晚上，我刷到一条用AI做个人网站的视频，我其实并不算一个行动力多强的人，但那次我熬了一个通宵，真的把它做了出来。在震惊于 AI 能力的同时，我第一次冒出一个念头：或许 AI 就是我想走的赛道。" },
+  { cue: "「我辞职了」→ 离职申请卡 → prompt 打字 → 右侧网站骨架成型 →「它真的上线了」→ 赛道结论。", text: "也许是命运的推背，在离职不久后的某个晚上，我刷到一条用AI做个人网站的视频，我其实并不算一个行动力多强的人，但那次我熬了一个通宵，真的把它做了出来。在震惊于 AI 能力的同时，我第一次冒出一个念头：或许 AI 就是我想走的赛道。" },
   { cue: "三等奖 → 社长与全奖 → 落点「AI 产品经理」。", text: "自此，我开始参加任何能参加的AI活动，大会、论坛、黑客松。也很幸运地在第一次参加抖音黑客松就拿到三等奖，并借此成为抖音创变者计划的社长，到现在依然保持着线下赛全奖的战绩。当我做出的产品被认可且真的能够解决一个实际的问题的时候，我非常有成就感。我确定，这就是我想干的事情，而这个岗位叫AI产品经理。" },
   { cue: "三问逐条出现 → 底部「只想要一句漂亮的话」。", text: "我以为找到方向，剩下的就只是努力了。但这条路并不顺利。因为学历，也因为之前没有相关经历，我的简历大多石沉大海。那时候，我是一个愤青，我对职场有很多困惑，比如为什么实习要求垂直对口经验，那大家的第一份实习都哪里来？为什么所有人都说忙起来就不会焦虑了，而我在一周有六天都在实习的重复的dirty work里陷入更深的迷茫？为什么我有时候觉得这个世界没有什么不能通过努力实现，有时候又会意识到有一些区隔永远都无法跨越？我希望能够有一句漂亮的话，一句真理，能够一下子解决我所有的问题，揭示整个求职市场的秘密，从此以后我就能用它在求职的时候如鱼得水，或者至少是轮到我用它在饭桌上教教别人了。" },
   { cue: "面邀 →「挂了」→ 只是熟练用 AI 不够 → 能力清单。", text: "而就在我屡屡受挫准备放弃的时候，腾讯给我发来了面邀。虽然不出意外的挂了。但我意识到，只是“熟练运用AI”是不够的，AI产品经理不仅要知道技术上rag如何调优，评测集如何设计，badcase如何归因，还要会判断要不要用AI？什么是真需求？什么是伪需求？" },
   { cue: "补课 chips → 四张卡片依次出现。", text: "于是我开始系统补这些能力（比如skill、A2A、MCP、replanner架构等等）并调整投递方向。终于，在第二段实习结束后，我如愿进到梦寐以求的大厂，简历上也凑够了4段实习。" },
-  { cue: "秋招一击 →「没能找到那句完美的名言」→「认真地怀疑过」→ 收尾放慢。", text: "本以为我可以大言不惭地高喊：“我找到那句话了。”可是今年秋招给了我沉重一击，我好像进入了某种situation ship，那些曾经邀请我投递简历的大厂，秋招连简历都没有通过。讲到这里，到了倒数第二段，我还是没能想到一句完美的名言来升华，就像在考研报名截止的前一天，我居然还在纠结到底要不要考研。但是这一切都没有关系，因为我们都已经拥有了更多，比如当我们终于选择相信什么的时候，我们会知道那不是出于无知和盲目，而是因为我们认真地怀疑过。而至于那个最终的答案，也许本来就不是现在必须找到的，我还有一生的时间去找到它。" },
+  { cue: "秋招一击 →「没能找到那句完美的名言」→「认真地怀疑过」→ 收尾一句，放慢。", text: "本以为我可以大言不惭地高喊：“我找到那句话了。”可是今年秋招给了我沉重一击，我好像进入了某种situation ship，那些曾经邀请我投递简历的大厂，秋招连简历都没有通过。讲到这里，到了倒数第二段，我还是没能想到一句完美的名言来升华，就像在考研报名截止的前一天，我居然还在纠结到底要不要考研。但是这一切都没有关系，因为我们都已经拥有了更多，比如当我们终于选择相信什么的时候，我们会知道那不是出于无知和盲目，而是因为我们认真地怀疑过。而至于那个最终的答案，也许本来就不是现在必须找到的，我还有一生的时间去找到它。" },
   { cue: "三张规划卡 → 底部「像乔布斯一样…」。", text: "最后，关于我的职业规划其实非常明确，AI产品经理，具体来说，我觉得第一到第三年，是打基本功的阶段。我希望这三年里，能把完整的工作流程走清楚：一个需求从哪里来，怎么判断值不值得做，方案怎么落地，效果怎么衡量，一个项目怎么真正闭环。同时把基本功练到扎实——能写清楚文档，能拆清楚逻辑，能看懂数据，也能把一个问题从模糊描述变成可执行的方案。第三到第五年，是能力发散期。我不希望自己只懂 AI 这一个方向的局部，而是能理解整个产品链路：一个新产品怎么启动，中期怎么迭代，后期怎么走向商业化和推广。同时我希望自己有能力带一支小团队，并且真的拿到一些结果。五年之后，我希望自己是一个又懂技术、又理解用户，也能带团队拿到大结果的 AI 产品专家。总之，我想成为像乔布斯一样改变世界的AI产品经理。" },
   { cue: "停在「谢谢」页，进入 Q & A。", text: "谢谢各位学长姐，我是杨惠雯，Alaraby。Q & A。" }
 ];
