@@ -226,16 +226,16 @@ body.editing .scene.active .a.stepwait{opacity:1 !important;animation:none !impo
 .s3{background:#0D1B3E}
 .s3::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 24%,rgba(47,129,247,.35),transparent 46%),radial-gradient(circle at 12% 88%,rgba(255,107,122,.18),transparent 40%)}
 .s3-mark{position:absolute;left:52px;top:24px;font-family:var(--serif);font-size:300px;font-weight:900;line-height:1;color:rgba(250,245,240,.08)}
-.s3-list{position:absolute;left:104px;top:122px;right:430px}
-.s3-q{display:flex;gap:22px;align-items:flex-start;margin-bottom:38px}
+.s3-list{position:absolute;left:104px;top:128px;right:396px}
+.s3-q{display:flex;gap:20px;align-items:flex-start;margin-bottom:44px}
 .s3-idx{flex:none;margin-top:10px;border:2.5px solid var(--yellow);color:var(--yellow);border-radius:8px;padding:3px 9px;font-size:15px}
-.s3-q p{font-family:var(--serif);font-weight:700;font-size:42px;line-height:1.52}
+.s3-q p{font-family:var(--serif);font-weight:700;font-size:33px;line-height:1.55}
 .s3-underline{position:relative;white-space:nowrap}
 .s3-underline::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:6px;background:var(--pink);border-radius:4px;transform:scaleX(0);transform-origin:left;animation:none}
 .scene.active .s3-underline::after{animation:lineGrow .7s 2.6s cubic-bezier(.2,.8,.2,1) both}
-.s3-side{position:absolute;right:60px;bottom:92px;width:380px;text-align:right}
+.s3-side{position:absolute;right:56px;bottom:86px;width:352px;text-align:right}
 .s3-wish{font-size:21px;line-height:1.6;font-weight:500;color:#C9D6F2}
-.s3-nope{margin-top:20px;font-family:var(--serif);font-weight:900;font-size:50px;color:var(--pink);white-space:nowrap;transform:rotate(-4deg);--rot:-4deg}
+.s3-nope{margin-top:18px;font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.4;color:var(--pink);transform:rotate(-3deg);--rot:-3deg}
 .s3-avatar{position:absolute;right:0;bottom:calc(100% + 18px);width:140px;height:140px;object-fit:contain;filter:grayscale(1) brightness(1.08) contrast(.92);opacity:.5;animation:floaty 4s ease-in-out infinite}
 .scene .s3-avatar.a{opacity:0}
 .scene.active .s3-avatar.a{animation:aFade 1.3s 1.2s both,floaty 4s 2.5s ease-in-out infinite}
@@ -455,6 +455,46 @@ table.xl tr:last-child td{border-bottom:none;color:#9a8f84}
 .s9-persona{display:inline-block;margin-top:16px;font-size:16px;font-weight:700;border:2px dotted rgba(250,245,240,.4);border-radius:99px;padding:5px 16px;color:#B9B2A6}
 .s9-persona b{color:var(--yellow)}
 
+
+/* ============================================================
+   S7b · 投递季（本轮重做）
+   ============================================================ */
+.s7-role-sub{margin-top:10px;font-size:15px;font-weight:600;color:#4a4034}
+.s7-role-sub b{color:#0a7a55}
+.s7-more{margin-top:26px;font-size:17px;font-weight:600;color:#C9C2B5;letter-spacing:.02em}
+.s7b-left{position:absolute;left:72px;top:104px;width:712px}
+.s7b-tag{color:#DCE9FF;font-size:13px;letter-spacing:.16em;font-weight:700}
+.s7b-h{margin-top:14px;font-size:56px;font-weight:900;line-height:1.22}
+.s7b-sub{margin-top:16px;font-size:20px;font-weight:500;line-height:1.6;color:#D6E5FF}
+.s7b-qs{margin-top:30px;display:flex;flex-direction:column;gap:20px}
+.s7b-q{display:flex;gap:14px;align-items:flex-start;border-left:3px solid rgba(255,255,255,.4);padding-left:15px}
+.s7b-q span{font-family:var(--mono);font-size:13px;color:#BFD6FF;padding-top:6px;flex:none}
+.s7b-q p{font-size:21px;line-height:1.55;font-weight:500;color:#F4F8FF}
+.s7b-right{position:absolute;right:60px;top:118px;width:596px}
+.s7b-card{position:relative;padding:22px 24px 24px;transform:rotate(-1.5deg);--rot:-1.5deg;box-shadow:8px 8px 0 var(--ink)}
+.s7b-card .tag{color:#7a7168;font-size:12px}
+.s7b-fail{display:inline-block;margin-top:16px;background:#FFE08A;color:#10265A;border:3px solid var(--ink);border-radius:10px;padding:5px 15px;font-size:21px;font-weight:900;transform:rotate(-1deg)}
+.s7b-concl{margin-top:32px;background:#0B0B0B;border:3px solid #0B0B0B;border-radius:18px;padding:20px 22px;box-shadow:7px 7px 0 rgba(255,224,138,.92)}
+.s7b-concl-t{font-size:23px;font-weight:700;line-height:1.55;color:#F6F1E7}
+.s7b-concl-t b{color:var(--yellow);font-weight:900}
+.s7b-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.s7b-chips span{border:2px solid rgba(255,255,255,.5);border-radius:99px;padding:3px 11px;font-size:14px;font-weight:700;color:#EAF1FF}
+.s7b-miss{margin-top:16px;font-size:19px;font-weight:700;color:#DCE9FF}
+.s7b-wish{position:absolute;left:72px;bottom:148px;width:712px;font-family:var(--serif);font-size:25px;font-weight:600;color:#EAF2FF;line-height:1.5;border-left:4px solid rgba(255,224,138,.8);padding-left:16px}
+
+/* ============================================================
+   S9b · 倒数第二段（本轮重做）
+   ============================================================ */
+.s9b-wrap{position:absolute;left:104px;right:104px;top:118px;text-align:center}
+.s9b-l0{font-size:18px;color:#9E978B;font-weight:500;line-height:1.95}
+.s9b-h{margin-top:22px;font-family:var(--serif);font-size:48px;font-weight:700;line-height:1.42}
+.s9b-l1{margin-top:16px;font-size:20px;color:#C9C2B5;font-weight:500}
+.s9b-turn{margin-top:30px;font-size:21px;color:#FFE08A;font-weight:700;letter-spacing:.04em}
+.s9b-big{margin-top:16px;font-family:var(--serif);font-size:37px;line-height:1.66;font-weight:600;color:#F4EEE1}
+.s9b-hl{background:var(--yellow);color:var(--ink);padding:0 8px;border-radius:6px;white-space:nowrap}
+.s9b-l2{margin-top:26px;font-size:19px;color:#B9B2A6;line-height:1.85;font-weight:500}
+.s11-push b{background:var(--yellow);padding:0 7px;border-radius:6px;border:2px solid var(--ink);font-weight:900}
+
 /* ============================================================
    S10 · 那句名言（Coda）
    ============================================================ */
@@ -481,21 +521,23 @@ table.xl tr:last-child td{border-bottom:none;color:#9a8f84}
 .s11-left{position:absolute;left:64px;top:84px;width:52%;bottom:70px}
 .s11-left>.tag{color:#6d6359;font-size:14px}
 .s11-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.s11-card{padding:14px 15px;min-height:224px;display:flex;flex-direction:column;gap:8px}
+.s11-card{padding:16px 16px;min-height:300px;display:flex;flex-direction:column;gap:9px}
+.s11-tags{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;margin-top:4px;min-height:106px}
+.s11-tags span{font-size:12.5px;font-weight:700;border:2px solid var(--ink);border-radius:99px;padding:2px 8px;background:#FFF8E6;white-space:nowrap}
 .s11-card .tag{font-size:11px;color:#6d6359}
 .s11-card:nth-child(1){box-shadow:5px 5px 0 var(--yellow)}
 .s11-card:nth-child(2){box-shadow:5px 5px 0 var(--blue)}
 .s11-card:nth-child(3){box-shadow:5px 5px 0 var(--green)}
 .s11-ct{font-size:21px;font-weight:900;line-height:1.3}
-.s11-card p{font-size:15.5px;line-height:1.55;color:#333;font-weight:500;margin-top:auto}
-.s11-world{margin-top:26px;display:flex;align-items:center;gap:14px;border:3px solid var(--ink);border-radius:16px;padding:14px 18px;background:#fff;box-shadow:5px 5px 0 var(--ink);width:100%}
+.s11-card p{font-size:15px;line-height:1.55;color:#333;font-weight:500;margin-top:auto}
+.s11-world{margin-top:34px;display:flex;align-items:center;gap:14px;border:3px solid var(--ink);border-radius:16px;padding:14px 18px;background:#fff;box-shadow:5px 5px 0 var(--ink);width:100%}
 .s11-world>span{font-weight:900;font-size:19px;white-space:nowrap}
 .s11-bar{flex:1;height:20px;border:3px solid var(--ink);border-radius:99px;background:#F1EAE0;overflow:hidden}
 .s11-bar i{display:block;height:100%;width:10%;background:repeating-linear-gradient(45deg,var(--pink) 0 10px,#ff8d98 10px 20px);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 #worldPct{font-family:var(--mono);font-size:24px;min-width:74px;text-align:right}
 #worldBtn{flex:none;border:2.5px solid var(--ink);background:var(--yellow);border-radius:10px;padding:5px 12px;font-weight:900;font-size:15px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
 #worldBtn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
-.s11-push{margin-top:14px;padding-left:4px;font-size:16px;font-weight:700;color:rgba(11,11,11,.62)}
+.s11-push{margin-top:18px;padding-left:4px;font-size:18px;font-weight:700;color:rgba(11,11,11,.62)}
 .s11-right{position:absolute;right:56px;top:84px;width:39%;bottom:70px;display:flex;flex-direction:column}
 .s11-right>.pill{align-self:flex-start;background:var(--yellow)}
 .s11-thanks{margin-top:22px;font-size:35px;font-weight:900;line-height:1.5}
@@ -757,7 +799,7 @@ body.ordering #btnOrder{background:var(--yellow)}
       <div class="s0-left">
         <div class="a up d1 s0-kicker">
           <span class="pill">第九期「精智训练营」结业答辩</span>
-          <span class="pill">线上 · 2026.12.19</span>
+          <span class="pill">线上 · 2026.12.20</span>
         </div>
         <h1 class="s0-title">
           <span class="a up d2">2026 年度总结，</span>
@@ -768,10 +810,10 @@ body.ordering #btnOrder{background:var(--yellow)}
           <span class="s0-blank"><i class="caret"></i></span>
           <span class="s0-pct">99%<span class="spin-dot"></span></span>
         </div>
-        <p class="a up d5 s0-sub">杨惠雯 · 上海理工大学 · 2027 届<br>AI 产品经理方向 · <span class="mono">Alaraby527</span></p>
+        <p class="a up d5 s0-sub">杨惠雯 · 上海理工大学 · 2027 届<br>从「能动」半路出家互联网的 AI 产品经理 · <span class="mono">Alaraby527</span></p>
         <div class="a up d6 s0-cta">
           <button id="startBtn" class="cta-btn">开始答辩 <span>→</span></button>
-          <span class="s0-cta-note">各位学长姐下午好，抱歉今天只能线上答辩</span>
+          <span class="s0-cta-note">各位学长姐晚上好 —— 今天压轴出场的二战选手，想把这场答辩讲得轻松一点，当成一次分享</span>
         </div>
       </div>
       <div class="s0-right">
@@ -807,10 +849,10 @@ body.ordering #btnOrder{background:var(--yellow)}
           <span class="sintro-name">杨惠雯</span>
           <span class="sintro-alias">Alaraby</span>
         </div>
-        <div class="a up d3 sintro-school">上海理工大学 · <b>储能科学与工程</b> · 2027 届</div>
+        <div class="a up d3 sintro-school">上海理工大学 · <b>储能科学与工程</b>（原「能动」）· 2027 届</div>
         <div class="a up d4 sintro-oneliner">
           <div class="sintro-onelabel"><span class="sintro-onepill">一句话概括</span></div>
-          <div class="sintro-onetext">一个<em>讨厌循规蹈矩</em>、<br>正在学着给自己「出题」的 <em>AI 产品经理预备役</em>。</div>
+          <div class="sintro-onetext">一个从 <em>「能动」</em>半路出家互联网的<br><em>AI 产品经理</em>。</div>
         </div>
         <div class="sintro-tags">
           <span class="a pop d5">小镇做题家（失败版）</span>
@@ -867,7 +909,7 @@ body.ordering #btnOrder{background:var(--yellow)}
     <div class="s2-head">
       <div class="a up d1 tag s2-kicker">STEP 01 / 找一句名言</div>
       <h2 class="a up d2 s2-title">我在找一句名言。</h2>
-      <div class="a up d3 s2-sub">但它得同时满足 <b>四个条件</b>，一条都不能少。</div>
+      <div class="a up d3 s2-sub">但它得同时满足 <b>四个条件</b>，一条都不能少 —— 然后像写高考作文一样，用它组织全篇。</div>
     </div>
     <div class="s2-conds">
       <div class="s2-cond a pop d4" style="--rot:-1.1deg">
@@ -912,21 +954,21 @@ body.ordering #btnOrder{background:var(--yellow)}
   <section class="scene s3 dark" data-scene="4" data-label="三个为什么" data-theme="#0D1B3E" data-hold="21">
     <div class="s3-mark">“</div>
     <div class="s3-list">
-      <div class="s3-q a up d1"><span class="s3-idx">Q1</span><p>为什么周一到周三在<span class="hl-y">拉 Excel</span>，<br>周四周六在<span class="hl-b">拧螺丝</span>？</p></div>
-      <div class="s3-q a up d4"><span class="s3-idx">Q2</span><p>为什么简历上攒了<span class="hl-p">四段实习</span>，<br>还是说不出自己想干什么？</p></div>
-      <div class="s3-q a up d7"><span class="s3-idx">Q3</span><p>为什么别人都有方向，<br>只有我在<span class="s3-underline">原地打转</span>？</p></div>
+      <div class="s3-q a up d1"><span class="s3-idx">Q1</span><p>简历上的「录入合同 <span class="hl-y">0 差错</span>」<br>「一天打标 xxx 条数据」，<br>真的能带来<span class="hl-y">竞争力</span>吗？</p></div>
+      <div class="s3-q a up d4"><span class="s3-idx">Q2</span><p>这样的工作，<br>真的<span class="hl-p">是我想要的</span>吗？</p></div>
+      <div class="s3-q a up d7"><span class="s3-idx">Q3</span><p>AI 时代，我要成长为什么样子，<br>才<span class="s3-underline">不会被替代</span>？</p></div>
     </div>
     <div class="s3-side">
       <img class="s3-avatar a fade d10" src="assets/avatar.png" alt="">
-      <div class="a up d10 s3-wish">如果有一句话，<br>能一次性回答所有问题就好了。</div>
-      <div class="a slam d12 s3-nope">—— 但没有。</div>
+      <div class="a up d10 s3-wish">我发现，我只是练熟了怎么打杂，<br>却没想过：为什么要实习。</div>
+      <div class="a slam d12 s3-nope">—— 但我至少知道了：<br>我不想干什么。</div>
     </div>
   </section>
 
   <!-- ===== 5 · 周一到周六 ===== -->
   <section class="scene s4" data-scene="5" data-label="一周七天" data-theme="#F0BE3A" data-hold="30">
     <div class="s4-top">
-      <span class="a up d1 pill">2025 冬 — 2026 春</span>
+      <span class="a up d1 pill">2025.12 — 2026.03</span>
       <h2 class="a up d2 s4-title">一周七天，我把自己填满</h2>
     </div>
     <div class="s4-left">
@@ -944,7 +986,7 @@ body.ordering #btnOrder{background:var(--yellow)}
         </table>
         <div class="xl-formula tag">=VLOOKUP(A2, 库存表, 4, 0)</div>
       </div>
-      <p class="a up d7 s4-cap">对型号 · 对交期 · 拉表</p>
+      <p class="a up d7 s4-cap">对型号 · 对交期 · 拉表 · 录入合同</p>
     </div>
     <div class="s4-right">
       <div class="a up d4 s4-days">周四 — 周六</div>
@@ -989,25 +1031,25 @@ body.ordering #btnOrder{background:var(--yellow)}
       <div class="s4-day b a pop d5">五</div>
       <div class="s4-day b a pop d6">六</div>
       <div class="s4-day n a pop d7">日</div>
-      <div class="a up d10 s4-truth">那时我相信：把被安排的事做好，足够忙，就叫成长。</div>
+      <div class="a up d10 s4-truth">「行动解决焦虑」—— 于是我把一周七天，全填满。</div>
     </div>
   </section>
 
   <!-- ===== 6 · 辞职 & 个人网站 ===== -->
   <section class="scene s5" data-scene="6" data-label="辞职 · 建站" data-theme="#FAF5F0" data-hold="29">
     <div class="s5-left">
-      <div class="a up d1 tag" style="color:#6d6359">某一天 · 实习一个月后</div>
+      <div class="a up d1 tag" style="color:#6d6359">实习一个月后的某一天</div>
       <h2 class="a pop d2 s5-quit">我辞职了。</h2>
       <div class="a left d4 s5-letter card">
         <div class="s5-letter-title">离职申请 <span class="stamp s5-lstamp">批准 ✓</span></div>
-        <div class="s5-letter-line"><span>原因</span><span class="s5-fill">每天拉表，除了变成熟练打杂工，我还能得到什么？</span></div>
-        <div class="s5-letter-line"><span>下一步</span><span class="s5-fill">—— 不知道。</span></div>
+        <div class="s5-letter-line"><span>原因</span><span class="s5-fill">每天拉表，除了练成熟练打杂工，我还能得到什么？</span></div>
+        <div class="s5-letter-line"><span>下一步</span><span class="s5-fill">不知道想干什么 —— 但知道了不想干什么。</span></div>
       </div>
-      <div class="a up d6 s5-then">然后，一次偶然 ——</div>
+      <div class="a up d6 s5-then">然后，命运的推背 —— 某个晚上刷到一条视频：</div>
       <div class="a up d7 s5-prompt">
         <span class="s5-prompt-icon">✦</span>
         <span class="s5-typed">“帮我做一个个人网站。”</span>
-        <span class="s5-typed-meta tag">8 小时 · 零基础 · 上线</span>
+        <span class="s5-typed-meta tag">一个通宵 · 零基础 · 上线</span>
       </div>
     </div>
     <div class="s5-right">
@@ -1037,7 +1079,7 @@ body.ordering #btnOrder{background:var(--yellow)}
         </div>
       </div>
       <div class="a up d13 s5-real">它真的上线了。</div>
-      <div class="a up d14 s5-real2">AI 的能力，远远超出我的想象。<br><b>那它能不能，帮我做一款软件？</b></div>
+      <div class="a up d14 s5-real2">震惊于 AI 的能力，我第一次冒出一个念头：<br><b>也许 AI 就是我想走的赛道。</b></div>
     </div>
     <div class="s5-marquee">
       <div class="s5-marquee-track">
@@ -1047,31 +1089,51 @@ body.ordering #btnOrder{background:var(--yellow)}
     </div>
   </section>
 
-  <!-- ===== 7 · 腾讯面邀 → 只是 demo ===== -->
-  <section class="scene s6" data-scene="7" data-label="只是 demo" data-theme="#2F81F7" data-hold="20">
-    <div class="s6-left">
-      <div class="a drop d1 s6-invite card">
+  <!-- ===== 7 · 投递季 · 被拒 ===== -->
+  <section class="scene s6" data-scene="7" data-label="投递季 · 被拒" data-theme="#2F81F7" data-hold="30">
+    <div class="s7b-left">
+      <div class="a up d1 s7b-tag">2026 春 · 投递季</div>
+      <h2 class="a up d2 s7b-h">我以为找到方向，<br>剩下的就只是努力了。</h2>
+      <p class="a up d4 s7b-sub">可简历大多石沉大海 —— 因为学历，也因为之前没有相关经历。</p>
+      <div class="s7b-qs">
+        <div class="a up d6 s7b-q">
+          <span>01</span>
+          <p>为什么实习都要求垂直对口的经验，<br>那大家的第一份实习，都是从哪来的？</p>
+        </div>
+        <div class="a up d7 s7b-q">
+          <span>02</span>
+          <p>为什么所有人都说「忙起来就不焦虑了」，<br>我在一周六天的重复 dirty work 里，却越忙越迷茫？</p>
+        </div>
+        <div class="a up d8 s7b-q">
+          <span>03</span>
+          <p>为什么我有时候觉得，没有什么不能靠努力实现；<br>有时候又意识到，有些区隔永远无法跨越？</p>
+        </div>
+      </div>
+    </div>
+    <div class="s7b-right">
+      <div class="a drop d3 s6-invite card s7b-card">
         <div class="tag">INTERVIEW INVITE</div>
         <div class="s6-invite-title">腾讯 · AI 岗位</div>
         <div class="s6-invite-sub">面试邀请 · 已接受</div>
         <div class="stamp s6-invite-stamp">面邀 GET!</div>
+        <div class="s7b-fail">不出意外，挂了。</div>
       </div>
-      <div class="a pop d4 s6-built">凭一个“软件”，拿到了这张面邀。</div>
-      <div class="a up d6 s6-q">面试官只问了一个问题：</div>
+      <div class="a pop d10 s7b-concl">
+        <div class="s7b-concl-t">但那天我才明白：<b>只是「熟练运用 AI」，是不够的。</b></div>
+        <div class="s7b-chips">
+          <span>RAG 怎么调优</span><span>评测集怎么设计</span><span>badcase 怎么归因</span><span>要不要用 AI</span><span>真需求 / 伪需求</span>
+        </div>
+      </div>
+      <div class="a up d12 s7b-miss">我缺的不是热情，是判断。</div>
     </div>
-    <div class="s6-right">
-      <div class="a pop d5 s6-bubble q">“这东西如果真上线，<br>会怎么样？”</div>
-      <div class="a pop d8 s6-bubble me">……</div>
-      <div class="a slam d10 s6-stamp stamp">DEMO<br>≠<br>软件</div>
-      <div class="a up d12 s6-real">走出面试间我才明白：<br><b>我做的是一个 demo，不是一款完整的软件。</b></div>
-    </div>
+    <div class="a up d14 s7b-wish">那时候我只想要一句漂亮的话，能一次性解释这一切。</div>
   </section>
 
   <!-- ===== 8 · 黑客松 → 社长 ===== -->
   <section class="scene s7 dark" data-scene="8" data-label="黑客松 · 社长" data-theme="#0F0F12" data-hold="28">
     <div class="s7-confetti" id="confetti"></div>
     <div class="s7-left">
-      <div class="a up d1 tag">2026.05 · 第一次黑客松</div>
+      <div class="a up d1 tag">2026.05 · 第一次参加抖音黑客松</div>
       <div class="s7-medal a drop d2">
         <div class="s7-coin"><span>3</span><small>等奖</small></div>
         <div class="s7-ribbon">抖音 AI + 创变者计划<br>苏州 · 姑苏站</div>
@@ -1081,6 +1143,7 @@ body.ordering #btnOrder{background:var(--yellow)}
       <div class="a pop d7 s7-role card">
         <div class="tag">2026.06</div>
         <div class="s7-role-t">抖音 AI 创变者计划 · <b>社长</b></div>
+        <div class="s7-role-sub">到现在，线下赛依然保持着 <b>全奖战绩</b></div>
       </div>
     </div>
     <div class="s7-right">
@@ -1091,15 +1154,16 @@ body.ordering #btnOrder{background:var(--yellow)}
         <span class="chip a pop d12">MSDS 危害识别 · 8/12→11/12</span>
         <span class="chip a pop d13">校园安防预警原型</span>
       </div>
-      <div class="a up d14 s7-aha">原来有一个岗位，叫 <b class="hl-y">AI 产品经理</b>。</div>
+      <div class="a up d14 s7-aha">我确定，这就是我想干的事。<br>而这个岗位，叫 <b class="hl-y">AI 产品经理</b>。</div>
+      <div class="a up d15 s7-more">大会 · 论坛 · 黑客松 —— 只要跟 AI 有关，我都去。</div>
     </div>
   </section>
 
   <!-- ===== 9 · 四段路 ===== -->
   <section class="scene s8" data-scene="9" data-label="四段路" data-theme="#FAF5F0" data-hold="23">
     <div class="s8-head">
-      <h2 class="a up d1 s8-title">四段路：从「被安排的事」到「我认定的事」</h2>
-      <div class="a up d1 tag">2026.07 — NOW · AI 产品经理</div>
+      <h2 class="a up d1 s8-title">补完这些课，才有了这四段路</h2>
+      <div class="a up d1 tag">2026.03 — NOW · 四段实习</div>
     </div>
     <div class="s8-map">
       <div class="s8-line"><i class="s8-line-fill"></i></div>
@@ -1144,30 +1208,20 @@ body.ordering #btnOrder{background:var(--yellow)}
         </div>
       </div>
     </div>
-    <div class="a up d11 s8-foot">我想做一个<b>离真实用户更近</b>的 AI 产品经理。</div>
+    <div class="a up d11 s8-foot">第二段实习结束后，我进了梦寐以求的大厂 —— 想做一个<b>离真实用户更近</b>的 AI 产品经理。</div>
   </section>
 
-  <!-- ===== 10 · 倒数第二段 → 出题 ===== -->
-  <section class="scene s9 dark" data-scene="10" data-label="倒数第二段 · 出题" data-theme="#0B0B10" data-hold="37">
+  <!-- ===== 10 · 倒数第二段 ===== -->
+  <section class="scene s9 dark" data-scene="10" data-label="倒数第二段" data-theme="#0B0B10" data-hold="40">
     <div class="s9-label a fade d1">— 倒数第二段 —</div>
-    <div class="s9-gifts">
-      <div class="a up d2 s9-nope">我还是没能找到那句完美的名言。</div>
-      <div class="a up d4 s9-gift1">但这一年，给了我另外一些东西：</div>
-      <div class="s9-grow">
-        <div class="s9-g a pop d5"><span class="s9-gi">01</span><span>把模糊的事，拆成“今天就能做的第一步”的手感</span></div>
-        <div class="s9-g a pop d6"><span class="s9-gi">02</span><span>对“看起来很美的 demo”保持警惕的清醒</span></div>
-        <div class="s9-g a pop d7"><span class="s9-gi">03</span><span>先把它做出来，再谈它够不够好的那点笨拙勇气</span></div>
-      </div>
-    </div>
-    <div class="s9-wordwrap">
-      <div class="a up d8 s9-word-lead">如果一定要给 2026 一个词，我想把“焦虑”换成 ——</div>
-      <div class="s9-wordrow">
-        <span class="a zoom d9 s9-zuoti">做题</span>
-        <span class="a up d10 s9-arrow">→</span>
-        <span class="a slam d11 s9-chutiwrap"><span class="s9-chuti">出题</span></span>
-      </div>
-      <div class="a up d13 s9-sub">前二十年，我很会做题；这一年，开始学着自己找题、出题、交卷。</div>
-      <div class="a up d14 s9-persona">小镇做题家（失败版） → <b>出题人（在考版）</b></div>
+    <div class="s9b-wrap">
+      <div class="a up d2 s9b-l0">本以为，我可以大言不惭地喊出「我找到那句话了」。</div>
+      <div class="a up d3 s9b-l0">可今年秋招给了我沉重一击 —— 那些曾经邀我投递简历的大厂，秋招连简历都没过。</div>
+      <h2 class="a up d5 s9b-h">到了倒数第二段，<br>我还是没能找到那句完美的名言。</h2>
+      <div class="a up d7 s9b-l1">就像考研报名截止的前一天，我还在纠结到底要不要考研。</div>
+      <div class="a up d9 s9b-turn">但这一切，都没有关系。</div>
+      <div class="a up d10 s9b-big">当我们终于选择相信什么的时候，<br>我们知道那不是出于无知和盲目，<br>而是因为，我们<span class="s9b-hl">认真地怀疑过</span>。</div>
+      <div class="a up d13 s9b-l2">至于那个最终的答案，也许本来就不是现在必须找到的。<br>我还有一生的时间，去找它。</div>
     </div>
   </section>
 
@@ -1187,24 +1241,27 @@ body.ordering #btnOrder{background:var(--yellow)}
   </section>
 
   <!-- ===== 12 · 未来 + 谢谢 ===== -->
-  <section class="scene s11" data-scene="12" data-label="未来 · 谢谢" data-theme="#FAF5F0" data-hold="31">
+  <section class="scene s11" data-scene="12" data-label="未来 · 谢谢" data-theme="#FAF5F0" data-hold="40">
     <div class="s11-left">
-      <div class="a up d1 tag">NEXT / 未来规划</div>
+      <div class="a up d1 tag">NEXT / 职业规划</div>
       <div class="s11-cards">
         <div class="a pop d2 s11-card card">
-          <div class="tag">NOW</div>
-          <div class="s11-ct">得物<br>搜推产品经理实习生</div>
-          <p>先把搜推做扎实。</p>
+          <div class="tag">第 1 — 3 年</div>
+          <div class="s11-ct">打基本功</div>
+          <div class="s11-tags"><span>需求从哪来</span><span>值不值得做</span><span>方案怎么落地</span><span>效果怎么衡量</span><span>项目怎么闭环</span></div>
+          <p>文档能写清、逻辑能拆清、数据能看懂。</p>
         </div>
         <div class="a pop d4 s11-card card">
-          <div class="tag">AFTER</div>
-          <div class="s11-ct">AI 产品经理</div>
-          <p>从“能演示”，到“每天都有人用”。</p>
+          <div class="tag">第 3 — 5 年</div>
+          <div class="s11-ct">能力发散</div>
+          <div class="s11-tags"><span>新产品启动</span><span>中期迭代</span><span>商业化</span><span>推广</span></div>
+          <p>不只懂 AI 这一段，而是整条链路；带一支小团队，真的拿到结果。</p>
         </div>
         <div class="a pop d6 s11-card card">
-          <div class="tag">FAR</div>
-          <div class="s11-ct">把方法做成<br>Skill 与工具</div>
-          <p>让判断力可以被复用。</p>
+          <div class="tag">5 年以后</div>
+          <div class="s11-ct">AI 产品专家</div>
+          <div class="s11-tags"><span>技术判断</span><span>用户理解</span><span>团队结果</span></div>
+          <p>又懂技术、又理解用户，也能带团队拿到大结果。</p>
         </div>
       </div>
       <div class="a up d8 s11-world">
@@ -1213,11 +1270,11 @@ body.ordering #btnOrder{background:var(--yellow)}
         <b id="worldPct">0.1%</b>
         <button id="worldBtn">推一下 →</button>
       </div>
-      <div class="a up d9 s11-push">把改变世界的进度条，再往前推一点。</div>
+      <div class="a up d9 s11-push">我想成为像乔布斯一样，<b>改变世界的 AI 产品经理</b>。</div>
     </div>
     <div class="s11-right">
       <div class="a up d2 pill">课程感悟 · 给精智训练营</div>
-      <div class="a up d4 s11-thanks">去年它递给我「焦虑」；<br>今年我回来交卷：<br><b>焦虑没有消失，<br>但它变成了方向。</b></div>
+      <div class="a up d4 s11-thanks">去年我从这儿带走「焦虑」；<br>今年我带回来一句：<br><b>认真地怀疑过，才敢相信。</b></div>
       <div class="a up d8 s11-check"><span>✓ 自我介绍</span><span>✓ 创新实践</span><span>✓ 未来规划</span><span>✓ 课程感悟</span></div>
       <div class="a pop d6 s11-bye">
         <img src="assets/avatar.png" alt="Alaraby">
@@ -1229,8 +1286,8 @@ body.ordering #btnOrder{background:var(--yellow)}
     </div>
     <div class="s11-marquee">
       <div class="s5-marquee-track">
-        <span>小镇做题家（失败版） ✦ 出题人（在考版） ✦ 改变世界进度 0.1%→0.2% ✦ 感谢精智训练营 ✦ 感谢各位学长姐 ✦&nbsp;</span>
-        <span>小镇做题家（失败版） ✦ 出题人（在考版） ✦ 改变世界进度 0.1%→0.2% ✦ 感谢精智训练营 ✦ 感谢各位学长姐 ✦&nbsp;</span>
+        <span>从「能动」半路出家 ✦ 改变世界进度 0.1%→0.2% ✦ 感谢精智训练营 ✦ 感谢各位学长姐 ✦&nbsp;</span>
+        <span>从「能动」半路出家 ✦ 改变世界进度 0.1%→0.2% ✦ 感谢精智训练营 ✦ 感谢各位学长姐 ✦&nbsp;</span>
       </div>
     </div>
   </section>
@@ -1367,19 +1424,19 @@ body.ordering #btnOrder{background:var(--yellow)}
    数据：逐页讲稿（与稿子逐段对应）
    ============================================================ */
 const NOTES = [
-  { cue: "按「开始答辩 →」或 → 进入下一页，计时自动开始。", text: "各位学长姐，大家下午好。非常抱歉，因为行程原因，今天只能以线上形式完成答辩。其实这场答辩，从去年站在台上时我就在幻想：一年后，我会以什么样的姿态回到这里。" },
-  { cue: "「第 0 题 · 送分题」→ 姓名、上海理工大学 · 储能科学与工程 · 2027 届 → 一句话概括 → 个人网站标签依次弹出 → 右侧证件照落位。", text: "先花 20 秒介绍下自己：我是杨惠雯，上海理工大学储能科学与工程专业 2027 届，方向是 AI 产品经理。一句话概括：一个讨厌循规蹈矩、正在学着给自己「出题」的 AI 产品经理预备役。四段实习——拓维、百应、京东零售，现在在得物做搜推；也是抖音 AI 创变者计划社长。" },
-  { cue: "「潇洒」→「焦虑」→ 箭头 →「2026 我又回来了」→ 问号卡片 → 卡内站台次数 01→02。", text: "去年，我用“潇洒”概括了大学前两年，用“焦虑”总结了大三。所以今年，我一直在找一个新的词，或者一句话。" },
-  { cue: "四条条件卡片依次弹出：01 知名历史人物 → 02 思辨且富有哲理 → 03 契合今天的心情 → 04 跨越时空的理性和勇气；再落到「第 5 句 待定」。", text: "我希望它来自一位知名历史人物，思辨、漂亮、富有哲理，既契合大家今天的心情，又展示人类跨越时空的理性和勇气。然后像写高考作文一样，用它组织全篇，在倒数第二段轻描淡写地引用，让大家立刻赞叹：“哇，升华了，说得太好了，不愧是我要原地发奖学金的人。”我也真翻了历史人物：王阳明说“人须在事上磨”，太沉；鲁迅说“地上本没有路”，太大；加缪说“我身上有个不可战胜的夏天”，太像朋友圈文案。每一句都对，每一句又都不完全是我。" },
-  { cue: "三个「为什么」逐条浮出；最后「—— 但没有。」砸下来。", text: "找着找着，我发现这一年有太多问题，想要一句漂亮话替我回答：为什么周一到周三在拉 Excel，周四周到周六在拧螺丝？为什么简历上攒了四段实习，还是说不出自己想干什么？为什么别人都有方向，只有我在打转？" },
-  { cue: "左侧表格逐行填写、右侧机械臂与波形；底部一周七天逐格盖满。", text: "去年从精智训练营结业时，我满脑子都是“竞争压力”，于是把时间填满：周一到周三在上海电气做采购实习，对型号、对交期、拉表；周四周六在交大一家具身智能初创做机械装配和数据采集，拧螺丝、连传感器、记数据。那时我真心相信：把被安排的事做好，足够忙，就能成长，就能有竞争力。" },
-  { cue: "「我辞职了」→ 个人网站骨架逐块拼出 → 标签跑马灯（来自 GitHub 主页）。", text: "可实习越久，我越迷茫。盯着 Excel 我问自己：每天拉这些表，除了变成熟练的打杂工，我还能得到什么？一个月后，我辞职了。辞职后，一次偶然，我让 AI 帮我做了一个个人网站，几个小时就上线了。我第一次发现，AI 的能力远超我的想象。于是我又想：它能不能帮我做一款软件？" },
-  { cue: "面邀卡片落下 → 面试官提问 → 「DEMO ≠ 软件」红章。", text: "还真做出来了，我甚至凭着这个“软件”拿到了腾讯 AI 岗的面邀。可面试官只问了一个问题：这东西如果真上线，会怎么样？我答不上来。走出面试间我才明白：我做的是一个 demo，不是一款完整的软件。" },
-  { cue: "三等奖奖牌 + 彩带 → 社长卡片 → 作品 chips → 「AI 产品经理」。", text: "于是我去参加黑客松，第一次就拿了三等奖；后来成为抖音 AI 创变者计划的社长。也是在这个过程中，我发现自己对“用 AI 做东西”有强烈的兴趣——尤其是作品被认可、被使用，真的解决了别人的问题时，那种成就感，比任何表扬都实在。我这才知道，原来有个岗位叫 AI 产品经理。" },
-  { cue: "地铁线从左向右画出，四站依次亮起；数字自动滚动（+15pct / ≈+7pct）。", text: "我先去拓维做特殊作业场景的 Agent 优化；后来去杭州一家垂类 AI 公司做智能外呼；再去京东做售前导购 Agent 优化迭代；最近在得物做搜推产品经理实习生。四段路走下来，我确定了：我想做离真实用户更近的 AI 产品经理。" },
-  { cue: "三样「另外的东西」→「做题 → 出题」大字盖章。信息量最大的一页，语速放慢。", text: "到了倒数第二段，我还是没能找到那句完美的名言。但这一年给了我另外一些东西：把模糊的事拆成“今天就能做的第一步”的手感；对“看起来很美的 demo”保持警惕的清醒；还有一点笨拙的勇气：先把它做出来，再谈够不够好。如果一定要给 2026 一个词，我想把“焦虑”换成两个字：出题。前二十年我很会做题；这一年，开始学着自己找题、出题、交卷。" },
-  { cue: "黑场聚光，三行字慢慢出现；最后一句后停顿 2 秒再接下一页。", text: "至于那句真正的名言在哪——我想，它也许出自一个我还没成为的人。没关系，我们还有一生的时间，把它写出来。" },
-  { cue: "未来三张卡 + 进度条（可点「推一下 →」彩蛋）；停在「谢谢」页进入 Q&A。", text: "未来，我想先在得物把搜推做扎实，毕业后做 AI 产品经理，把 Agent 从“能演示”做成“每天都有人用”，把改变世界的进度条再往前推一点。最后，谢谢精智训练营，也谢谢各位学长姐。去年它递给我“焦虑”，今年我回来交卷：焦虑没有消失，它变成了方向。谢谢大家，我是杨惠雯，Alaraby。" }
+  { cue: "按「开始答辩 →」或 → 进入下一页，计时自动开始。", text: "各位学长姐，大家晚上好。想必到现在，大家也比较疲惫了。所以作为今天压轴出场的二战选手，我希望我的答辩可以不要那么功利、可以轻松一点，就当作一个分享来听。" },
+  { cue: "姓名 → 上海理工大学 · 储能科学与工程（原「能动」）· 2027 届 → 一句话概括 → 个人网站标签依次弹出 → 右侧证件照落位。", text: "先重新介绍一下我自己：我叫杨惠雯，上海理工大学储能科学与工程专业，2027 届 —— 一个从「能动」半路出家到互联网的 AI 产品经理。" },
+  { cue: "「潇洒」→「焦虑」→ 箭头 →「2026 · 我又回来了」→ 问号卡片 → 站台次数 01→02。", text: "其实今天的答辩，从去年我还站在台上的时候就已经开始幻想了：一年后，我会以一个什么样的姿态，重新站在这里。2025 年，我用「潇洒」概括了大学的前两年，用「焦虑」总结了大三。所以今年，我也一直在努力寻找一个词，或者一句话。" },
+  { cue: "四条条件卡片依次弹出（01 知名历史人物 → 02 思辨且富有哲理 → 03 契合今天的心情 → 04 跨越时空的理性与勇气）；再落到「第 5 句 待定」。", text: "我希望它能够来自一位知名的历史人物，能够思辨且富有哲理，既能契合大家今天的心情，又能展示出人类跨越时空的理性和勇气。然后就可以像写高考作文一样，以这句话为中心来组织整篇答辩，在发言的倒数第二段轻描淡写地引用它，让大家立刻就开始赞叹：「哇，升华了，说得太好了，不愧是我要原地发奖学金的人。」于是，我开始从「焦虑」和「不自信」的反义词出发，并追溯过去一年到底干了什么。" },
+  { cue: "三个「为什么」逐条浮出；最后一句「但我至少知道了：我不想干什么」。", text: "但当我看着简历上「录入 xxx 份合同 0 差错」「一天打标多少条数据」，我开始思考：这样的内容，真的能带来竞争力和能力壁垒吗？这样的工作，真的是我想要的吗？AI 时代到来，我要成长为什么样子，才不会被替代？我发现，我只是练就了如何熟练地打杂，却从来没有想过：为什么要实习、想通过实习获得什么、这份实习能不能真的帮我在想走的方向上带来增量。也是在那时候我意识到 —— 虽然我不知道自己到底想干什么，但我至少知道自己不想干什么了。" },
+  { cue: "左侧表格逐行填写、右侧机械臂与波形；底部一周七天逐格盖满。", text: "去年 12 月，秉持着「行动解决焦虑」的心态，我把自己所有时间都填满：周一到周三，我是采购实习生；周四周到周六，我是初创公司的机械装配兼数采实习生。" },
+  { cue: "「我辞职了」→ 离职单 → 个人网站骨架逐块拼出 → 标签跑马灯。", text: "于是很快，我就选择了离职。也许是命运的推背，在离职不久后的某个晚上，我刷到一条用 AI 做个人网站的视频。我其实并不算一个行动力多强的人，但那次我熬了一个通宵，真的把它做了出来。在震惊于 AI 能力的同时，我第一次冒出一个念头：或许，AI 就是我想走的赛道。" },
+  { cue: "三行困惑依次浮出 → 腾讯面邀卡落下「挂了」→ 结论卡与能力清单 →「我缺的不是热情，是判断」。", text: "我以为，找到方向，剩下的就只是努力了。但这条路并不顺利：因为学历，也因为之前没有相关经历，我的简历大多石沉大海。那时候我是一个愤青，对职场有很多困惑：为什么实习都要求垂直对口的经验，那大家的第一份实习都是从哪来的？为什么所有人都说忙起来就不会焦虑了，而我在一周有六天都在实习的重复 dirty work 里，陷入了更深的迷茫？为什么我有时候觉得这个世界上没有什么不能通过努力实现，有时候又会意识到，有一些区隔永远都无法跨越？我希望能够有一句漂亮的话、一句真理，一下子解决我所有的问题，从此用它在求职的时候如鱼得水。而就在我屡屡受挫、准备放弃的时候，腾讯给我发来了面邀 —— 虽然不出意外地挂了。但我意识到，只是「熟练运用 AI」是不够的：AI 产品经理不仅要知道技术上 RAG 如何调优、评测集如何设计、badcase 如何归因，还要会判断要不要用 AI、什么是真需求、什么是伪需求。" },
+  { cue: "三等奖奖牌 + 彩带 →「社长」卡片与线下赛全奖 → 作品 chips →「AI 产品经理」。", text: "自此，我开始参加任何能参加的 AI 活动 —— 大会、论坛、黑客松。也很幸运地，第一次参加抖音黑客松就拿到了三等奖，并借此成为抖音创变者计划的社长，到现在依然保持着线下赛全奖的战绩。当我做出的产品被认可、并且真的能够解决一个实际问题的时候，我非常有成就感。我确定，这就是我想干的事情 —— 而这个岗位，叫 AI 产品经理。" },
+  { cue: "地铁线从左向右画出，四站依次亮起；数字自动滚动（+15pct / ≈+7pct）。语速放慢。", text: "于是我开始系统补这些能力，比如 Skill、A2A、MCP、Replanner 架构等等，并调整投递方向。终于，在第二段实习结束后，我如愿进到了梦寐以求的大厂，简历上也凑够了四段实习：拓维、百应、京东零售，现在在得物做搜推产品经理实习生。" },
+  { cue: "秋招那一击 →「还是没能找到那句完美的名言」→「认真地怀疑过」大字 → 最后两句放慢。", text: "本以为，我可以大言不惭地高喊「我找到那句话了」。可是今年秋招给了我沉重一击 —— 那些曾经邀请我投递简历的大厂，秋招连简历都没有通过。讲到这里，到了倒数第二段，我还是没能想到一句完美的名言来升华，就像在考研报名截止的前一天，我居然还在纠结到底要不要考研。但是这一切都没有关系，因为我们都已经拥有了更多：当我们终于选择相信什么的时候，我们会知道，那不是出于无知和盲目，而是因为我们认真地怀疑过。至于那个最终的答案，也许本来就不是现在必须找到的 —— 我还有一生的时间，去找到它。" },
+  { cue: "黑场聚光，三行字慢慢出现；最后一句后停顿 2 秒再接下一页。", text: "至于那句真正的名言在哪 —— 我想，它也许出自一个我还没成为的人。没关系，我们还有一生的时间，把它写出来。" },
+  { cue: "三张规划卡（1—3 年 / 3—5 年 / 5 年以后）→ 进度条可点「推一下 →」彩蛋 → 停在「谢谢」进入 Q&A。", text: "最后，关于我的职业规划其实非常明确，就是 AI 产品经理。第一到第三年是打基本功的阶段，我希望把这三年里完整的工作流程走清楚：一个需求从哪里来，怎么判断值不值得做，方案怎么落地，效果怎么衡量，一个项目怎么真正闭环；同时把基本功练扎实 —— 能写清楚文档，能拆清楚逻辑，能看懂数据，也能把一个问题从模糊描述变成可执行的方案。第三到第五年是能力发散期，我不希望自己只懂 AI 这一个方向的局部，而是能理解整个产品链路：一个新产品怎么启动，中期怎么迭代，后期怎么走向商业化和推广；同时我希望自己有能力带一支小团队，并且真的拿到一些结果。五年之后，我希望自己是一个又懂技术、又理解用户、也能带团队拿到大结果的 AI 产品专家。总之，我想成为像乔布斯一样改变世界的 AI 产品经理。谢谢各位学长姐。" }
 ];
 
 /* ============================================================
@@ -1425,8 +1482,8 @@ const N = scenes.length;
 let idx = 0;
 
 /* ---------- 页面顺序（只改显示先后；每个场景的 si 仍是 DOM 序号，文字/时序记录不受影响） ---------- */
-const OKEY = 'defense_order_v1';
-const DEFAULT_ORDER = [0,1,2,3,5,4,6,7,8,9,10,11,12];   /* 默认：「一周七天」在「三个为什么」前面 */
+const OKEY = 'defense_order_v2';
+const DEFAULT_ORDER = [0,1,2,3,5,4,6,8,7,9,10,11,12];   /* 默认：一周七天 → 三个为什么 → 离职建站 → 黑客松 → 投递季被拒 → 四段路 */
 function validOrder(a){
   if (!Array.isArray(a) || a.length !== N) return false;
   const seen = new Set(a);
@@ -1795,7 +1852,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
   const KEY = 'defense_edits_v1';
   /* 改版前的旧指纹：页面某些页改版后（如重做「找一句名言」页），旧批次里没动过的文字块位置没变，继续认这些修改；
      认过之后会用新指纹重存一次，之后就不再走这个兼容 */
-  const LEGACY_FPS = ['1uc4ipw:5186', 'evtyue:5258'];
+  const LEGACY_FPS = [];
   let loadedLegacy = false;
   const INLINE = new Set(['SPAN','B','STRONG','EM','I','U','S','SMALL','MARK','BR','KBD','SUP','SUB','FONT','WBR','ABBR','CODE','Q','CITE','TIME','A','LABEL']);
   const EXCLUDE_SEL = '.num,.s5-typed,#worldPct,#worldBtn,#confetti';
