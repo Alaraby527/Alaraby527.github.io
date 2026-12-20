@@ -258,6 +258,25 @@ body.editing .scene.active .a.stepwait{opacity:1 !important;animation:none !impo
 .s13-big{margin-top:30px;font-size:128px;font-weight:900;line-height:1.1}
 .s13-sub{margin-top:36px;font-size:28px;font-weight:700;color:#C9C2E6}
 .s13-line{margin-top:64px;font-family:var(--serif);font-size:25px;font-weight:600;color:#9d96b8}
+/* ---------- 战绩 · 数字与名字 ---------- */
+.ach-wrap{position:absolute;left:112px;right:112px;top:88px;bottom:84px;display:flex;flex-direction:column;justify-content:space-between}
+.ach-h{margin-top:18px;font-size:56px;font-weight:900;line-height:1.2}
+.ach-h b{background:var(--yellow);padding:1px 12px;border-radius:10px}
+.ach-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ach-num{border:3px solid var(--ink);border-radius:18px;background:#fff;padding:24px 26px 22px;box-shadow:8px 8px 0 var(--yellow)}
+.ach-num b{display:block;font-size:56px;font-weight:900;line-height:1.08;letter-spacing:-.02em}
+.ach-num i{font-style:normal;font-size:26px;font-weight:900;vertical-align:6px}
+.ach-num small{display:block;margin-top:8px;font-size:16px;font-weight:700;color:#5c544b;line-height:1.4}
+.ach-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ach-label{flex:none;width:58px;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.08em;color:#8b8176}
+.ach-award{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:11px 18px;font-size:19px;font-weight:800;display:flex;align-items:center;gap:9px}
+.ach-medal{font-family:var(--mono);font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--yellow)}
+.ach-medal.s{background:#FFE08A}
+.ach-title{border:2.5px solid var(--ink);border-radius:999px;padding:11px 20px;font-size:19px;font-weight:800;background:#fff}
+.ach-title em{font-style:normal;font-family:var(--mono);font-size:13px;font-weight:700;color:#6d6359;margin-left:6px}
+.ach-foot{font-size:24px;font-weight:800;color:#2b2620}
+.ach-foot b{background:var(--yellow);padding:1px 10px;border-radius:8px}
+
 /* ===== 复用旧版界面元件：封面 / 一周七天 / 辞职建站 ===== */
 /* --- 封面 --- */
 /* ============================================================
@@ -911,8 +930,35 @@ body.ordering #btnOrder{background:var(--yellow)}
     </div>
   </section>
 
-  <!-- ===== 11 · 倒数第二段 ===== -->
-  <section class="scene s11 dark" data-scene="11" data-label="倒数第二段" data-theme="#0B0B10" data-hold="36">
+  <!-- ===== 11 · 战绩 ===== -->
+  <section class="scene ach" data-scene="11" data-label="战绩" data-theme="#FAF5F0" data-hold="30">
+    <div class="ach-wrap">
+      <div class="ach-head">
+        <div class="a kick d1">四段路顺手攒下的牌</div>
+        <h2 class="a ach-h d2">简历上真正能打的，<b>是数字和名字</b>。</h2>
+      </div>
+      <div class="ach-nums">
+        <div class="a ach-num d3"><b>1200<i> 万</i></b><small>京东 3C · 单月新增增量 GMV</small></div>
+        <div class="a ach-num d5"><b>30.2→37.5<i>%</i></b><small>AI 咨询下单转化率</small></div>
+        <div class="a ach-num d7"><b>38→23<i>%</i></b><small>人工客服转接率</small></div>
+      </div>
+      <div class="ach-row">
+        <span class="a ach-label d8">奖项</span>
+        <span class="a ach-award d8"><span class="ach-medal">一等奖</span>浙客松 · 华为 PC 赛道</span>
+        <span class="a ach-award d9"><span class="ach-medal s">三等奖</span>抖音创变者计划 · 黑客松</span>
+        <span class="a ach-award d10"><span class="ach-medal s">三等奖</span>AI 入企业 · 永联实业专场</span>
+      </div>
+      <div class="ach-row">
+        <span class="a ach-label d11">身份</span>
+        <span class="a ach-title d11">抖音创变者计划 · 社长<em>200+ 人社群</em></span>
+        <span class="a ach-title d12">腾讯云 · AI 校园大使</span>
+      </div>
+      <div class="a ach-foot d13">不是简历上凑数的一行字 —— 是能说清<b>为什么</b>的数字。</div>
+    </div>
+  </section>
+
+  <!-- ===== 12 · 倒数第二段 ===== -->
+  <section class="scene s11 dark" data-scene="12" data-label="倒数第二段" data-theme="#0B0B10" data-hold="36">
     <div class="s11-label a fade d1">— 倒数第二段 —</div>
     <div class="s11-wrap">
       <div class="a s11-l d2">本以为能喊出「我找到那句话了」；可今年秋招，连简历都没过。</div>
@@ -923,8 +969,8 @@ body.ordering #btnOrder{background:var(--yellow)}
     </div>
   </section>
 
-  <!-- ===== 12 · 职业规划 ===== -->
-  <section class="scene s12" data-scene="12" data-label="职业规划" data-theme="#FAF5F0" data-hold="44">
+  <!-- ===== 13 · 职业规划 ===== -->
+  <section class="scene s12" data-scene="13" data-label="职业规划" data-theme="#FAF5F0" data-hold="44">
     <div class="s12-wrap">
       <div class="a kick d1">职业规划</div>
       <h2 class="a s12-h d2">AI 产品经理，一步一步来。</h2>
@@ -952,8 +998,8 @@ body.ordering #btnOrder{background:var(--yellow)}
     </div>
   </section>
 
-  <!-- ===== 13 · 谢谢 ===== -->
-  <section class="scene s13 dark" data-scene="13" data-label="谢谢" data-theme="#140F2B" data-hold="12">
+  <!-- ===== 14 · 谢谢 ===== -->
+  <section class="scene s13 dark" data-scene="14" data-label="谢谢" data-theme="#140F2B" data-hold="12">
     <div class="s13-wrap">
       <div class="a fade s13-k d1">TO BE CONTINUED · ALARABY · 2026</div>
       <div class="a zoom s13-big d3">谢谢各位学长姐</div>
@@ -1105,6 +1151,7 @@ const NOTES = [
   { cue: "三问逐条出现 → 底部「只想要一句漂亮的话」。", text: "我以为找到方向，剩下的就只是努力了。但这条路并不顺利。因为学历，也因为之前没有相关经历，我的简历大多石沉大海。那时候，我是一个愤青，我对职场有很多困惑，比如为什么实习要求垂直对口经验，那大家的第一份实习都哪里来？为什么所有人都说忙起来就不会焦虑了，而我在一周有六天都在实习的重复的dirty work里陷入更深的迷茫？为什么我有时候觉得这个世界没有什么不能通过努力实现，有时候又会意识到有一些区隔永远都无法跨越？我希望能够有一句漂亮的话，一句真理，能够一下子解决我所有的问题，揭示整个求职市场的秘密，从此以后我就能用它在求职的时候如鱼得水，或者至少是轮到我用它在饭桌上教教别人了。" },
   { cue: "面邀 →「挂了」→ 只是熟练用 AI 不够 → 能力清单。", text: "而就在我屡屡受挫准备放弃的时候，腾讯给我发来了面邀。虽然不出意外的挂了。但我意识到，只是“熟练运用AI”是不够的，AI产品经理不仅要知道技术上rag如何调优，评测集如何设计，badcase如何归因，还要会判断要不要用AI？什么是真需求？什么是伪需求？" },
   { cue: "补课 chips → 四张卡片依次出现。", text: "于是我开始系统补这些能力（比如skill、A2A、MCP、replanner架构等等）并调整投递方向。终于，在第二段实习结束后，我如愿进到梦寐以求的大厂，简历上也凑够了4段实习。" },
+  { cue: "三个京东数字 → 三个奖项 → 两个身份 → 收尾一句。", text: "这四段路上还顺手攒了几张牌。京东这边：单月新增增量 GMV 约 1200 万，3C 家电 AI 咨询下单转化率 30.2% 到 37.5%，人工客服转接率 38% 降到 23%。另外三个奖 —— 浙客松华为 PC 赛道一等奖、抖音创变者计划黑客松三等奖、AI 入企业永联实业专场三等奖。还有两个身份：抖音创变者计划社长，管着 200 多人的社群；腾讯云 AI 校园大使。" },
   { cue: "秋招一击 →「没能找到那句完美的名言」→「认真地怀疑过」→ 收尾一句，放慢。", text: "本以为我可以大言不惭地高喊：“我找到那句话了。”可是今年秋招给了我沉重一击，我好像进入了某种situation ship，那些曾经邀请我投递简历的大厂，秋招连简历都没有通过。讲到这里，到了倒数第二段，我还是没能想到一句完美的名言来升华，就像在考研报名截止的前一天，我居然还在纠结到底要不要考研。但是这一切都没有关系，因为我们都已经拥有了更多，比如当我们终于选择相信什么的时候，我们会知道那不是出于无知和盲目，而是因为我们认真地怀疑过。而至于那个最终的答案，也许本来就不是现在必须找到的，我还有一生的时间去找到它。" },
   { cue: "三张规划卡 → 底部「像乔布斯一样…」。", text: "最后，关于我的职业规划其实非常明确，AI产品经理，具体来说，我觉得第一到第三年，是打基本功的阶段。我希望这三年里，能把完整的工作流程走清楚：一个需求从哪里来，怎么判断值不值得做，方案怎么落地，效果怎么衡量，一个项目怎么真正闭环。同时把基本功练到扎实——能写清楚文档，能拆清楚逻辑，能看懂数据，也能把一个问题从模糊描述变成可执行的方案。第三到第五年，是能力发散期。我不希望自己只懂 AI 这一个方向的局部，而是能理解整个产品链路：一个新产品怎么启动，中期怎么迭代，后期怎么走向商业化和推广。同时我希望自己有能力带一支小团队，并且真的拿到一些结果。五年之后，我希望自己是一个又懂技术、又理解用户，也能带团队拿到大结果的 AI 产品专家。总之，我想成为像乔布斯一样改变世界的AI产品经理。" },
   { cue: "停在「谢谢」页，进入 Q & A。", text: "谢谢各位学长姐，我是杨惠雯，Alaraby。Q & A。" }
@@ -1153,8 +1200,8 @@ const N = scenes.length;
 let idx = 0;
 
 /* ---------- 页面顺序（只改显示先后；每个场景的 si 仍是 DOM 序号，文字/时序记录不受影响） ---------- */
-const OKEY = 'defense_order_v4';
-const DEFAULT_ORDER = [0,1,2,3,4,5,6,7,8,9,10,11,12,13];   /* 新版：按讲稿顺序逐页推进 */
+const OKEY = 'defense_order_v5';
+const DEFAULT_ORDER = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14];   /* 新版：按讲稿顺序逐页推进 */
 function validOrder(a){
   if (!Array.isArray(a) || a.length !== N) return false;
   const seen = new Set(a);
@@ -1482,7 +1529,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
    编辑模式：可编辑 · 自动保存 · 撤销 / 重做 · 导出 HTML
    ============================================================ */
 (function(){
-  const KEY = 'defense_edits_v4';
+  const KEY = 'defense_edits_v5';
   /* 改版前的旧指纹：页面某些页改版后（如重做「找一句名言」页），旧批次里没动过的文字块位置没变，继续认这些修改；
      认过之后会用新指纹重存一次，之后就不再走这个兼容 */
   const LEGACY_FPS = [];
@@ -1886,7 +1933,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
    出场时序编辑器：设置每个元素什么时候出现、用什么动效
    ============================================================ */
 (function(){
-  const TKEY = 'defense_timing_v4';
+  const TKEY = 'defense_timing_v5';
   const ANIMS = [['up','上浮'],['pop','弹出'],['drop','落下'],['slam','盖章'],['zoom','放大'],['fade','淡入'],['left','左入'],['right','右入']];
   const ANAMES = ANIMS.map(a => a[0]);
   const E = window.__defenseEdit;
