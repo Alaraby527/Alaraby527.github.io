@@ -723,6 +723,24 @@ body.timing .scene .a.tb-sel2{outline:2px dashed #FF6B4A;outline-offset:4px;bord
 .op-grp::before{content:"";display:none}
 .op-chip.grp{border-width:1.5px}
 .op-chip.grp b{background:#FF6B4A}
+/* 页面顺序面板 */
+#orderbar{position:fixed;left:50%;bottom:56px;transform:translateX(-50%) translateY(14px);z-index:74;width:min(760px,calc(100vw - 32px));background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:10px 14px 12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+body.ordering #orderbar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+body.ordering #editbar,body.ordering #timebar{display:none}
+body.ordering #rail,body.ordering .side-arrow{display:none!important}
+body.ordering #btnOrder{background:var(--yellow)}
+.ob-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ob-hint{font-size:12px;font-weight:700;color:#6d6359}
+.ob-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:9px;max-height:min(46vh,420px);overflow-y:auto;padding-right:2px}
+.ord-item{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:12px;padding:4px 6px 4px 8px;background:#fff;cursor:pointer;transition:background .12s}
+.ord-item:hover{background:#FFF3C4}
+.ord-item.on{background:var(--yellow)}
+.ord-item b{font-family:var(--mono);font-size:11px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border-radius:99px;padding:0 5px;flex:none}
+.ord-item span{flex:1;min-width:0;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ord-item button{border:2px solid var(--ink);background:#fff;border-radius:8px;width:26px;height:26px;font-weight:900;font-size:13px;line-height:1;cursor:pointer;padding:0;flex:none}
+.ord-item button:hover{background:#FFF3C4}
+.ord-item button:disabled{opacity:.25;pointer-events:none}
+@media (max-width:640px){.ob-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-scene="0">
@@ -1232,6 +1250,7 @@ body.timing .scene .a.tb-sel2{outline:2px dashed #FF6B4A;outline-offset:4px;bord
     <button class="hud-btn" id="btnTimer" title="点击开始 / 暂停计时"><span id="timerTxt">00:00</span><small>/ 05:00</small></button>
     <button class="hud-btn" id="btnEdit" title="编辑页面文字（E 切换，支持撤销 / 自动保存）">编辑 <kbd>E</kbd></button>
     <button class="hud-btn" id="btnTiming" title="设置每个元素的出场时间与动效（T）">时序 <kbd>T</kbd></button>
+    <button class="hud-btn" id="btnOrder" title="调整各页的先后顺序（O）">页序 <kbd>O</kbd></button>
     <button class="hud-btn" id="btnNotes" title="显示 / 隐藏逐字稿（对自己可见）">讲稿 <kbd>N</kbd></button>
     <button class="hud-btn" id="btnReplay" title="重播本页动画">重播 <kbd>R</kbd></button>
     <button class="hud-btn" id="btnAuto" title="自动放映">自动</button>
@@ -1313,6 +1332,17 @@ body.timing .scene .a.tb-sel2{outline:2px dashed #FF6B4A;outline-offset:4px;bord
   </div>
 </div>
 
+<div id="orderbar" aria-label="页面顺序">
+  <div class="ob-head">
+    <span class="eb-tag" style="background:var(--ink)">页面顺序</span>
+    <span class="ob-hint">按这个顺序讲：点 ↑ ↓ 调先后，自动保存；点页面名可直接跳过去</span>
+    <span class="eb-sep"></span>
+    <button class="eb-btn" id="obReset" type="button" title="恢复默认顺序">恢复默认</button>
+    <button class="eb-btn eb-done" id="obDone" type="button">完成 <kbd>Esc</kbd></button>
+  </div>
+  <div class="ob-list" id="obList"></div>
+</div>
+
 <aside id="notes">
   <div class="notes-head">
     <div>
@@ -1331,6 +1361,7 @@ body.timing .scene .a.tb-sel2{outline:2px dashed #FF6B4A;outline-offset:4px;bord
   </div>
 </aside>
 
+<script id="orderBaked">window.__DEFENSE_ORDER_BAKED = null;</script>
 <script>
 /* ============================================================
    数据：逐页讲稿（与稿子逐段对应）
@@ -1364,6 +1395,9 @@ function fit(){
   } else if (body.classList.contains('editing')){
     const eb = document.getElementById('editbar');
     if (eb) barH = eb.offsetHeight;
+  } else if (body.classList.contains('ordering')){
+    const ob = document.getElementById('orderbar');
+    if (ob) barH = ob.offsetHeight;
   }
   if (barH > 0){
     /* 底部工具栏展开时：把舞台等比缩放到工具栏上方的剩余空间里，避免被工具栏挡住（比如窄面板里的证件照） */
@@ -1383,11 +1417,38 @@ if (window.ResizeObserver){
   const ro = new ResizeObserver(() => fit());
   const tbEl = document.getElementById('timebar'); if (tbEl) ro.observe(tbEl);
   const ebEl = document.getElementById('editbar'); if (ebEl) ro.observe(ebEl);
+  const obEl = document.getElementById('orderbar'); if (obEl) ro.observe(obEl);
 }
 
 const scenes = Array.from(document.querySelectorAll('.scene'));
 const N = scenes.length;
 let idx = 0;
+
+/* ---------- 页面顺序（只改显示先后；每个场景的 si 仍是 DOM 序号，文字/时序记录不受影响） ---------- */
+const OKEY = 'defense_order_v1';
+const DEFAULT_ORDER = [0,1,2,3,5,4,6,7,8,9,10,11,12];   /* 默认：「一周七天」在「三个为什么」前面 */
+function validOrder(a){
+  if (!Array.isArray(a) || a.length !== N) return false;
+  const seen = new Set(a);
+  return seen.size === N && a.every(x => Number.isInteger(x) && x >= 0 && x < N);
+}
+let order = (function(){
+  try {
+    const raw = localStorage.getItem(OKEY);
+    if (raw){ const a = JSON.parse(raw); if (validOrder(a)) return a; }
+  } catch (err) {}
+  if (validOrder(window.__DEFENSE_ORDER_BAKED)) return window.__DEFENSE_ORDER_BAKED.slice();
+  if (validOrder(DEFAULT_ORDER)) return DEFAULT_ORDER.slice();
+  return scenes.map((_, i) => i);
+})();
+function posOf(si){ return order.indexOf(si); }
+function orderChanged(){ return order.some((v, i) => v !== DEFAULT_ORDER[i]); }
+function saveOrder(){
+  try {
+    if (orderChanged()) localStorage.setItem(OKEY, JSON.stringify(order));
+    else localStorage.removeItem(OKEY);
+  } catch (err) {}
+}
 
 const railTicks = document.getElementById('railTicks');
 const railFill = document.getElementById('railFill');
@@ -1399,12 +1460,21 @@ const btnNext = document.getElementById('nextBtn');
 scenes.forEach((s, i) => {
   const t = document.createElement('button');
   t.className = 'rail-tick';
-  t.title = s.dataset.label;
   t.style.left = (i / (N - 1) * 100) + '%';
-  t.addEventListener('click', (e) => { e.currentTarget.blur(); go(i); });
+  t.addEventListener('click', (e) => { e.currentTarget.blur(); const si = +t.dataset.si; if (!isNaN(si)) go(si); });
   railTicks.appendChild(t);
 });
 const ticks = Array.from(document.querySelectorAll('.rail-tick'));
+function refreshTicks(){
+  const curPos = Math.max(0, posOf(idx));
+  ticks.forEach((t, p) => {
+    const si = order[p];
+    t.dataset.si = si;
+    t.title = (scenes[si].dataset.label || '') + ' · 第 ' + (p + 1) + ' 页';
+    t.classList.toggle('on', p <= curPos);
+  });
+}
+refreshTicks();
 
 function clearTimers(scene){
   if (scene._timers){ scene._timers.forEach(clearTimeout); scene._timers = []; }
@@ -1468,11 +1538,13 @@ worldBtn.addEventListener('click', (e) => e.currentTarget.blur());
 
 function activate(i, dir){
   idx = i;
+  const curPos = Math.max(0, posOf(i));
   scenes.forEach((s, j) => {
     clearTimers(s);
     s.classList.remove('active', 'from-left', 'from-right');
-    if (j < i) s.classList.add('from-left');
-    if (j > i) s.classList.add('from-right');
+    const pj = posOf(j);
+    if (pj < curPos) s.classList.add('from-left');
+    if (pj > curPos) s.classList.add('from-right');
   });
   const s = scenes[i];
   void s.offsetWidth;               /* 强制回流，让本页入场动画从头播放 */
@@ -1482,12 +1554,12 @@ function activate(i, dir){
 
   document.body.style.backgroundColor = s.dataset.theme || '#FAF5F0';
   sceneNameEl.textContent = s.dataset.label || '';
-  const pct = (i / (N - 1)) * 100;
+  const pct = (curPos / (N - 1)) * 100;
   railFill.style.width = pct + '%';
   railHead.style.left = pct + '%';
-  ticks.forEach((t, j) => t.classList.toggle('on', j <= i));
-  btnPrev.classList.toggle('disabled', i === 0);
-  btnNext.classList.toggle('disabled', i === N - 1);
+  refreshTicks();
+  btnPrev.classList.toggle('disabled', curPos === 0);
+  btnNext.classList.toggle('disabled', curPos === N - 1);
 
   runCounters(s);
   if (i === 8) burstConfetti(s);
@@ -1509,17 +1581,21 @@ function activate(i, dir){
 function go(n, dir){
   n = Math.max(0, Math.min(N - 1, n));
   if (n === idx) return;
-  const forward = n > idx;
-  if (idx === 0 && !timerStarted) startTimer();
+  if (posOf(idx) === 0 && !timerStarted) startTimer();
   document.body.classList.add('moved');
-  activate(n, forward ? 1 : -1);
+  activate(n, posOf(n) >= posOf(idx) ? 1 : -1);
+}
+function stepScene(d){
+  const p = Math.max(0, posOf(idx)) + d;
+  if (p < 0 || p >= N) return;
+  go(order[p]);
 }
 function next(){
   const T = window.__defenseTiming;
   if (T && T.nextStep && T.nextStep()) return;   /* 本页还有「点一下」没出完的元素 → 先出一个 */
-  go(idx + 1);
+  stepScene(1);
 }
-function prev(){ go(idx - 1); }
+function prev(){ stepScene(-1); }
 function replay(){ activate(idx); }
 
 btnPrev.addEventListener('click', (e) => { e.currentTarget.blur(); prev(); });
@@ -1527,12 +1603,12 @@ btnNext.addEventListener('click', (e) => { e.currentTarget.blur(); next(); });
 document.getElementById('startBtn').addEventListener('click', (e) => {
   e.currentTarget.blur();
   startTimer();
-  go(1);
+  if (N > 1) go(order[1]);
 });
 
 /* 点击画面推进：本页设置了「点击出场」时，点一下出现下一个元素（出完后点一下翻下一页）；其他页面保持原样 */
 document.getElementById('viewport').addEventListener('click', (e) => {
-  if (document.body.classList.contains('editing') || document.body.classList.contains('timing')) return;
+  if (document.body.classList.contains('editing') || document.body.classList.contains('timing') || document.body.classList.contains('ordering')) return;
   if (document.body.classList.contains('notes-open')) return;
   const t = e.target;
   if (!t || !t.closest) return;
@@ -1546,14 +1622,14 @@ document.getElementById('viewport').addEventListener('click', (e) => {
    键盘 / 滚轮 / 触摸
    ============================================================ */
 window.addEventListener('keydown', (e) => {
-  if (document.body.classList.contains('editing')) return;
+  if (document.body.classList.contains('editing') || document.body.classList.contains('ordering')) return;
   const k = e.key;
   if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)){
     e.preventDefault(); next();
   } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){
     e.preventDefault(); prev();
-  } else if (k === 'Home'){ e.preventDefault(); go(0); }
-  else if (k === 'End'){ e.preventDefault(); go(N - 1); }
+  } else if (k === 'Home'){ e.preventDefault(); go(order[0]); }
+  else if (k === 'End'){ e.preventDefault(); go(order[N - 1]); }
   else if (k === 'r' || k === 'R'){ replay(); }
   else if (k === 'n' || k === 'N'){ toggleNotes(); }
   else if (k === 'f' || k === 'F'){ toggleFull(); }
@@ -1563,7 +1639,7 @@ window.addEventListener('keydown', (e) => {
 
 let wheelLock = 0;
 window.addEventListener('wheel', (e) => {
-  if (document.body.classList.contains('editing')) return;
+  if (document.body.classList.contains('editing') || document.body.classList.contains('ordering')) return;
   if (document.body.classList.contains('notes-open')) return;
   const now = Date.now();
   if (now - wheelLock < 950) return;
@@ -1630,7 +1706,7 @@ document.getElementById('btnTimerReset').addEventListener('click', (e) => { e.cu
    ============================================================ */
 function updateNotes(){
   const n = NOTES[idx] || { cue: '', text: '' };
-  document.getElementById('notesTitle').textContent = (idx + 1) + ' / ' + N + ' · ' + scenes[idx].dataset.label;
+  document.getElementById('notesTitle').textContent = (Math.max(0, posOf(idx)) + 1) + ' / ' + N + ' · ' + scenes[idx].dataset.label;
   document.getElementById('notesCue').textContent = '🎬 ' + n.cue;
   document.getElementById('notesText').textContent = n.text;
   let total = 0;
@@ -1656,14 +1732,14 @@ function scheduleAuto(){
   const hold = parseFloat(scenes[idx].dataset.hold || '20') * 1000;
   autoT = setTimeout(() => {
     if (!auto) return;
-    if (idx < N - 1){ go(idx + 1); scheduleAuto(); }
+    if (posOf(idx) < N - 1){ go(order[posOf(idx) + 1]); scheduleAuto(); }
     else { auto = false; document.getElementById('btnAuto').classList.remove('on'); }
   }, hold);
 }
 function toggleAuto(){
   auto = !auto;
   document.getElementById('btnAuto').classList.toggle('on', auto);
-  if (auto){ if (idx === 0 && !timerStarted) startTimer(); scheduleAuto(); }
+  if (auto){ if (posOf(idx) === 0 && !timerStarted) startTimer(); scheduleAuto(); }
   else clearTimeout(autoT);
 }
 document.getElementById('btnAuto').addEventListener('click', (e) => { e.currentTarget.blur(); toggleAuto(); });
@@ -1703,8 +1779,8 @@ window.addEventListener('mousemove', wake);
 window.addEventListener('keydown', wake);
 window.addEventListener('touchstart', wake);
 
-/* 启动：进入第 0 页 */
-activate(0);
+/* 启动：进入第一页（按当前页面顺序） */
+activate(order[0]);
 wake();
 
 /* 防止点击按钮后空格再次触发按钮点击 */
@@ -1984,6 +2060,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     const wp = clone.querySelector('#worldPct'); if (wp) wp.textContent = '0.1%';
     const wb = clone.querySelector('#worldBtn'); if (wb) wb.textContent = '推一下 →';
     const stg = clone.querySelector('#stage'); if (stg) stg.removeAttribute('style');
+    const obk = clone.querySelector('#orderBaked'); if (obk) obk.textContent = 'window.__DEFENSE_ORDER_BAKED = ' + JSON.stringify(order) + ';';
+    const obl = clone.querySelector('#obList'); if (obl) obl.replaceChildren();
     clone.querySelectorAll('.num').forEach(el => { el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix || ''); });
 
     const timerTxt = clone.querySelector('#timerTxt'); if (timerTxt) timerTxt.textContent = '00:00';
@@ -2271,7 +2349,7 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     if (!isNaN(si) && si !== idx) go(si);
     tbName.textContent = (selSet.size > 1 ? '已选 ' + selSet.size + ' 个 · ' : '') + labelOf(sel);
     const meta = document.createElement('em');
-    meta.textContent = '第 ' + (si + 1) + ' 页';
+    meta.textContent = '第 ' + (Math.max(0, (typeof posOf === 'function' ? posOf(si) : si)) + 1) + ' 页';
     tbName.appendChild(meta);
     paintSel();
     syncUI();
@@ -2885,8 +2963,8 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     if (mod && (k === 'z' || k === 'Z')){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
     if (mod && (k === 'y' || k === 'Y')){ e.preventDefault(); redo(); return; }
     if (k === 'Escape'){ e.preventDefault(); exitTiming(resumeEditing); return; }
-    if (k === 'ArrowRight' || k === 'PageDown'){ e.preventDefault(); go(idx + 1); return; }
-    if (k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); go(idx - 1); return; }
+    if (k === 'ArrowRight' || k === 'PageDown'){ e.preventDefault(); stepScene(1); return; }
+    if (k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); stepScene(-1); return; }
     if (k === 'r' || k === 'R'){ e.preventDefault(); replay(); return; }
     if (k === 'Enter'){ e.preventDefault(); replay(); return; }
   });
@@ -2907,6 +2985,119 @@ document.querySelectorAll('button').forEach(b => b.addEventListener('click', () 
     syncSteps, nextStep, sceneIsClick, refreshSteps, pageClickList, clickRank, updateStepHint,
     pageOrder, rankOf, moveItem, renderStrip, pageSteps, pageClickSteps, groupMembers, joinSelected, splitSelected,
     selSet, join: joinSelected, split: splitSelected
+  };
+})();
+</script>
+
+<script>
+/* ============================================================
+   页面顺序：调整各页的先后（保存在本机；导出 HTML 时写进文件）
+   ============================================================ */
+(function(){
+  const list = document.getElementById('obList');
+  const btn = document.getElementById('btnOrder');
+  let orderingOn = false, sayT = null;
+  function say(msg, ms){
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(sayT);
+    sayT = setTimeout(() => t.classList.remove('show'), ms || 2200);
+  }
+
+  function render(){
+    list.replaceChildren();
+    order.forEach((si, p) => {
+      const it = document.createElement('div');
+      it.className = 'ord-item' + (si === idx ? ' on' : '');
+      it.dataset.si = si;
+      const num = document.createElement('b'); num.textContent = p + 1;
+      const nm = document.createElement('span'); nm.textContent = scenes[si].dataset.label || ('第 ' + (si + 1) + ' 页');
+      const up = document.createElement('button'); up.type = 'button'; up.textContent = '↑'; up.title = '往前挪一位'; up.disabled = p === 0;
+      const dn = document.createElement('button'); dn.type = 'button'; dn.textContent = '↓'; dn.title = '往后挪一位'; dn.disabled = p === N - 1;
+      up.addEventListener('click', (e) => { e.stopPropagation(); move(si, -1); });
+      dn.addEventListener('click', (e) => { e.stopPropagation(); move(si, +1); });
+      it.addEventListener('click', () => { if (si !== idx) go(si); render(); });
+      it.append(num, nm, up, dn);
+      list.appendChild(it);
+    });
+  }
+  function refreshRailState(){
+    const curPos = Math.max(0, posOf(idx));
+    const pct = (curPos / (N - 1)) * 100;
+    railFill.style.width = pct + '%';
+    railHead.style.left = pct + '%';
+    refreshTicks();
+    btnPrev.classList.toggle('disabled', curPos === 0);
+    btnNext.classList.toggle('disabled', curPos === N - 1);
+  }
+  function afterOrderChange(){
+    saveOrder();
+    refreshRailState();
+    render();
+  }
+  function move(si, d){
+    const p = posOf(si), q = p + d;
+    if (p < 0 || q < 0 || q >= N) return;
+    const a = order.slice();
+    [a[p], a[q]] = [a[q], a[p]];
+    order = a;
+    afterOrderChange();
+    say('「' + (scenes[si].dataset.label || '页面') + '」挪到第 ' + (q + 1) + ' 页');
+  }
+  function reset(){
+    order = DEFAULT_ORDER.slice();
+    afterOrderChange();
+    say('已恢复默认顺序');
+  }
+  function enterOrder(){
+    if (orderingOn) return;
+    if (document.body.classList.contains('timing') && window.__defenseTiming) window.__defenseTiming.exitTiming(false);
+    else if (document.body.classList.contains('editing') && window.__defenseEdit) window.__defenseEdit.setEditing(false);
+    document.body.classList.remove('notes-open');
+    document.getElementById('btnNotes').classList.remove('on');
+    document.body.classList.add('ordering');
+    btn.classList.add('on');
+    orderingOn = true;
+    render();
+    if (window.fit) requestAnimationFrame(() => fit());
+    wake();
+    say('页面顺序：点 ↑ ↓ 调先后，改完自动保存；点页面名可直接跳过去', 3600);
+  }
+  function exitOrder(){
+    if (!orderingOn) return;
+    orderingOn = false;
+    document.body.classList.remove('ordering');
+    btn.classList.remove('on');
+    render();
+    if (window.fit) requestAnimationFrame(() => fit());
+    say('页面顺序已保存到本机浏览器');
+  }
+
+  btn.addEventListener('click', (e) => { e.currentTarget.blur(); orderingOn ? exitOrder() : enterOrder(); });
+  document.getElementById('obDone').addEventListener('click', (e) => { e.currentTarget.blur(); exitOrder(); });
+  document.getElementById('obReset').addEventListener('click', (e) => { e.currentTarget.blur(); reset(); });
+
+  window.addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (orderingOn){
+      if (k === 'Escape' || ((k === 'o' || k === 'O') && !e.metaKey && !e.ctrlKey && !e.altKey)){ e.preventDefault(); exitOrder(); }
+      return;
+    }
+    if ((k === 'o' || k === 'O') && !e.metaKey && !e.ctrlKey && !e.altKey){
+      if (document.body.classList.contains('editing') || document.body.classList.contains('timing')) return;
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      e.preventDefault();
+      enterOrder();
+    }
+  });
+
+  render();
+  window.__defenseOrder = {
+    enter: enterOrder, exit: exitOrder, move, reset,
+    get order(){ return order.slice(); }
   };
 })();
 </script>
