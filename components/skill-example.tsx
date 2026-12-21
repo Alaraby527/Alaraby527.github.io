@@ -59,10 +59,10 @@ export const skillArtifacts: Record<string, SkillArtifact> = {
     ],
   },
   "competitive-research": {
-    doc: "《某 AI 创作者社区 竞品分析报告》",
-    scene: "输入“为某 AI 创作者社区做运营平台，三层竞品选谁、差异化往哪切”",
+    doc: "《火花工坊 HuohuaHub 竞品分析报告》",
+    scene: "输入“为火花工坊做运营平台，三层竞品选谁、差异化往哪切”",
     tag: "真实项目产出",
-    fullUrl: "/reports/community-competitive-analysis.html",
+    fullUrl: "/reports/huohua-competitive-analysis.html",
     fullLabel: "查看完整报告",
     sections: [
       {
@@ -502,7 +502,7 @@ export const skillArtifacts: Record<string, SkillArtifact> = {
     ],
   },
   "weekly-report": {
-    doc: "《工作周报（以某 AI 创作者社区实习为例）》",
+    doc: "《工作周报（以火花工坊实习为例）》",
     scene: "把一周零散的工作记录，整理成以数据指标为主线的周报",
     tag: "产出样例",
     sections: [

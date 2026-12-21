@@ -23,10 +23,10 @@ export function ExperienceSection() {
 
   const experiences: Experience[] = [
     {
-      title: "某潮流电商 · 推荐策略产品实习生",
+      title: "得物 · 推荐策略产品实习生",
       summary:
         "针对新品「好品被埋、扶持不准、停扶即掉量」的问题，参与冷启与扶持机制重构：联动算法与产运重写粗排扶持分，按类目曝光分位设阶段阈值与退出条件，重定义好新品双门槛口径，并搭三性指标与扶持日报做归因闭环。",
-      icon: "/images/company.png",
+      icon: "/images/dewu.png",
       metrics: [
         { value: "接近翻倍", label: "好新品规模" },
         { value: "三成以上", label: "新品订单增长" },
@@ -37,10 +37,10 @@ export function ExperienceSection() {
         "第一次做搜推策略，最大的收获是「口径先行」：好新品双门槛按垂类重算，扶持渗透率在低基数下提升约六成，好配色占比与历史扶持款贡献率也有改善。标准、策略和数据说同一种话，迭代才有的放矢。",
     },
     {
-      title: "某企服厂商 · AI 产品实习生",
+      title: "拓维信息 · AI 产品实习生",
       summary:
         "面向特殊作业「纸质票签完即失管、过程无证据」的痛点，参与安全作业云平台 Agent 迭代：设计 15 类特殊作业票的字段预填与自动带出，搭危险源 / 方案 / SOP 知识库并定义检索拒答规则，做开票前置合规校验与审批预审。",
-      icon: "/images/company.png",
+      icon: "/images/tuowei.png",
       metrics: [
         { value: "六成→八成+", label: "字段预填准确率" },
         { value: "七成→九成", label: "知识检索准确率" },
@@ -51,7 +51,7 @@ export function ExperienceSection() {
         "在安全合规场景做 Agent，边界比能力更重要：知识检索要明确拒答规则，开票前要前置合规校验，填不准的字段宁可让人确认也不硬填。票面返工率下降约四成，一次提交合格率提升至八成以上。",
     },
     {
-      title: "某综合电商 · AI 产品实习生",
+      title: "京东零售 · AI 产品实习生",
       summary: "负责 AI 导购 Agent 的迭代优化，对匹配准确率与咨询转化结果负责。",
       icon: "/images/agency.png",
       metrics: [
@@ -62,7 +62,7 @@ export function ExperienceSection() {
       ],
     },
     {
-      title: "某智能对话服务商 · AI 产品实习生",
+      title: "百应科技 · AI 产品实习生",
       summary: "负责外呼对话 Agent 的多语种测试、提示词迭代与评测集设计，给概率性的输出建立一套可判定、可回归的验收标准，并沉淀成 SOP 和 Skill。",
       icon: "/images/company.png",
       metrics: [
@@ -75,7 +75,7 @@ export function ExperienceSection() {
         "最大的收获是学会给概率性输出建“确定性的验收”：用例要写成评测者能直接判对错的具体行为、尽量二元判定，回归才稳定；出问题先分清是提示词还是平台配置，才不会一直在错的地方使劲。",
     },
     {
-      title: "某 AI 创作者社区 · AI 产品实习生",
+      title: "火花工坊 · AI 产品实习生",
       summary: "在 AI 创作者社区冷启动中做用户调研、平台重设计，并把重复运营动作做成 4 个可运行的 AI 子项目。",
       icon: "/images/company.png",
       metrics: [
@@ -93,7 +93,7 @@ export function ExperienceSection() {
       ],
     },
     {
-      title: "某职业健康科技公司 · AI 工作流实习生",
+      title: "唯享科技 · AI 工作流实习生",
       summary: "围绕 MSDS 职业危害识别独立搭智能工作流，设计识别—校验—人工兜底逻辑；离职后用代码重做一版。",
       icon: "/images/busines.png",
       metrics: [
