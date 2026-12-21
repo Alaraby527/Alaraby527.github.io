@@ -16,12 +16,12 @@ const tags = [
   { text: "蓝发限定皮肤", color: "bg-[#FCBAD3]" },
 ]
 
-// 首屏核心数据：个人项目为公开仓库真实结果；实习 GMV 已脱敏为量级描述
+// 首屏核心数据：实习结果采用定性表述，避免展示敏感经营数据
 const heroMetrics = [
-  { icon: Gauge, value: "1207→2146", label: "好新品规模 · 达成 148.2%", hover: "hover:-translate-y-1.5", accent: "#6366F1" },
-  { icon: TrendingUp, value: "+33.5%", label: "新品订单增长", hover: "hover:rotate-[-1.5deg]", accent: "#2F81F7" },
-  { icon: Target, value: "62%→85%", label: "字段预填准确率", hover: "hover:scale-[1.05]", accent: "#10B981" },
-  { icon: Coins, value: "千万级", label: "实习期间累计增量 GMV", hover: "hover:translate-x-1", accent: "#FF6B7A" },
+  { icon: Gauge, value: "显著增长", label: "好新品规模", hover: "hover:-translate-y-1.5", accent: "#6366F1" },
+  { icon: TrendingUp, value: "明显提升", label: "新品订单增长", hover: "hover:rotate-[-1.5deg]", accent: "#2F81F7" },
+  { icon: Target, value: "稳步提升", label: "字段预填准确率", hover: "hover:scale-[1.05]", accent: "#10B981" },
+  { icon: Coins, value: "显著", label: "实习期间业务增量", hover: "hover:translate-x-1", accent: "#FF6B7A" },
 ]
 
 export function HeroSection() {

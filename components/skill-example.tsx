@@ -59,10 +59,10 @@ export const skillArtifacts: Record<string, SkillArtifact> = {
     ],
   },
   "competitive-research": {
-    doc: "《火花工坊 HuohuaHub 竞品分析报告》",
-    scene: "输入“火花工坊做创作者社区运营平台，三层竞品选谁、差异化往哪切”",
+    doc: "《某 AI 创作者社区 竞品分析报告》",
+    scene: "输入“为某 AI 创作者社区做运营平台，三层竞品选谁、差异化往哪切”",
     tag: "真实项目产出",
-    fullUrl: "/reports/huohua-competitive-analysis.html",
+    fullUrl: "/reports/community-competitive-analysis.html",
     fullLabel: "查看完整报告",
     sections: [
       {
@@ -92,7 +92,7 @@ export const skillArtifacts: Record<string, SkillArtifact> = {
         h: "三、关键洞察与破局（带优先级）",
         bullets: [
           "核心判断：直接竞品与己方用户重叠很低，它们服务“造工具的人”；真正对手是私域社群——Coze/Dify 当技术底座，不当对手",
-          "差异化空位：带出处 RAG 三家都没做深（528 张课件 OCR、15/15 通过）；运营自动化是唯一 S 级优势（周复盘 2h→3min、工作台 30min→5min）",
+          "差异化空位：带出处 RAG 三家都没做深（大量课件 OCR、小样本评测通过）；运营自动化是明显优势（周复盘与工作台效率提升）",
           "战略象限：当前在“高自动化×低生态”，目标是向右上无人占据的“高自动化×高生态”移动",
           "P0：3 个工作流做成可 Fork 模板、RAG 扩到全平台、成长体系显性化、核心能力 Bot 化",
         ],
@@ -502,7 +502,7 @@ export const skillArtifacts: Record<string, SkillArtifact> = {
     ],
   },
   "weekly-report": {
-    doc: "《工作周报（以火花工坊实习为例）》",
+    doc: "《工作周报（以某 AI 创作者社区实习为例）》",
     scene: "把一周零散的工作记录，整理成以数据指标为主线的周报",
     tag: "产出样例",
     sections: [

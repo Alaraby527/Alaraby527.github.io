@@ -106,7 +106,7 @@ export const methodologies: Methodology[] = [
       "2C 产品是否做了实测，2B 产品是否做了深研？",
       "是否分析了技术壁垒和破局机会？"
     ],
-    "example": "在火花工坊立项中完成三层竞品调研：直接竞品选 Coze、Dify、LiblibAI 做五层深研，间接竞品选知识星球、小报童、生财有术看商业模式，Notion AI、Discord、得到作为潜在标杆；用六维 UX 评分和功能矩阵对比后判断“直接竞品用户重叠低、应当技术底座，真正对手是私域社群”，输出 SWOT、战略象限和 P0/P1/P2 差异化清单",
+    "example": "在某 AI 创作者社区立项中完成三层竞品调研：直接竞品选 Coze、Dify、LiblibAI 做五层深研，间接竞品选知识星球、小报童、生财有术看商业模式，Notion AI、Discord、得到作为潜在标杆；用六维 UX 评分和功能矩阵对比后判断“直接竞品用户重叠低、应当技术底座，真正对手是私域社群”，输出 SWOT、战略象限和 P0/P1/P2 差异化清单",
     "hasSkill": true,
     "skillUrl": "https://github.com/Alaraby527/ai-pm-skills/tree/main/skills/competitive-research",
     "skillEffect": "输入竞品名单，产出五层对比矩阵、SWOT、战略象限和破局优先级",
@@ -317,7 +317,7 @@ export const methodologies: Methodology[] = [
     "title": "调研问卷设计",
     "englishTitle": "Question Design + Sampling",
     "tagline": "问对问题，才能得到真答案",
-    "summary": "问卷不是“想到什么问什么”，而是用问题验证假设。从火花工坊 24 份问卷的实战中沉淀：先定义要验证什么，再设计题目，最后才是发放。",
+    "summary": "问卷不是“想到什么问什么”，而是用问题验证假设。从某 AI 创作者社区的小样本问卷实战中沉淀：先定义要验证什么，再设计题目，最后才是发放。",
     "suitableFor": "需要定量验证用户痛点/需求优先级/满意度，但不知道问卷怎么设计才科学",
     "steps": [
       {
@@ -353,7 +353,7 @@ export const methodologies: Methodology[] = [
       "试填过至少 3 人",
       "开放题不超过 3 个"
     ],
-    "example": "火花工坊项目用问卷验证“用户需要系统课程”这个假设，结果 67% 用户反馈课程“不落地”，直接推翻了团队的运营方向。",
+    "example": "某 AI 创作者社区项目用问卷验证“用户需要系统课程”这个假设，结果多数用户反馈课程“不落地”，直接推翻了团队的运营方向。",
     "hasSkill": true,
     "skillUrl": "https://github.com/Alaraby527/ai-pm-skills/tree/main/skills/survey-questionnaire",
     "skillEffect": "给要验证的假设，产出完整问卷、交叉分析方案和分层结论"
@@ -400,7 +400,7 @@ export const methodologies: Methodology[] = [
       "边界问题会拒答",
       "无安全合规风险"
     ],
-    "example": "在火花工坊 Skill 商店审核中，用 8 维度走查发现 30% 的 Skill 存在“触发但不回答”的致命问题，阻止了低质量 Skill 上线。",
+    "example": "在某 AI 创作者社区 Skill 商店审核中，用多维度走查发现部分 Skill 存在“触发但不回答”的致命问题，阻止了低质量 Skill 上线。",
     "hasSkill": true,
     "skillEffect": "丢一个 SKILL.md，产出 8 维评分、分级问题清单和可执行改进项",
     "skillUrl": "https://github.com/Alaraby527/ai-pm-skills/tree/main/skills/skill-quality-checker"
@@ -492,7 +492,7 @@ export const methodologies: Methodology[] = [
       "回答强制带来源",
       "有更新 SOP 和评测回归"
     ],
-    "example": "课件 RAG 项目通过修复切片策略与同义词映射把检索匹配率从 5/15 提到 15/15；电视选购 Copilot 用 token-overlap 检索+约束复核，库外型号一律拒答，编造型号从 4 次降到 0。",
+    "example": "课件 RAG 项目通过修复切片策略与同义词映射显著提升检索匹配率；电视选购 Copilot 用 token-overlap 检索+约束复核，库外型号一律拒答，编造型号从 4 次降到 0。",
     "hasSkill": false
   },
   {
@@ -582,7 +582,7 @@ export const methodologies: Methodology[] = [
       "Bad Case 定期回流",
       "线上线下口径对齐"
     ],
-    "example": "电视选购 Copilot 用 25 条评测用例驱动迭代，通过率 72%→92%；课件 RAG 15 题评测集三类各 5 题，通过率 15/15。",
+    "example": "电视选购 Copilot 用 25 条评测用例驱动迭代，通过率 72%→92%；课件 RAG 小样本评测集全部通过。",
     "hasSkill": false
   },
   {
