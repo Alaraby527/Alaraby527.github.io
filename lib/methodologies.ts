@@ -317,7 +317,7 @@ export const methodologies: Methodology[] = [
     "title": "调研问卷设计",
     "englishTitle": "Question Design + Sampling",
     "tagline": "问对问题，才能得到真答案",
-    "summary": "问卷不是“想到什么问什么”，而是用问题验证假设。从某 AI 创作者社区的小样本问卷实战中沉淀：先定义要验证什么，再设计题目，最后才是发放。",
+    "summary": "问卷不是“想到什么问什么”，而是用问题验证假设。从某 AI 创作者社区 20+ 份问卷实战中沉淀：先定义要验证什么，再设计题目，最后才是发放。",
     "suitableFor": "需要定量验证用户痛点/需求优先级/满意度，但不知道问卷怎么设计才科学",
     "steps": [
       {
@@ -492,7 +492,7 @@ export const methodologies: Methodology[] = [
       "回答强制带来源",
       "有更新 SOP 和评测回归"
     ],
-    "example": "课件 RAG 项目通过修复切片策略与同义词映射显著提升检索匹配率；电视选购 Copilot 用 token-overlap 检索+约束复核，库外型号一律拒答，编造型号从 4 次降到 0。",
+    "example": "课件 RAG 项目通过修复切片策略与同义词映射让小样本检索从部分命中提升到全部命中；电视选购 Copilot 用 token-overlap 检索+约束复核，库外型号一律拒答，编造型号从 4 次降到 0。",
     "hasSkill": false
   },
   {
@@ -672,7 +672,7 @@ export const methodologies: Methodology[] = [
       "口语化表达有覆盖",
       "误判有归因闭环"
     ],
-    "example": "电视选购 Copilot 中“不玩游戏只追剧”这类否定式表达容易被误解析成正向需求，通过否定句解析规则与场景映射把相关误判显著降低。",
+    "example": "电视选购 Copilot 中“不玩游戏只追剧”这类否定式表达容易被误解析成正向需求，通过否定句解析规则与场景映射减少相关误判。",
     "hasSkill": false
   }
 ]

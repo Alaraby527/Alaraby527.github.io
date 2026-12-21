@@ -18,10 +18,10 @@ const tags = [
 
 // 首屏核心数据：实习结果采用定性表述，避免展示敏感经营数据
 const heroMetrics = [
-  { icon: Gauge, value: "显著增长", label: "好新品规模", hover: "hover:-translate-y-1.5", accent: "#6366F1" },
-  { icon: TrendingUp, value: "明显提升", label: "新品订单增长", hover: "hover:rotate-[-1.5deg]", accent: "#2F81F7" },
-  { icon: Target, value: "稳步提升", label: "字段预填准确率", hover: "hover:scale-[1.05]", accent: "#10B981" },
-  { icon: Coins, value: "显著", label: "实习期间业务增量", hover: "hover:translate-x-1", accent: "#FF6B7A" },
+  { icon: Gauge, value: "接近翻倍", label: "好新品规模", hover: "hover:-translate-y-1.5", accent: "#6366F1" },
+  { icon: TrendingUp, value: "三成+", label: "新品订单增长", hover: "hover:rotate-[-1.5deg]", accent: "#2F81F7" },
+  { icon: Target, value: "六成→八成+", label: "字段预填准确率", hover: "hover:scale-[1.05]", accent: "#10B981" },
+  { icon: Coins, value: "千万级", label: "实习期间业务增量", hover: "hover:translate-x-1", accent: "#FF6B7A" },
 ]
 
 export function HeroSection() {

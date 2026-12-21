@@ -28,13 +28,13 @@ export function ExperienceSection() {
         "针对新品「好品被埋、扶持不准、停扶即掉量」的问题，参与冷启与扶持机制重构：联动算法与产运重写粗排扶持分，按类目曝光分位设阶段阈值与退出条件，重定义好新品双门槛口径，并搭三性指标与扶持日报做归因闭环。",
       icon: "/images/company.png",
       metrics: [
-        { value: "显著增长", label: "好新品规模" },
-        { value: "明显提升", label: "新品订单" },
-        { value: "稳步提升", label: "新品曝光占比" },
-        { value: "正向提升", label: "人均业务价值" },
+        { value: "接近翻倍", label: "好新品规模" },
+        { value: "三成以上", label: "新品订单增长" },
+        { value: "小幅提升", label: "新品曝光占比" },
+        { value: "中个位数", label: "人均业务价值提升" },
       ],
       takeaway:
-        "第一次做搜推策略，最大的收获是「口径先行」：好新品双门槛按垂类重算，扶持渗透率、好配色占比与历史扶持好配色贡献率均有提升。标准、策略和数据说同一种话，迭代才有的放矢。",
+        "第一次做搜推策略，最大的收获是「口径先行」：好新品双门槛按垂类重算，扶持渗透率在低基数下提升约六成，好配色占比与历史扶持款贡献率也有改善。标准、策略和数据说同一种话，迭代才有的放矢。",
     },
     {
       title: "某企服厂商 · AI 产品实习生",
@@ -42,23 +42,23 @@ export function ExperienceSection() {
         "面向特殊作业「纸质票签完即失管、过程无证据」的痛点，参与安全作业云平台 Agent 迭代：设计 15 类特殊作业票的字段预填与自动带出，搭危险源 / 方案 / SOP 知识库并定义检索拒答规则，做开票前置合规校验与审批预审。",
       icon: "/images/company.png",
       metrics: [
-        { value: "明显提升", label: "字段预填准确率" },
-        { value: "明显提升", label: "知识检索准确率" },
-        { value: "显著缩短", label: "单任务周期" },
-        { value: "较高水平", label: "任务完成率" },
+        { value: "六成→八成+", label: "字段预填准确率" },
+        { value: "七成→九成", label: "知识检索准确率" },
+        { value: "约七成", label: "处理时长降幅" },
+        { value: "八成+", label: "任务完成率" },
       ],
       takeaway:
-        "在安全合规场景做 Agent，边界比能力更重要：知识检索要明确拒答规则，开票前要前置合规校验，填不准的字段宁可让人确认也不硬填。票面返工率和一次提交合格率均有改善。",
+        "在安全合规场景做 Agent，边界比能力更重要：知识检索要明确拒答规则，开票前要前置合规校验，填不准的字段宁可让人确认也不硬填。票面返工率下降约四成，一次提交合格率提升至八成以上。",
     },
     {
       title: "某综合电商 · AI 产品实习生",
       summary: "负责 AI 导购 Agent 的迭代优化，对匹配准确率与咨询转化结果负责。",
       icon: "/images/agency.png",
       metrics: [
-        { value: "明显提升", label: "商品信息匹配准确率" },
-        { value: "稳步提升", label: "AI 咨询下单转化率" },
-        { value: "显著增量", label: "单月业务增量" },
-        { value: "明显下降", label: "人工客服转接率" },
+        { value: "双位数", label: "匹配率提升" },
+        { value: "中个位数", label: "咨询转化提升" },
+        { value: "千万级", label: "单月业务增量" },
+        { value: "双位数", label: "转接率下降" },
       ],
     },
     {
@@ -66,9 +66,9 @@ export function ExperienceSection() {
       summary: "负责外呼对话 Agent 的多语种测试、提示词迭代与评测集设计，给概率性的输出建立一套可判定、可回归的验收标准，并沉淀成 SOP 和 Skill。",
       icon: "/images/company.png",
       metrics: [
-        { value: "稳步提升", label: "提示词评测通过率" },
+        { value: "约3pp", label: "评测通过率提升" },
         { value: "33 个", label: "评测子用例（P0/P1/P2）" },
-        { value: "明显提升", label: "印尼语对话通过率" },
+        { value: "双位数", label: "对话通过率提升" },
         { value: "3 篇", label: "方法论文档 / Skill" },
       ],
       takeaway:
@@ -79,10 +79,10 @@ export function ExperienceSection() {
       summary: "在 AI 创作者社区冷启动中做用户调研、平台重设计，并把重复运营动作做成 4 个可运行的 AI 子项目。",
       icon: "/images/company.png",
       metrics: [
-        { value: "大幅缩短", label: "单次周复盘耗时" },
-        { value: "显著提升", label: "课件 RAG 匹配率" },
-        { value: "明显提升", label: "工作台触达完成率" },
-        { value: "多个", label: "落地子项目" },
+        { value: "小时→分钟", label: "周复盘耗时" },
+        { value: "部分→全命中", label: "小样本检索表现" },
+        { value: "七成→九成+", label: "触达完成率" },
+        { value: "4 个", label: "落地子项目" },
       ],
       takeaway:
         "这段实习做的事很杂，但每件都走完了“发现问题→定义方案→落地工具→用数据验证”的闭环。最大的收获是先验证假设再动手，以及为不同场景选合适的技术——固定流程用 Workflow、不确定的问答才用 Agent、结构化 SOP 干脆不用大模型。",
@@ -97,7 +97,7 @@ export function ExperienceSection() {
       summary: "围绕 MSDS 职业危害识别独立搭智能工作流，设计识别—校验—人工兜底逻辑；离职后用代码重做一版。",
       icon: "/images/busines.png",
       metrics: [
-        { value: "稳步提升", label: "黄金集准确率" },
+        { value: "七成→九成+", label: "黄金集准确率" },
         { value: "3 层", label: "识别-校验-兜底" },
         { value: "全量", label: "判定可溯源" },
       ],
